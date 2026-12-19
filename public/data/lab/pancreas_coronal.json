@@ -1,0 +1,494 @@
+{
+  "specimenId": "pancreas_coronal",
+  "version": 2,
+  "groups": [
+    {
+      "id": "pancreas_ducts",
+      "title": {
+        "pt": "Pâncreas e Ductos Pancreáticos",
+        "en": "Pancreas & Pancreatic Ducts",
+        "la": "Pancreas et Ductus Pancreatici"
+      },
+      "items": [
+        {
+          "id": "sec:pancreas:head",
+          "system": "organs",
+          "number": 1,
+          "pin2d": [
+            -0.14,
+            0.96
+          ],
+          "names": {
+            "pt": "Cabeça do pâncreas",
+            "en": "Head of pancreas",
+            "la": "Caput pancreatis"
+          },
+          "summary": {
+            "pt": "Porção direita dilatada do pâncreas firmemente aninhada na concavidade em C do duodeno (nível L1–L2), irrigada pelas arcadas pancreaticoduodenais superior e inferior.",
+            "en": "Expanded right portion of the pancreas nestled snugly within the C-shaped duodenal loop (L1–L2 level), supplied by the superior and inferior pancreaticoduodenal arcades."
+          },
+          "function": {
+            "pt": "Abriga abundante tecido acinar exócrino e o trajeto terminal convergente dos ductos pancreáticos e do ducto colédoco intrapancreático.",
+            "en": "Contains abundant exocrine acinar tissue and the converging terminal courses of the pancreatic ducts and intrapancreatic common bile duct."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Cerca de 70% dos adenocarcinomas pancreáticos originam-se na cabeça, comprimindo o ducto colédoco e causando icterícia obstrutiva indolor com vesícula palpável (sinal de Courvoisier).",
+              "Relaciona-se posteriormente com a veia cava inferior e os vasos renais direitos."
+            ],
+            "en": [
+              "Roughly 70% of pancreatic adenocarcinomas arise in the head, compressing the common bile duct and causing painless obstructive jaundice with a palpable gallbladder (Courvoisier sign).",
+              "Relates posteriorly to the inferior vena cava and right renal vessels."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que tumores da cabeça do pâncreas frequentemente se manifestam com icterícia obstrutiva indolor (sinal de Courvoisier)?",
+            "en": "Why do tumors of the pancreatic head frequently present with painless obstructive jaundice (Courvoisier sign)?"
+          }
+        },
+        {
+          "id": "sec:pancreas:uncinate-process",
+          "system": "organs",
+          "number": 2,
+          "pin2d": [
+            -0.11,
+            0.76
+          ],
+          "names": {
+            "pt": "Processo uncinado",
+            "en": "Uncinate process",
+            "la": "Processus uncinatus pancreatis"
+          },
+          "summary": {
+            "pt": "Projeção em forma de gancho na margem inferomedial da cabeça do pâncreas que se estende para a esquerda posteriormente aos vasos mesentéricos superiores.",
+            "en": "Hook-like projection from the inferomedial margin of the pancreatic head extending leftward posterior to the superior mesenteric vessels."
+          },
+          "function": {
+            "pt": "Completa o parênquima exócrino-endócrino da cabeça pancreática, posicionando-se entre a aorta abdominal (atrás) e a artéria e veia mesentéricas superiores (à frente).",
+            "en": "Completes the exocrine-endocrine parenchyma of the pancreatic head, wedged between the abdominal aorta posteriorly and the superior mesenteric artery and vein anteriorly."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A invasão tumoral do processo uncinado envolvendo a artéria mesentérica superior (AMS) é um dos critérios determinantes de irressecabilidade na cirurgia de Whipple (duodenopancreatectomia).",
+              "Origina-se embriologicamente do broto pancreático ventral junto com a parte inferior da cabeça."
+            ],
+            "en": [
+              "Tumor encasement of the superior mesenteric artery (SMA) from uncinate process lesions is a decisive criterion for unresectability in a Whipple procedure (pancreaticoduodenectomy).",
+              "Develops embryologically from the ventral pancreatic bud along with the inferior part of the head."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais grandes vasos cruzam anteriormente ao processo uncinado e por que essa relação define a ressecabilidade cirúrgica?",
+            "en": "Which major vessels cross anterior to the uncinate process, and why does this relationship determine surgical resectability?"
+          }
+        },
+        {
+          "id": "sec:pancreas:neck",
+          "system": "organs",
+          "number": 3,
+          "pin2d": [
+            0.02,
+            0.96
+          ],
+          "names": {
+            "pt": "Colo do pâncreas",
+            "en": "Neck of pancreas",
+            "la": "Collum pancreatis"
+          },
+          "summary": {
+            "pt": "Segmento curto (~2 cm) e estreito entre a cabeça e o corpo do pâncreas, localizado imediatamente inferior ao piloro.",
+            "en": "Short (~2 cm), narrowed segment connecting the pancreatic head and body, situated immediately inferior to the pylorus."
+          },
+          "function": {
+            "pt": "Faz a transição parenquimatosa sobre o sulco vascular posterior onde a veia mesentérica superior une-se à veia esplênica para formar a veia porta hepática.",
+            "en": "Bridges the parenchymal transition over the posterior vascular groove where the superior mesenteric vein joins the splenic vein to form the hepatic portal vein."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por situar-se diretamente à frente da coluna vertebral (L1–L2), o colo do pâncreas é o local clássico de transecção pancreática em trauma abdominal contuso (ex.: impacto de guidão ou volante).",
+              "Na duodenopancreatectomia (Whipple), o colo é o plano anatômico padrão de secção sobre a veia porta."
+            ],
+            "en": [
+              "Lying directly anterior to the lumbar spine (L1–L2), the pancreatic neck is the classic site of pancreatic transection in blunt abdominal trauma (e.g., handlebar or steering-wheel impact).",
+              "During a Whipple procedure, the neck is the standard anatomical transection plane directly anterior to the portal vein."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual grande tronco venoso se forma imediatamente atrás do colo do pâncreas pela união de quais duas veias?",
+            "en": "Which major venous trunk forms immediately behind the pancreatic neck from the union of which two veins?"
+          }
+        },
+        {
+          "id": "sec:pancreas:body",
+          "system": "organs",
+          "number": 4,
+          "pin2d": [
+            0.21,
+            0.83
+          ],
+          "names": {
+            "pt": "Corpo do pâncreas",
+            "en": "Body of pancreas",
+            "la": "Corpus pancreatis"
+          },
+          "summary": {
+            "pt": "Porção alongada retroperitoneal que cruza a linha média (~L1–L2) à frente da aorta abdominal e da origem da artéria mesentérica superior, integrando o leito do estômago.",
+            "en": "Elongated retroperitoneal segment crossing the midline (~L1–L2) anterior to the abdominal aorta and SMA origin, forming part of the stomach bed."
+          },
+          "function": {
+            "pt": "Combina secreção exócrina digestiva (ácinos pancreáticos) e endócrina (ilhotas de Langerhans produtoras de insulina e glucagon), sendo irrigado por ramos pancreáticos da artéria esplênica.",
+            "en": "Combines digestive exocrine secretion (acini) and endocrine regulation (islets of Langerhans producing insulin and glucagon), supplied by pancreatic branches of the splenic artery."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A artéria esplênica percorre de forma tortuosa sua margem superior, enquanto a veia esplênica corre em sua face posterior.",
+              "A dor da pancreatite aguda ou de tumores do corpo irradia classicamente em faixa para o dorso por irritação do plexo celíaco retroperitoneal (melhora parcial ao inclinar o tronco para frente)."
+            ],
+            "en": [
+              "The tortuous splenic artery courses along its superior border while the splenic vein runs along its posterior surface.",
+              "Pain from acute pancreatitis or pancreatic body tumors classically radiates straight through to the back via retroperitoneal celiac plexus irritation (partially relieved by leaning forward)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que a dor da pancreatite aguda irradia classicamente para o dorso, e qual artéria tortuosa sulca a margem superior do corpo do pâncreas?",
+            "en": "Why does acute pancreatitis pain classically radiate to the back, and which tortuous artery grooves the superior border of the pancreatic body?"
+          }
+        },
+        {
+          "id": "sec:pancreas:tail",
+          "system": "organs",
+          "number": 5,
+          "pin2d": [
+            0.39,
+            0.91
+          ],
+          "names": {
+            "pt": "Cauda do pâncreas",
+            "en": "Tail of pancreas",
+            "la": "Cauda pancreatis"
+          },
+          "summary": {
+            "pt": "Extremidade afilada esquerda e única porção intraperitoneal do pâncreas, contida no interior do ligamento esplenorrenal até o hilo do baço.",
+            "en": "Tapered left extremity and the sole intraperitoneal portion of the pancreas, enclosed within the splenorenal ligament up to the splenic hilum."
+          },
+          "function": {
+            "pt": "Apresenta a maior concentração de ilhotas pancreáticas (células beta produtoras de insulina) de todo o órgão e origina o trajeto inicial do ducto pancreático principal.",
+            "en": "Contains the highest density of pancreatic islets (insulin-producing beta cells) in the entire organ and gives rise to the initial segment of the main pancreatic duct."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por situar-se intimamente ligada ao hilo esplênico no ligamento esplenorrenal, corre risco direto de lesão iatrogênica durante esplenectomias, podendo gerar fístula pancreática.",
+              "Tumores da cauda costumam ser diagnosticados mais tardiamente por não comprimirem o ducto colédoco."
+            ],
+            "en": [
+              "Because it abuts the splenic hilum inside the splenorenal ligament, it is vulnerable to iatrogenic injury during splenectomy, risking a pancreatic fistula.",
+              "Tail tumors are typically diagnosed later because they do not obstruct the common bile duct."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual ligamento peritoneal envolve a cauda do pâncreas e durante qual cirurgia ela corre maior risco de lesão iatrogênica?",
+            "en": "Which peritoneal ligament encloses the pancreatic tail, and during which operation is it at highest risk of iatrogenic injury?"
+          }
+        },
+        {
+          "id": "sec:pancreas:main-duct",
+          "system": "organs",
+          "number": 6,
+          "pin2d": [
+            0.12,
+            0.91
+          ],
+          "names": {
+            "pt": "Ducto pancreático principal (de Wirsung)",
+            "en": "Main pancreatic duct (of Wirsung)",
+            "la": "Ductus pancreaticus"
+          },
+          "summary": {
+            "pt": "Conduto axial central que percorre o pâncreas da cauda à cabeça recebendo tributárias interlobulares em padrão de espinha de peixe.",
+            "en": "Central axial conduit running from tail to head of the pancreas, receiving interlobular tributaries in a herringbone pattern."
+          },
+          "function": {
+            "pt": "Conduz o suco pancreático alcalino (rico em bicarbonato e zimogênios digestivos) até a 2ª porção do duodeno; frequentemente acompanhado pelo ducto acessório (de Santorini) drenando na papila duodenal menor.",
+            "en": "Delivers alkaline pancreatic juice (rich in bicarbonate and digestive zymogens) to the 2nd part of the duodenum; often accompanied by an accessory duct (of Santorini) draining into the minor duodenal papilla."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A obstrução distal por cálculo biliar impactado desencadeia refluxo e ativação intraductal de enzimas (pancreatite aguda biliar).",
+              "A dilatação simultânea do ducto de Wirsung (> 3 mm) e do colédoco (sinal do duplo ducto) é marcador de alto alerta para neoplasia periampular ou de cabeça de pâncreas."
+            ],
+            "en": [
+              "Distal obstruction by an impacted gallstone triggers intraductal enzyme activation and acute biliary pancreatitis.",
+              "Simultaneous dilation of the duct of Wirsung (> 3 mm) and common bile duct (double-duct sign) strongly suggests periampullary or pancreatic head malignancy."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "O que é o \"sinal do duplo ducto\" na imagem pancreatobiliar e qual é o papel do ducto pancreático acessório (de Santorini)?",
+            "en": "What is the \"double-duct sign\" on pancreatobiliary imaging, and what is the role of the accessory pancreatic duct (of Santorini)?"
+          }
+        },
+        {
+          "id": "sec:pancreas:major-papilla",
+          "system": "organs",
+          "number": 7,
+          "pin2d": [
+            -0.25,
+            0.87
+          ],
+          "names": {
+            "pt": "Papila duodenal maior e Ampola hepatopancreática (de Vater)",
+            "en": "Major duodenal papilla & Hepatopancreatic ampulla (of Vater)",
+            "la": "Papilla duodeni major et Ampulla hepatopancreatica"
+          },
+          "summary": {
+            "pt": "Elevação mucosa na parede posteromedial da 2ª porção do duodeno onde o ducto pancreático principal (de Wirsung) se une ao ducto colédoco na ampola de Vater.",
+            "en": "Mucosal elevation on the posteromedial wall of the 2nd part of the duodenum where the main pancreatic duct (of Wirsung) joins the common bile duct at the ampulla of Vater."
+          },
+          "function": {
+            "pt": "Regula a liberação coordenada de bile e suco pancreático na luz duodenal através do esfíncter hepatopancreático (de Oddi) em resposta à colecistocinina (CCK).",
+            "en": "Regulates the coordinated release of bile and pancreatic juice into the duodenal lumen via the hepatopancreatic sphincter (of Oddi) in response to cholecystokinin (CCK)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Marca a transição embriológica entre intestino anterior (irrigado pelo tronco celíaco) e intestino médio (irrigado pela artéria mesentérica superior).",
+              "É o alvo direto da papilotomia/esfincterotomia endoscópica via CPRE para retirada de cálculos impactados na coledocolitíase."
+            ],
+            "en": [
+              "Marks the embryological boundary between the foregut (celiac trunk supply) and midgut (superior mesenteric artery supply).",
+              "Serves as the direct target for endoscopic sphincterotomy (ERCP) to extract impacted stones in choledocholithiasis."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual transição embriológica e vascular importante é marcada pela papila duodenal maior na 2ª porção do duodeno?",
+            "en": "Which important embryological and vascular boundary is marked by the major duodenal papilla in the 2nd part of the duodenum?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pylorus_duodenum",
+      "title": {
+        "pt": "Piloro e Duodeno (4 Porções)",
+        "en": "Pylorus & Duodenum (4 Parts)",
+        "la": "Pylorus et Duodenum"
+      },
+      "items": [
+        {
+          "id": "sec:pancreas:pyloric-antrum",
+          "system": "organs",
+          "number": 8,
+          "pin2d": [
+            0.04,
+            1.15
+          ],
+          "names": {
+            "pt": "Antro pilórico (Estômago distal)",
+            "en": "Pyloric antrum (Distal stomach)",
+            "la": "Antrum pyloricum"
+          },
+          "summary": {
+            "pt": "Porção distal afunilada do estômago que converge da incisura angular em direção ao canal e ao esfíncter pilórico.",
+            "en": "Funnel-shaped distal portion of the stomach converging from the angular incisure toward the pyloric canal and sphincter."
+          },
+          "function": {
+            "pt": "Tritura mecanicamente o quimo por vigorosas ondas peristálticas e abriga as células G endócrinas secretoras de gastrina (estímulo à secreção ácida das células parietais).",
+            "en": "Mechanically grinds chyme via forceful peristaltic waves and houses gastrin-secreting endocrine G cells that stimulate parietal cell acid secretion."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "É o sítio preferencial de colonização por Helicobacter pylori, gastrite crônica antral e úlceras pépticas gástricas.",
+              "A gastrite crônica antral associada ao H. pylori aumenta o risco de adenocarcinoma gástrico e linfoma MALT."
+            ],
+            "en": [
+              "Primary site of Helicobacter pylori colonization, chronic antral gastritis, and gastric peptic ulcers.",
+              "Chronic H. pylori antral gastritis elevates the risk of gastric adenocarcinoma and MALT lymphoma."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual hormônio digestivo é produzido pelas células G do antro pilórico e qual patógeno coloniza classicamente essa região?",
+            "en": "Which digestive hormone is produced by G cells of the pyloric antrum, and which pathogen classically colonizes this region?"
+          }
+        },
+        {
+          "id": "sec:pancreas:pylorus",
+          "system": "organs",
+          "number": 9,
+          "pin2d": [
+            -0.09,
+            1.13
+          ],
+          "names": {
+            "pt": "Piloro e Esfíncter pilórico",
+            "en": "Pylorus & Pyloric sphincter",
+            "la": "Pylorus et Musculus sphincter pylori"
+          },
+          "summary": {
+            "pt": "Anel espessado de musculatura lisa circular localizado no plano transpilórico (~L1) na transição gastroduodenal.",
+            "en": "Thickened ring of circular smooth muscle lying at the transpyloric plane (~L1) at the gastroduodenal junction."
+          },
+          "function": {
+            "pt": "Controla o esvaziamento intermitente e dosado do quimo gástrico para o duodeno e impede o refluxo excessivo de conteúdo duodenobiliar para o estômago.",
+            "en": "Regulates metered, intermittent gastric emptying into the duodenum and limits excessive duodenobiliary reflux into the stomach."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Em lactentes (3–6 semanas de vida), a hipertrofia congênita do esfíncter causa estenose hipertrófica do piloro: vômitos não biliosos em jato, massa epigástrica em \"oliva pilórica\" e alcalose metabólica hipoclorêmica hipocalêmica.",
+              "A veia pré-pilórica (de Mayo) cruza sua face anterior e serve como marco cirúrgico preciso da junção gastroduodenal."
+            ],
+            "en": [
+              "In infants (3–6 weeks old), congenital hypertrophy causes hypertrophic pyloric stenosis: projectile non-bilious vomiting, a palpable \"olive\" mass, and hypochloremic hypokalemic metabolic alkalosis.",
+              "The prepyloric vein (of Mayo) crosses its anterior surface and serves as a reliable surgical landmark for the gastroduodenal junction."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que os vômitos na estenose hipertrófica do piloro são classicamente NÃO biliosos?",
+            "en": "Why is vomiting in hypertrophic pyloric stenosis classically non-bilious?"
+          }
+        },
+        {
+          "id": "sec:pancreas:duodenum-1",
+          "system": "organs",
+          "number": 10,
+          "pin2d": [
+            -0.21,
+            1.11
+          ],
+          "names": {
+            "pt": "Duodeno — 1ª porção (Superior / Bulbo duodenal)",
+            "en": "Duodenum — 1st part (Superior / Duodenal bulb)",
+            "la": "Pars superior duodeni (Ampulla)"
+          },
+          "summary": {
+            "pt": "Segmento inicial (~5 cm) do duodeno; seus 2 cm proximais (bulbo duodenal) são intraperitoneais e possuem mucosa lisa sem pregas circulares.",
+            "en": "Initial ~5 cm segment of the duodenum; its proximal 2 cm (duodenal bulb) is intraperitoneal and displays smooth mucosa lacking circular folds."
+          },
+          "function": {
+            "pt": "Recebe diretamente o quimo ácido ejetado pelo piloro e inicia sua neutralização pelo muco alcalino das glândulas de Brunner.",
+            "en": "Directly receives acidic chyme ejected through the pylorus and initiates neutralization via alkaline mucus from Brunner's glands."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "É o sítio mais frequente de úlcera duodenal: úlceras da parede anterior perfuram livremente para a cavidade peritoneal (pneumoperitônio e abdome em tábua).",
+              "Úlceras da parede posterior da 1ª porção podem erodir a artéria gastroduodenal, provocando hemorragia digestiva alta maciça."
+            ],
+            "en": [
+              "Most common site of duodenal ulcer: anterior wall ulcers perforate freely into the peritoneal cavity (pneumoperitoneum and rigid abdomen).",
+              "Posterior wall ulcers of the 1st part can erode into the gastroduodenal artery, causing massive upper gastrointestinal hemorrhage."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual complicação aguda grave distingue uma úlcera na parede anterior versus uma úlcera na parede posterior da 1ª porção do duodeno?",
+            "en": "Which acute life-threatening complication distinguishes an anterior wall ulcer from a posterior wall ulcer in the 1st part of the duodenum?"
+          }
+        },
+        {
+          "id": "sec:pancreas:duodenum-2",
+          "system": "organs",
+          "number": 11,
+          "pin2d": [
+            -0.36,
+            0.96
+          ],
+          "names": {
+            "pt": "Duodeno — 2ª porção (Descendente) e Pregas circulares",
+            "en": "Duodenum — 2nd part (Descending) & Circular folds",
+            "la": "Pars descendens duodeni et Plicae circulares"
+          },
+          "summary": {
+            "pt": "Segmento retroperitoneal vertical (~7 a 10 cm, L1–L3) que contorna a margem direita da cabeça do pâncreas, apresentando proeminentes pregas circulares (válvulas coniventes de Kerckring).",
+            "en": "Vertical retroperitoneal segment (~7–10 cm, L1–L3) curving along the right border of the pancreatic head, lined by prominent circular folds (plicae circulares / valves of Kerckring)."
+          },
+          "function": {
+            "pt": "Amplia a superfície absortiva e desacelera o quimo através das pregas circulares, recebendo a bile e o suco pancreático pelas papilas duodenais maior e menor enquanto as glândulas submucosas de Brunner secretam muco alcalino.",
+            "en": "Expands absorptive surface area and slows chyme via circular folds, receiving bile and pancreatic juice at the major and minor duodenal papillae while submucosal Brunner's glands secrete alkaline mucus."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A manobra cirúrgica de Kocher mobiliza a 2ª porção do duodeno e a cabeça do pâncreas medialmente para expor a veia cava inferior e o retroperitônio.",
+              "Divertículos duodenais periampulares (justapapilares) são achados frequentes na parede medial desta porção."
+            ],
+            "en": [
+              "The surgical Kocher maneuver mobilizes the 2nd part of the duodenum and pancreatic head medially to expose the inferior vena cava and retroperitoneum.",
+              "Periampullary (juxtapapillary) duodenal diverticula are common along the medial wall of this segment."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais duas características mucosas/submucosas marcantes estão presentes na 2ª porção do duodeno, e quais secreções desembocam em sua parede posteromedial?",
+            "en": "Which two prominent mucosal/submucosal features characterize the 2nd part of the duodenum, and which secretions enter its posteromedial wall?"
+          }
+        },
+        {
+          "id": "sec:pancreas:duodenum-3",
+          "system": "organs",
+          "number": 12,
+          "pin2d": [
+            -0.24,
+            0.61
+          ],
+          "names": {
+            "pt": "Duodeno — 3ª porção (Horizontal / Inferior)",
+            "en": "Duodenum — 3rd part (Horizontal / Inferior)",
+            "la": "Pars horizontalis duodeni"
+          },
+          "summary": {
+            "pt": "Segmento retroperitoneal horizontal (~6 a 8 cm, nível L3) que cruza a linha média da direita para a esquerda sob a cabeça do pâncreas.",
+            "en": "Horizontal retroperitoneal segment (~6–8 cm, L3 level) crossing the midline from right to left beneath the pancreatic head."
+          },
+          "function": {
+            "pt": "Conduz o quimo já neutralizado e misturado às enzimas pancreatobiliares através do corredor retroperitoneal entre a aorta abdominal/VCI (posteriormente) e os vasos mesentéricos superiores (anteriormente).",
+            "en": "Conveys neutralized chyme mixed with pancreatobiliary enzymes through the retroperitoneal corridor between the abdominal aorta/IVC posteriorly and the superior mesenteric vessels anteriorly."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A redução acentuada do coxim adiposo mesentérico (emagrecimento rápido) estreita o ângulo entre a aorta e a artéria mesentérica superior, comprimindo a 3ª porção do duodeno (síndrome da pinça aortomesentérica / síndrome da AMS).",
+              "A proximidade com a aorta abdominal explica a formação de fístula aortoentérica secundária em pacientes com prótese aórtica abdominal."
+            ],
+            "en": [
+              "Loss of the mesenteric fat pad (rapid weight loss) narrows the aortomesenteric angle, compressing the 3rd part of the duodenum (superior mesenteric artery / SMA syndrome).",
+              "Direct contact with the abdominal aorta explains secondary aortoenteric fistulas in patients with abdominal aortic grafts."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Entre quais duas grandes artérias passa a 3ª porção do duodeno, explicando a fisiopatologia da síndrome da pinça aortomesentérica?",
+            "en": "Between which two major arteries does the 3rd part of the duodenum pass, explaining the pathophysiology of SMA syndrome?"
+          }
+        },
+        {
+          "id": "sec:pancreas:duodenum-4",
+          "system": "organs",
+          "number": 13,
+          "pin2d": [
+            0.06,
+            0.72
+          ],
+          "names": {
+            "pt": "Duodeno — 4ª porção (Ascendente) e Flexura duodenojejunal",
+            "en": "Duodenum — 4th part (Ascending) & Duodenojejunal flexure",
+            "la": "Pars ascendens duodeni et Flexura duodenojejunalis"
+          },
+          "summary": {
+            "pt": "Segmento final curto (~5 cm) que ascende à esquerda da aorta até L2 e dobra-se anteriormente na flexura duodenojejunal (ângulo de Treitz), tornando o jejuno intraperitoneal.",
+            "en": "Short terminal segment (~5 cm) ascending left of the aorta to L2 and turning anteriorly at the duodenojejunal flexure (angle of Treitz), where the jejunum becomes intraperitoneal."
+          },
+          "function": {
+            "pt": "É sustentada pelo ligamento suspensor do duodeno (músculo de Treitz, oriundo do pilar diafragmático direito) e marca o fim do duodeno retroperitoneal.",
+            "en": "Suspended by the suspensory ligament of the duodenum (ligament of Treitz, arising from the right diaphragmatic crus) and marks the end of the retroperitoneal duodenum."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O ângulo de Treitz é o marco anatômico clássico que divide hemorragia digestiva alta (HDA, proximal ao ângulo — hematêmese/melena) de hemorragia digestiva baixa (HDB, distal).",
+              "Na má rotação intestinal neonatal, a posição anômala do ângulo de Treitz à direita da coluna predispõe ao volvo de intestino médio."
+            ],
+            "en": [
+              "The angle of Treitz is the classic clinical landmark separating upper GI bleeding (proximal—hematemesis/melena) from lower GI bleeding (distal).",
+              "In neonatal intestinal malrotation, abnormal positioning of the ligament of Treitz to the right of the spine predisposes to midgut volvulus."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual classificação clínica fundamental de sangramento gastrointestinal utiliza a flexura duodenojejunal (ângulo de Treitz) como divisória?",
+            "en": "Which fundamental clinical classification of gastrointestinal bleeding uses the duodenojejunal flexure (angle of Treitz) as its dividing landmark?"
+          }
+        }
+      ]
+    }
+  ]
+}

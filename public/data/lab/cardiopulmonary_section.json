@@ -1,0 +1,630 @@
+{
+  "specimenId": "cardiopulmonary_section",
+  "version": 2,
+  "groups": [
+    {
+      "id": "great_vessels_trachea",
+      "title": {
+        "pt": "Traqueia e Grandes Vasos da Base",
+        "en": "Trachea & Great Vessels",
+        "la": "Trachea et Vasa Magna"
+      },
+      "items": [
+        {
+          "id": "sec:cardiopulm:trachea",
+          "system": "organs",
+          "number": 1,
+          "pin2d": [-0.01, 1.3],
+          "names": {
+            "pt": "Traqueia",
+            "en": "Trachea",
+            "la": "Trachea"
+          },
+          "summary": {
+            "pt": "Conduto fibrocartilagíneo mediano sustentado por anéis cartilagíneos hialinos em forma de C que desce pelo mediastino superior até a carina (T4–T5).",
+            "en": "Midline fibrocartilaginous airway supported by C-shaped hyaline cartilage rings descending through the superior mediastinum to the carina (T4–T5)."
+          },
+          "function": {
+            "pt": "Conduz, aquece, umidifica e filtra o ar inspirado da laringe até os brônquios principais direito e esquerdo, mantendo a via aérea pérvia durante a pressão negativa inspiratória.",
+            "en": "Conducts, warms, humidifies, and filters inspired air from the larynx to the right and left main bronchi while maintaining patency under negative inspiratory pressure."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Desvio traqueal contralateral na radiografia ou exame físico é sinal clássico de pneumotórax hipertensivo ou grande derrame pleural.",
+              "A parede posterior membranácea (músculo traqueal) faz relação direta com o esôfago — lesões nessa interface originam fístulas traqueoesofágicas."
+            ],
+            "en": [
+              "Contralateral tracheal deviation on exam or chest radiograph is a classic sign of tension pneumothorax or massive pleural effusion.",
+              "The posterior membranous wall (trachealis muscle) directly abuts the esophagus—injury across this interface produces tracheoesophageal fistulas."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que os anéis da traqueia são abertos posteriormente em formato de C em vez de círculos fechados?",
+            "en": "Why are tracheal cartilages C-shaped and open posteriorly rather than complete rings?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:left-brachiocephalic-vein",
+          "system": "vascular",
+          "number": 2,
+          "pin2d": [0.07, 1.24],
+          "names": {
+            "pt": "Veia braquiocefálica esquerda",
+            "en": "Left brachiocephalic vein",
+            "la": "Vena brachiocephalica sinistra"
+          },
+          "summary": {
+            "pt": "Tronco venoso longo e oblíquo que cruza a linha média anteriormente aos ramos do arco da aorta para unir-se à veia braquiocefálica direita e formar a veia cava superior.",
+            "en": "Long oblique venous trunk crossing the midline anterior to the aortic arch branches to unite with the right brachiocephalic vein and form the superior vena cava."
+          },
+          "function": {
+            "pt": "Drena o sangue venoso da cabeça, pescoço e membro superior esquerdos, além de receber a drenagem linfática do ducto torácico no ângulo venoso esquerdo.",
+            "en": "Drains venous blood from the left head, neck, and upper limb and receives lymphatic drainage from the thoracic duct at the left venous angle."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por situar-se imediatamente atrás do manúbrio esternal, é o grande vaso mais vulnerável durante esternotomias medianas e reoperações cardíacas.",
+              "Cateteres venosos centrais inseridos pela veia jugular interna esquerda ou subclávia esquerda percorrem este trajeto oblíquo antes de alcançar a junção cavoatrial."
+            ],
+            "en": [
+              "Lying immediately posterior to the sternal manubrium, it is the great vessel most vulnerable during median sternotomy and redo cardiac surgery.",
+              "Central venous catheters placed via the left internal jugular or left subclavian vein traverse this oblique course to reach the cavoatrial junction."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual grande vaso venoso é formado pela confluência das veias braquiocefálicas direita e esquerda?",
+            "en": "Which great venous trunk is formed by the confluence of the right and left brachiocephalic veins?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:svc",
+          "system": "vascular",
+          "number": 3,
+          "pin2d": [-0.07, 1.18],
+          "names": {
+            "pt": "Veia cava superior (VCS)",
+            "en": "Superior vena cava (SVC)",
+            "la": "Vena cava superior"
+          },
+          "summary": {
+            "pt": "Grande veia avalvular situada à direita da aorta ascendente que desce verticalmente até desembocar na porção superior do átrio direito.",
+            "en": "Large valveless vein situated to the right of the ascending aorta descending vertically to enter the superior aspect of the right atrium."
+          },
+          "function": {
+            "pt": "Retorna ao átrio direito todo o sangue venoso sistêmico da metade supradiafragmática do corpo (cabeça, pescoço, membros superiores e parede torácica via sistema ázigo).",
+            "en": "Returns all systemic venous blood from the supradiaphragmatic half of the body (head, neck, upper limbs, and thoracic wall via the azygos system) to the right atrium."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Compressão extrínseca por neoplasias pulmonares do lobo superior direito ou linfomas mediastinais provoca a síndrome da veia cava superior (edema em esclavina e circulação colateral torácica).",
+              "A ponta ideal de cateteres venosos centrais posiciona-se na junção entre a VCS e o átrio direito, evitando arritmias ou perfuração atrial."
+            ],
+            "en": [
+              "Extrinsic compression by right upper lobe lung cancer or mediastinal lymphoma causes superior vena cava syndrome (facial/neck edema and chest wall venous collaterals).",
+              "The ideal tip position for central venous catheters is the cavoatrial junction, minimizing arrhythmias and atrial perforation."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que a obstrução da veia cava superior causa ingurgitamento jugular bilateral e edema facial?",
+            "en": "Why does superior vena cava obstruction cause bilateral jugular venous distension and facial edema?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:aortic-arch",
+          "system": "vascular",
+          "number": 4,
+          "pin2d": [-0.01, 1.13],
+          "names": {
+            "pt": "Arco da aorta",
+            "en": "Aortic arch",
+            "la": "Arcus aortae"
+          },
+          "summary": {
+            "pt": "Curvatura superior da aorta no mediastino superior que se arqueia posteriormente e à esquerda sobre a artéria pulmonar direita e o brônquio principal esquerdo.",
+            "en": "Superior curvature of the aorta in the superior mediastinum arching posteriorly and to the left over the right pulmonary artery and left main bronchus."
+          },
+          "function": {
+            "pt": "Conduz sangue arterial sob alta pressão do ventrículo esquerdo e origina os três grandes troncos supra-aórticos (tronco braquiocefálico, artéria carótida comum esquerda e artéria subclávia esquerda).",
+            "en": "Conducts high-pressure arterial blood from the left ventricle and gives rise to the three supra-aortic trunks (brachiocephalic trunk, left common carotid, and left subclavian arteries)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O nervo laríngeo recorrente esquerdo contorna inferiormente o arco da aorta junto ao ligamento arterioso — aneurismas do arco podem causar disfonia (síndrome de Ortner).",
+              "A coarctação da aorta ocorre tipicamente no istmo aórtico, logo distal à origem da artéria subclávia esquerda, gerando hipertensão nos membros superiores e pulsos femorais diminuídos."
+            ],
+            "en": [
+              "The left recurrent laryngeal nerve loops beneath the aortic arch at the ligamentum arteriosum—arch aneurysms can cause hoarseness (Ortner syndrome).",
+              "Coarctation of the aorta typically occurs at the aortic isthmus just distal to the left subclavian artery, causing upper-limb hypertension and diminished femoral pulses."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais são os três grandes ramos que nascem da face superior do arco da aorta, da direita para a esquerda?",
+            "en": "What are the three major branches arising from the superior aspect of the aortic arch, from right to left?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:pulmonary-artery",
+          "system": "vascular",
+          "number": 5,
+          "pin2d": [0.04, 1.08],
+          "names": {
+            "pt": "Tronco pulmonar e Artéria pulmonar esquerda",
+            "en": "Pulmonary trunk & Left pulmonary artery",
+            "la": "Truncus pulmonalis et Arteria pulmonalis sinistra"
+          },
+          "summary": {
+            "pt": "Grande vaso arterial da circulação pulmonar que emerge do cone arterial do ventrículo direito e bifurca-se sob o arco da aorta em artérias pulmonares direita e esquerda.",
+            "en": "Great arterial vessel of the pulmonary circulation emerging from the right ventricular conus arteriosus and bifurcating beneath the aortic arch into right and left pulmonary arteries."
+          },
+          "function": {
+            "pt": "Transporta sangue venoso (pouco oxigenado) do ventrículo direito aos capilares alveolares pulmonares para realização da hematose em um circuito de baixa resistência.",
+            "en": "Carries deoxygenated blood from the right ventricle to the pulmonary alveolar capillaries for gas exchange within a low-resistance circuit."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Um trombo em sela (saddle embolus) na bifurcação do tronco pulmonar caracteriza o tromboembolismo pulmonar maciço com risco de choque obstrutivo agudo.",
+              "O ligamento arterioso une a artéria pulmonar esquerda à face inferior do arco da aorta — sua persistência pós-natal constitui o canal arterial patente (PCA)."
+            ],
+            "en": [
+              "A saddle embolus lodged at the pulmonary trunk bifurcation causes massive pulmonary embolism with acute obstructive shock.",
+              "The ligamentum arteriosum connects the left pulmonary artery to the underside of the aortic arch—its postnatal persistence produces a patent ductus arteriosus (PDA)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Que tipo de sangue (oxigenado ou venoso) circula pelo tronco pulmonar e pelas artérias pulmonares?",
+            "en": "What type of blood (oxygenated or deoxygenated) flows through the pulmonary trunk and pulmonary arteries?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:pulmonary-veins",
+          "system": "vascular",
+          "number": 6,
+          "pin2d": [0.11, 1.02],
+          "names": {
+            "pt": "Veias pulmonares esquerdas",
+            "en": "Left pulmonary veins",
+            "la": "Venae pulmonales sinistrae"
+          },
+          "summary": {
+            "pt": "Par de veias (superior e inferior) que emergem da porção anteroinferior do hilo pulmonar esquerdo e desembocam diretamente na parede posterior do átrio esquerdo.",
+            "en": "Pair of veins (superior and inferior) emerging from the anteroinferior left pulmonary hilum and draining directly into the posterior wall of the left atrium."
+          },
+          "function": {
+            "pt": "Retornam sangue ricamente oxigenado dos pulmões ao átrio esquerdo, completando a pequena circulação (circulação pulmonar).",
+            "en": "Return richly oxygenated blood from the lungs to the left atrium, completing the pulmonary circulation."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Focos ectópicos de despolarização nas bainhas miocárdicas dos óstios das veias pulmonares são o principal gatilho da fibrilação atrial — alvo da ablação por cateter (isolamento das veias pulmonares).",
+              "A hipertensão venosa pulmonar secundária à insuficiência cardíaca esquerda eleva a pressão capilar pulmonar e desencadeia edema agudo de pulmão."
+            ],
+            "en": [
+              "Ectopic electrical foci within myocardial sleeves around the pulmonary venous ostia are the main trigger of atrial fibrillation—the target of catheter pulmonary vein isolation.",
+              "Pulmonary venous hypertension from left heart failure raises pulmonary capillary wedge pressure and triggers acute pulmonary edema."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que as veias pulmonares são o principal alvo terapêutico nos procedimentos de ablação da fibrilação atrial?",
+            "en": "Why are the pulmonary veins the primary anatomical target during catheter ablation for atrial fibrillation?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "heart_chambers",
+      "title": {
+        "pt": "Coração (Corte Frontal)",
+        "en": "Heart (Frontal Section)",
+        "la": "Cor (Sectio Frontalis)"
+      },
+      "items": [
+        {
+          "id": "sec:cardiopulm:right-atrium",
+          "system": "vascular",
+          "number": 7,
+          "pin2d": [-0.11, 1.02],
+          "names": {
+            "pt": "Átrio direito",
+            "en": "Right atrium",
+            "la": "Atrium dextrum"
+          },
+          "summary": {
+            "pt": "Câmara receptora venosa direita formada por uma porção posterior lisa (seio das veias cavas) e uma parede anterior trabeculada pelos músculos pectíneos, separadas pela crista terminal.",
+            "en": "Right venous receiving chamber composed of a smooth posterior sinus venarum and an anterior pectinate-muscle wall separated internally by the crista terminalis."
+          },
+          "function": {
+            "pt": "Recebe o retorno venoso sistêmico das veias cavas superior e inferior e do seio coronário, direcionando-o ao ventrículo direito através do óstio atrioventricular direito.",
+            "en": "Receives systemic venous return from the superior and inferior venae cavae and coronary sinus, channeling it into the right ventricle through the right atrioventricular orifice."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Abriga o nó sinoatrial (marcapasso natural do coração) na junção da VCS com a crista terminal e o nó atrioventricular no triângulo de Koch.",
+              "A fossa oval no septo interatrial marca o fechamento do forame oval fetal — sua permeabilidade (FOP) pode permitir embolia paradoxal."
+            ],
+            "en": [
+              "Houses the sinoatrial node (the heart's natural pacemaker) at the SVC–crista terminalis junction and the atrioventricular node within Koch's triangle.",
+              "The fossa ovalis on the interatrial septum marks closure of the fetal foramen ovale—a patent foramen ovale (PFO) can permit paradoxical embolism."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais estruturas do sistema de condução elétrica do coração localizam-se no átrio direito?",
+            "en": "Which components of the cardiac electrical conduction system are located within the right atrium?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:right-ventricle",
+          "system": "vascular",
+          "number": 8,
+          "pin2d": [-0.09, 0.88],
+          "names": {
+            "pt": "Ventrículo direito e Valva tricúspide",
+            "en": "Right ventricle & Tricuspid valve",
+            "la": "Ventriculus dexter et Valva atrioventricularis dextra"
+          },
+          "summary": {
+            "pt": "Câmara de parede relativamente delgada (3–5 mm) em corte em crescente, provida de trabéculas cárneas, trabécula septomarginal (banda moderadora) e valva atrioventricular direita com três cúspides.",
+            "en": "Relatively thin-walled (3–5 mm) crescentic chamber featuring trabeculae carneae, the septomarginal trabecula (moderator band), and the three-cusp right atrioventricular valve."
+          },
+          "function": {
+            "pt": "Recebe sangue venoso do átrio direito durante a diástole e ejeta-o na sístole para o tronco pulmonar através da valva pulmonar, mantendo o fluxo unidirecional pela coaptação da valva tricúspide.",
+            "en": "Receives venous blood from the right atrium during diastole and ejects it into the pulmonary trunk across the pulmonary valve while the tricuspid valve prevents systolic regurgitation."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A trabécula septomarginal conduz o ramo direito do feixe de His do septo interventricular ao músculo papilar anterior, coordenando a contração ventricular direita.",
+              "Sobrecarga crônica de pressão na hipertensão pulmonar ou DPOC induz hipertrofia e dilatação do ventrículo direito (cor pulmonale) com regurgitação tricúspide secundária."
+            ],
+            "en": [
+              "The septomarginal trabecula carries the right bundle branch from the interventricular septum to the anterior papillary muscle, coordinating right ventricular contraction.",
+              "Chronic pressure overload in pulmonary hypertension or COPD causes right ventricular hypertrophy and dilation (cor pulmonale) with secondary tricuspid regurgitation."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que a parede miocárdica do ventrículo direito é muito mais fina que a do ventrículo esquerdo?",
+            "en": "Why is the right ventricular myocardium much thinner than the left ventricular myocardium?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:ivs",
+          "system": "vascular",
+          "number": 9,
+          "pin2d": [-0.03, 0.81],
+          "names": {
+            "pt": "Septo interventricular",
+            "en": "Interventricular septum",
+            "la": "Septum interventriculare"
+          },
+          "summary": {
+            "pt": "Parede oblíqua entre os ventrículos direito e esquerdo composta por uma porção muscular espessa (maior parte) e uma pequena porção membranácea superior.",
+            "en": "Oblique partition between the right and left ventricles composed of a thick muscular part (the majority) and a small superior membranous part."
+          },
+          "function": {
+            "pt": "Separa o sangue oxigenado do sangue venoso entre as câmaras ventriculares e abriga os ramos direito e esquerdo do feixe atrioventricular (de His) para a despolarização ventricular sincronizada.",
+            "en": "Separates oxygenated from deoxygenated blood between the ventricles and houses the right and left bundle branches for synchronized ventricular depolarization."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A porção membranácea é o local mais frequente da comunicação interventricular (CIV), a cardiopatia congênita acianótica mais comum.",
+              "Os dois terços anteriores do septo são irrigados pelos ramos perfurantes septais da artéria descendente anterior (ADA) — infartos anteriores extensos podem causar ruptura septal."
+            ],
+            "en": [
+              "The membranous part is the most common site of ventricular septal defect (VSD), the most frequent acyanotic congenital heart defect.",
+              "The anterior two-thirds of the septum are supplied by septal perforators of the LAD artery—extensive anterior MI can cause post-infarction septal rupture."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual porção do septo interventricular (muscular ou membranácea) é mais frequentemente acometida na comunicação interventricular (CIV)?",
+            "en": "Which part of the interventricular septum (muscular or membranous) is most commonly affected by ventricular septal defect (VSD)?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:left-atrium",
+          "system": "vascular",
+          "number": 10,
+          "pin2d": [0.04, 0.99],
+          "names": {
+            "pt": "Átrio esquerdo (Óstios das veias pulmonares)",
+            "en": "Left atrium (Pulmonary venous ostia)",
+            "la": "Atrium sinistrum"
+          },
+          "summary": {
+            "pt": "Câmara mais posterior do coração, formando grande parte da base cardíaca, com paredes internas predominantemente lisas onde se abrem os quatro óstios das veias pulmonares.",
+            "en": "Most posterior chamber of the heart, forming most of the cardiac base, with predominantly smooth internal walls receiving the four pulmonary venous ostia."
+          },
+          "function": {
+            "pt": "Recebe sangue arterializado dos pulmões e impulsiona-o ao ventrículo esquerdo através da valva mitral, fornecendo a contração atrial ('kick atrial') que otimiza o enchimento ventricular.",
+            "en": "Receives oxygenated blood from the lungs and propels it into the left ventricle across the mitral valve, providing the atrial kick that optimizes ventricular filling."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Sua proximidade direta com o esôfago posteriormente permite imagens de altíssima resolução na ecocardiografia transesofágica e explica disfagia em grandes dilatações atriais (estenose mitral).",
+              "A estase sanguínea na aurícula esquerda durante a fibrilação atrial favorece a formação de trombos com alto risco de AVC isquêmico cardioembólico."
+            ],
+            "en": [
+              "Its direct posterior relationship to the esophagus enables high-resolution transesophageal echocardiography and explains dysphagia in severe left atrial enlargement (mitral stenosis).",
+              "Blood stasis in the left atrial appendage during atrial fibrillation promotes thrombus formation and cardioembolic ischemic stroke."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual estrutura do tubo digestório passa imediatamente posterior ao átrio esquerdo no mediastino posterior?",
+            "en": "Which digestive tract structure passes immediately posterior to the left atrium in the posterior mediastinum?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:mitral-valve",
+          "system": "vascular",
+          "number": 11,
+          "pin2d": [0.02, 0.91],
+          "names": {
+            "pt": "Valva mitral (Bicúspide) e Cordas tendíneas",
+            "en": "Mitral (bicuspid) valve & Chordae tendineae",
+            "la": "Valva atrioventricularis sinistra (mitralis)"
+          },
+          "summary": {
+            "pt": "Valva atrioventricular esquerda constituída por duas cúspides (anterior e posterior) ancoradas por cordas tendíneas fibrosas aos músculos papilares anterolateral e posteromedial.",
+            "en": "Left atrioventricular valve composed of two leaflets (anterior and posterior) tethered by fibrous chordae tendineae to the anterolateral and posteromedial papillary muscles."
+          },
+          "function": {
+            "pt": "Permite o enchimento diastólico livre do ventrículo esquerdo e fecha-se hermeticamente na sístole, impedindo o refluxo de sangue sob alta pressão de volta ao átrio esquerdo.",
+            "en": "Allows unobstructed diastolic filling of the left ventricle and seals tightly during systole, preventing high-pressure regurgitation back into the left atrium."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O músculo papilar posteromedial possui suprimento sanguíneo único (em geral pela artéria descendente posterior), sendo mais vulnerável à ruptura pós-IAM com insuficiência mitral aguda grave.",
+              "A febre reumática é a causa clássica de estenose mitral, gerando fusão comissural, aumento do átrio esquerdo e ruflar diastólico no foco mitral (5º EIC esquerdo, linha hemiclavicular)."
+            ],
+            "en": [
+              "The posteromedial papillary muscle has a single blood supply (usually from the PDA), making it more vulnerable to post-MI rupture and severe acute mitral regurgitation.",
+              "Rheumatic heart disease is the classic cause of mitral stenosis, producing commissural fusion, left atrial enlargement, and a diastolic rumble at the cardiac apex."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual é o papel das cordas tendíneas e dos músculos papilares durante a sístole ventricular?",
+            "en": "What is the role of the chordae tendineae and papillary muscles during ventricular systole?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:left-ventricle",
+          "system": "vascular",
+          "number": 12,
+          "pin2d": [0.05, 0.83],
+          "names": {
+            "pt": "Ventrículo esquerdo (Miocárdio espesso)",
+            "en": "Left ventricle (Thick myocardium)",
+            "la": "Ventriculus sinister"
+          },
+          "summary": {
+            "pt": "Câmara cônica que forma o ápice cardíaco, revestida por miocárdio três vezes mais espesso (10–15 mm) que o do ventrículo direito, com trabéculas cárneas finas e dois grandes músculos papilares.",
+            "en": "Conical chamber forming the cardiac apex, lined by myocardium three times thicker (10–15 mm) than the right ventricle, with fine trabeculae carneae and two large papillary muscles."
+          },
+          "function": {
+            "pt": "Gera a pressão sistólica sistêmica (~120 mmHg) necessária para ejetar sangue oxigenado através da valva aórtica para toda a circulação sistêmica.",
+            "en": "Generates the systemic systolic pressure (~120 mmHg) required to eject oxygenated blood across the aortic valve into the systemic circulation."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Sobrecarga crônica de pós-carga (hipertensão arterial sistêmica ou estenose aórtica) provoca hipertrofia ventricular esquerda concêntrica e disfunção diastólica.",
+              "O ápice do ventrículo esquerdo corresponde ao ictus cordis palpável no 5º espaço intercostal esquerdo na linha hemiclavicular."
+            ],
+            "en": [
+              "Chronic afterload elevation (systemic hypertension or aortic stenosis) induces concentric left ventricular hypertrophy and diastolic dysfunction.",
+              "The left ventricular apex produces the point of maximal impulse (PMI) normally palpable at the 5th left intercostal space in the midclavicular line."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Como a espessura da parede do ventrículo esquerdo se compara à do ventrículo direito e qual é a justificativa hemodinâmica?",
+            "en": "How does left ventricular wall thickness compare with the right ventricle, and what is the hemodynamic explanation?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lungs_hilum",
+      "title": {
+        "pt": "Pulmões, Fissuras e Hilo Pulmonar",
+        "en": "Lungs, Fissures & Pulmonary Hilum",
+        "la": "Pulmones, Fissurae et Hilum Pulmonis"
+      },
+      "items": [
+        {
+          "id": "sec:cardiopulm:right-upper-lobe",
+          "system": "organs",
+          "number": 13,
+          "pin2d": [-0.24, 1.09],
+          "names": {
+            "pt": "Lobo superior do pulmão direito",
+            "en": "Right superior lobe",
+            "la": "Lobus superior pulmonis dextri"
+          },
+          "summary": {
+            "pt": "Porção apical e anterossuperior do pulmão direito, situada acima da fissura horizontal e dividida em três segmentos broncopulmonares (apical, posterior e anterior).",
+            "en": "Apical and anterosuperior portion of the right lung located above the horizontal fissure and divided into three bronchopulmonary segments (apical, posterior, and anterior)."
+          },
+          "function": {
+            "pt": "Realiza hematose na região pulmonar superior direita, apresentando relação ventilação/perfusão (V/Q) mais elevada na posição ortostática.",
+            "en": "Performs gas exchange in the right upper lung zone, exhibiting a higher ventilation-to-perfusion (V/Q) ratio in the upright posture."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A maior relação V/Q e maior pressão parcial de oxigênio nos ápices explicam a predileção da tuberculose pulmonar pós-primária pelo lobo superior.",
+              "Tumores do sulco superior (tumor de Pancoast) no ápice pulmonar podem invadir o plexo braquial inferior e a cadeia simpática cervical (síndrome de Horner)."
+            ],
+            "en": [
+              "Higher V/Q ratio and higher alveolar oxygen tension at the apices explain the predilection of reactivation pulmonary tuberculosis for the upper lobe.",
+              "Superior sulcus tumors (Pancoast tumors) at the lung apex can invade the lower brachial plexus and cervical sympathetic chain (Horner syndrome)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que a tuberculose pulmonar de reativação acomete preferencialmente os lobos superiores?",
+            "en": "Why does reactivation pulmonary tuberculosis preferentially affect the upper lobes?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:horizontal-fissure",
+          "system": "organs",
+          "number": 14,
+          "pin2d": [-0.29, 0.91],
+          "names": {
+            "pt": "Fissura horizontal (Pulmão direito)",
+            "en": "Horizontal fissure (Right lung)",
+            "la": "Fissura horizontalis pulmonis dextri"
+          },
+          "summary": {
+            "pt": "Invaginação exclusiva do pulmão direito revestida por pleura visceral que segue o trajeto da 4ª costela e separa o lobo superior do lobo médio.",
+            "en": "Invagination unique to the right lung lined by visceral pleura running along the level of the 4th rib and separating the superior lobe from the middle lobe."
+          },
+          "function": {
+            "pt": "Permite o deslizamento independente entre os lobos superior e médio durante a expansão inspiratória e define o plano anatômico de ressecções lobares (lobectomias).",
+            "en": "Permits independent gliding between the superior and middle lobes during inspiratory expansion and defines the surgical plane for lobectomy."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Na radiografia de tórax em PA, a fissura horizontal aparece como uma linha fina horizontal no hemitórax direito — seu deslocamento superior indica atelectasia do lobo superior direito.",
+              "Acúmulo de líquido na fissura horizontal na insuficiência cardíaca pode simular uma massa pulmonar ('tumor fantasma' ou pseudotumor interlobar)."
+            ],
+            "en": [
+              "On a PA chest radiograph, the horizontal fissure appears as a thin horizontal line in the right hemithorax—upward shift signals right upper lobe collapse.",
+              "Fluid loculated within the horizontal fissure in heart failure can mimic a lung mass ('vanishing tumor' or interlobar pseudotumor)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que apenas o pulmão direito possui fissura horizontal?",
+            "en": "Why is the horizontal fissure present only in the right lung?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:right-middle-base",
+          "system": "organs",
+          "number": 15,
+          "pin2d": [-0.27, 0.76],
+          "names": {
+            "pt": "Lobo médio e Base do pulmão direito",
+            "en": "Right middle lobe & Diaphragmatic base",
+            "la": "Lobus medius et Basis pulmonis dextri"
+          },
+          "summary": {
+            "pt": "Porção anteroinferior do pulmão direito entre as fissuras horizontal e oblíqua, apoiada sobre a face diafragmática côncava que acompanha a cúpula direita do diafragma sobre o fígado.",
+            "en": "Anteroinferior portion of the right lung between the horizontal and oblique fissures, resting on the concave diaphragmatic base molded over the right hemidiaphragm and liver."
+          },
+          "function": {
+            "pt": "Contribui para a ventilação anterior direita e acompanha o pistão diafragmático na inspiração, expandindo-se em direção ao recesso costodiafragmático.",
+            "en": "Contributes to right anterior lung ventilation and follows diaphragmatic descent during inspiration, expanding into the costodiaphragmatic recess."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A consolidação do lobo médio apaga a borda cardíaca direita na radiografia de tórax (sinal da silhueta), auxiliando na localização anatômica de pneumonias.",
+              "A base pulmonar direita situa-se ligeiramente mais alta que a esquerda devido à posição subjacente do lobo direito do fígado."
+            ],
+            "en": [
+              "Consolidation of the right middle lobe obscures the right heart border on chest radiograph (silhouette sign), aiding anatomical localization of pneumonia.",
+              "The right lung base sits slightly higher than the left owing to the underlying right lobe of the liver."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual sinal radiológico indica consolidação do lobo médio do pulmão direito junto à borda cardíaca direita?",
+            "en": "Which radiographic sign indicates right middle lobe consolidation adjacent to the right heart border?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:intrapulmonary-bronchi",
+          "system": "organs",
+          "number": 16,
+          "pin2d": [0.18, 0.95],
+          "names": {
+            "pt": "Brônquios intrapulmonares (Árvore brônquica)",
+            "en": "Intrapulmonary bronchi (Bronchial tree)",
+            "la": "Bronchi lobares et segmentales"
+          },
+          "summary": {
+            "pt": "Ramificações dicotômicas dos brônquios lobares (secundários) e segmentares (terciários) no interior do parênquima pulmonar, com placas cartilagíneas irregulares que diminuem progressivamente de calibre.",
+            "en": "Dichotomous subdivisions of lobar (secondary) and segmental (tertiary) bronchi within the lung parenchyma, supported by irregular cartilage plates that progressively diminish in caliber."
+          },
+          "function": {
+            "pt": "Distribuem o ar inspirado de maneira setorizada para cada segmento broncopulmonar — unidade funcional e cirúrgica independente do pulmão.",
+            "en": "Distribute inspired air selectively to each bronchopulmonary segment—the independent functional and surgical unit of the lung."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Cada segmento broncopulmonar possui brônquio terciário e ramo arterial pulmonar próprios, permitindo segmentectomias anatômicas com preservação do parênquima saudável adjacente.",
+              "A dilatação irreversível e inflamação crônica da parede dos brônquios intrapulmonares caracterizam as bronquiectasias."
+            ],
+            "en": [
+              "Each bronchopulmonary segment has its own tertiary bronchus and pulmonary arterial branch, allowing anatomical segmentectomy while preserving adjacent healthy lung.",
+              "Irreversible dilation and chronic inflammation of intrapulmonary bronchial walls define bronchiectasis."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "O que define um segmento broncopulmonar do ponto de vista anatômico e cirúrgico?",
+            "en": "What defines a bronchopulmonary segment anatomically and surgically?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:intrapulmonary-artery",
+          "system": "vascular",
+          "number": 17,
+          "pin2d": [0.15, 0.84],
+          "names": {
+            "pt": "Ramos arteriais pulmonares (Intrapulmonares)",
+            "en": "Intrapulmonary arterial branches",
+            "la": "Rami arteriae pulmonalis"
+          },
+          "summary": {
+            "pt": "Ramos lobares e segmentares da artéria pulmonar esquerda que acompanham intimamente o trajeto central da árvore brônquica pelo parênquima pulmonar em corte.",
+            "en": "Lobar and segmental branches of the left pulmonary artery coursing closely alongside the central bronchial tree within the sectioned lung parenchyma."
+          },
+          "function": {
+            "pt": "Perfudem os capilares perialveolares de cada segmento broncopulmonar com sangue venoso para oxigenação e eliminação de dióxido de carbono.",
+            "en": "Perfuse the perialveolar capillaries of each bronchopulmonary segment with deoxygenated blood for oxygenation and carbon dioxide elimination."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Diferentemente das artérias pulmonares (que acompanham os brônquios no centro do segmento), as tributárias venosas pulmonares correm nos septos intersegmentares na periferia dos segmentos.",
+              "A oclusão aguda de ramos segmentares ou subsegmentares por êmbolos pode causar infarto pulmonar periférico em cunha (corcova de Hampton)."
+            ],
+            "en": [
+              "Unlike pulmonary arteries (which run centrally with bronchi), pulmonary venous tributaries course peripherally within intersegmental septa.",
+              "Acute embolic occlusion of segmental or subsegmental branches can produce a peripheral wedge-shaped pulmonary infarction (Hampton hump)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Como difere a trajetória intrapulmonar das artérias pulmonares em relação às veias pulmonares nos segmentos broncopulmonares?",
+            "en": "How does the intrapulmonary course of pulmonary arteries differ from pulmonary veins within bronchopulmonary segments?"
+          }
+        },
+        {
+          "id": "sec:cardiopulm:left-oblique-fissure",
+          "system": "organs",
+          "number": 18,
+          "pin2d": [0.28, 0.92],
+          "names": {
+            "pt": "Fissura oblíqua e Parênquima do pulmão esquerdo",
+            "en": "Left oblique fissure & Lung parenchyma",
+            "la": "Fissura obliqua et Parenchyma pulmonis sinistri"
+          },
+          "summary": {
+            "pt": "Fenda profunda revestida por pleura visceral que atravessa obliquamente o pulmão esquerdo, dividindo seu parênquima esponjoso em lobo superior (incluindo a língula) e lobo inferior.",
+            "en": "Deep cleft lined by visceral pleura coursing obliquely across the left lung, dividing its spongy parenchyma into the superior lobe (including the lingula) and inferior lobe."
+          },
+          "function": {
+            "pt": "Delimita os dois lobos do pulmão esquerdo e abriga o parênquima esponjoso constituído por milhões de alvéolos onde ocorre a difusão gasosa pela membrana alvéolo-capilar.",
+            "en": "Separates the two lobes of the left lung and encompasses the spongy parenchyma of millions of alveoli where gas diffusion occurs across the alveolar-capillary membrane."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por possuir apenas a fissura oblíqua, a face anterior do pulmão esquerdo corresponde quase toda ao lobo superior, enquanto o lobo inferior é auscultado principalmente na região posterior do tórax.",
+              "A destruição elástica das paredes alveolares no enfisema pulmonar reduz a área de troca gasosa e provoca aprisionamento aéreo."
+            ],
+            "en": [
+              "Because the left lung has only the oblique fissure, its anterior surface is mostly superior lobe while the inferior lobe is predominantly auscultated posteriorly.",
+              "Destruction of elastic alveolar walls in emphysema reduces gas-exchange surface area and causes air trapping."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Onde deve ser posicionado o estetoscópio para auscultar predominantemente o lobo inferior do pulmão esquerdo?",
+            "en": "Where should the stethoscope be placed to predominantly auscultate the left inferior lobe?"
+          }
+        }
+      ]
+    }
+  ]
+}

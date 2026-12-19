@@ -174,6 +174,113 @@ test('busca inteligente encontra peças por estruturas de todos os grupos (com e
   assert.ok(
     rightBronchusResults[0].matchedPins.some((pin) => pin.id === 'sec:airways:right-main-bronchus'),
   );
+
+  const endometriumResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'endometrio' });
+  assert.equal(endometriumResults.length, 1);
+  assert.equal(endometriumResults[0].specimen.id, 'female_reproductive');
+  assert.ok(endometriumResults[0].matchedPins.some((pin) => pin.id === 'sec:femrep:endometrium'));
+
+  const ampullaResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'ampola da tuba' });
+  assert.equal(ampullaResults.length, 1);
+  assert.equal(ampullaResults[0].specimen.id, 'female_reproductive');
+  assert.ok(ampullaResults[0].matchedPins.some((pin) => pin.id === 'sec:femrep:tubal-ampulla'));
+
+  const fornixResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'fornice vaginal' });
+  assert.equal(fornixResults.length, 1);
+  assert.equal(fornixResults[0].specimen.id, 'female_reproductive');
+  assert.ok(fornixResults[0].matchedPins.some((pin) => pin.id === 'sec:femrep:vaginal-fornix'));
+
+  const wirsungResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'wirsung' });
+  assert.equal(wirsungResults.length, 1);
+  assert.equal(wirsungResults[0].specimen.id, 'pancreas_coronal');
+  assert.ok(wirsungResults[0].matchedPins.some((pin) => pin.id === 'sec:pancreas:main-duct'));
+
+  const uncinateResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'processo uncinado' });
+  assert.equal(uncinateResults.length, 1);
+  assert.equal(uncinateResults[0].specimen.id, 'pancreas_coronal');
+  assert.ok(
+    uncinateResults[0].matchedPins.some((pin) => pin.id === 'sec:pancreas:uncinate-process'),
+  );
+
+  const treitzResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'flexura duodenojejunal' });
+  assert.equal(treitzResults.length, 1);
+  assert.equal(treitzResults[0].specimen.id, 'pancreas_coronal');
+  assert.ok(treitzResults[0].matchedPins.some((pin) => pin.id === 'sec:pancreas:duodenum-4'));
+
+  const centralTendonResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'centro tendineo' });
+  assert.equal(centralTendonResults.length, 1);
+  assert.equal(centralTendonResults[0].specimen.id, 'diaphragm');
+  assert.ok(
+    centralTendonResults[0].matchedPins.some((pin) => pin.id === 'sec:diaphragm:central-tendon'),
+  );
+
+  const esophagealHiatusResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'hiato esofagico' });
+  assert.equal(esophagealHiatusResults.length, 1);
+  assert.equal(esophagealHiatusResults[0].specimen.id, 'diaphragm');
+  assert.ok(
+    esophagealHiatusResults[0].matchedPins.some(
+      (pin) => pin.id === 'sec:diaphragm:esophageal-hiatus',
+    ),
+  );
+
+  const rightCrusResults = searchLabSpecimens(LAB_SPECIMENS, {
+    query: 'pilar diafragmatico direito',
+  });
+  assert.equal(rightCrusResults.length, 1);
+  assert.equal(rightCrusResults[0].specimen.id, 'diaphragm');
+  assert.ok(rightCrusResults[0].matchedPins.some((pin) => pin.id === 'sec:diaphragm:right-crus'));
+
+  const leftPulmVeinsResults = searchLabSpecimens(LAB_SPECIMENS, {
+    query: 'veias pulmonares esquerdas',
+  });
+  assert.equal(leftPulmVeinsResults.length, 1);
+  assert.equal(leftPulmVeinsResults[0].specimen.id, 'cardiopulmonary_section');
+  assert.ok(
+    leftPulmVeinsResults[0].matchedPins.some((pin) => pin.id === 'sec:cardiopulm:pulmonary-veins'),
+  );
+
+  const leftBrachioVeinResults = searchLabSpecimens(LAB_SPECIMENS, {
+    query: 'veia braquiocefalica esquerda',
+  });
+  assert.equal(leftBrachioVeinResults.length, 1);
+  assert.equal(leftBrachioVeinResults[0].specimen.id, 'cardiopulmonary_section');
+  assert.ok(
+    leftBrachioVeinResults[0].matchedPins.some(
+      (pin) => pin.id === 'sec:cardiopulm:left-brachiocephalic-vein',
+    ),
+  );
+
+  const horizontalFissureResults = searchLabSpecimens(LAB_SPECIMENS, {
+    query: 'fissura horizontal',
+  });
+  assert.ok(
+    horizontalFissureResults.some(
+      (result) =>
+        result.specimen.id === 'cardiopulmonary_section' &&
+        result.matchedPins.some((pin) => pin.id === 'sec:cardiopulm:horizontal-fissure'),
+    ),
+  );
+
+  const detrusorResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'detrusor' });
+  assert.equal(detrusorResults.length, 1);
+  assert.equal(detrusorResults[0].specimen.id, 'male_reproductive');
+  assert.ok(detrusorResults[0].matchedPins.some((pin) => pin.id === 'sec:malerep:detrusor'));
+
+  const membranousUrethraResults = searchLabSpecimens(LAB_SPECIMENS, {
+    query: 'uretra membranosa',
+  });
+  assert.equal(membranousUrethraResults.length, 1);
+  assert.equal(membranousUrethraResults[0].specimen.id, 'male_reproductive');
+  assert.ok(
+    membranousUrethraResults[0].matchedPins.some(
+      (pin) => pin.id === 'sec:malerep:membranous-urethra',
+    ),
+  );
+
+  const epididymisResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'epididimo' });
+  assert.equal(epididymisResults.length, 1);
+  assert.equal(epididymisResults[0].specimen.id, 'male_reproductive');
+  assert.ok(epididymisResults[0].matchedPins.some((pin) => pin.id === 'sec:malerep:epididymis'));
 });
 
 test('busca inteligente ignora acentos e filtra por região', () => {
@@ -185,15 +292,18 @@ test('busca inteligente ignora acentos e filtra por região', () => {
   assert.equal(neuroOnly[0].specimen.id, 'brain_midsagittal');
 
   const thoraxOnly = searchLabSpecimens(LAB_SPECIMENS, { region: 'thorax_heart' });
-  assert.equal(thoraxOnly.length, 3);
+  assert.equal(thoraxOnly.length, 5);
   assert.deepEqual(
     thoraxOnly.map((r) => r.specimen.id),
-    ['heart_4chamber', 'heart_external', 'airways_lungs'],
+    ['heart_4chamber', 'heart_external', 'airways_lungs', 'diaphragm', 'cardiopulmonary_section'],
   );
 
   const abdomenOnly = searchLabSpecimens(LAB_SPECIMENS, { region: 'abdomen_pelvis' });
-  assert.equal(abdomenOnly.length, 1);
-  assert.equal(abdomenOnly[0].specimen.id, 'kidney_coronal');
+  assert.equal(abdomenOnly.length, 4);
+  assert.deepEqual(
+    abdomenOnly.map((r) => r.specimen.id),
+    ['kidney_coronal', 'female_reproductive', 'pancreas_coronal', 'male_reproductive'],
+  );
 });
 
 test('classificação de system por estrutura individual e conversão para Tutor IA', async () => {

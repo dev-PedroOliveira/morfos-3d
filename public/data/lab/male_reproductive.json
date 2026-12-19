@@ -1,0 +1,640 @@
+{
+  "specimenId": "male_reproductive",
+  "version": 2,
+  "groups": [
+    {
+      "id": "bladder_prostate",
+      "title": {
+        "pt": "Bexiga Urinária, Próstata e Glândulas Acessórias",
+        "en": "Urinary Bladder, Prostate & Accessory Glands",
+        "la": "Vesica Urinaria, Prostata et Glandulae"
+      },
+      "items": [
+        {
+          "id": "sec:malerep:detrusor",
+          "system": "organs",
+          "number": 1,
+          "pin2d": [-0.02, 1.35],
+          "names": {
+            "pt": "Músculo detrusor (Parede da bexiga)",
+            "en": "Detrusor muscle (Bladder wall)",
+            "la": "Musculus detrusor vesicae"
+          },
+          "summary": {
+            "pt": "Espessa túnica de músculo liso disposta em três camadas entrelaçadas (longitudinal interna, circular média e longitudinal externa) que forma o corpo e o ápice da bexiga urinária, fixada ao umbigo pelo ligamento umbilical mediano (úraco).",
+            "en": "Thick smooth muscle coat arranged in three interwoven layers (inner longitudinal, middle circular, outer longitudinal) forming the bladder body and apex, tethered to the umbilicus by the median umbilical ligament (urachus)."
+          },
+          "function": {
+            "pt": "Relaxa passivamente durante o enchimento vesical (controle simpático) e contrai-se vigorosamente sob estímulo parassimpático (nervos esplâncnicos pélvicos S2–S4) para esvaziar a bexiga durante a micção.",
+            "en": "Relaxes passively during bladder filling (sympathetic control) and contracts forcefully under parasympathetic stimulation (pelvic splanchnic nerves S2–S4) to empty the bladder during micturition."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A obstrução infravesical crônica (ex.: hiperplasia prostática benigna) induz hipertrofia trabecular do detrusor ('bexiga de esforço') e formação de pseudodivertículos vesicais.",
+              "Irrigada pelas artérias vesicais superior e inferior (ramos da ilíaca interna); a hiperatividade do detrusor causa urgência miccional e incontinência de urgência."
+            ],
+            "en": [
+              "Chronic bladder outlet obstruction (e.g., benign prostatic hyperplasia) induces trabecular detrusor hypertrophy and vesical pseudodiverticula.",
+              "Supplied by superior and inferior vesical arteries (internal iliac branches); detrusor overactivity causes urinary urgency and urge incontinence."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual divisão do sistema nervoso autônomo promove a contração do músculo detrusor durante a micção e quais níveis medulares a originam?",
+            "en": "Which division of the autonomic nervous system drives detrusor contraction during micturition, and from which spinal cord levels does it arise?"
+          }
+        },
+        {
+          "id": "sec:malerep:bladder-cavity",
+          "system": "organs",
+          "number": 2,
+          "pin2d": [0.16, 1.25],
+          "names": {
+            "pt": "Cavidade vesical e Trígono vesical",
+            "en": "Bladder lumen & Vesical trigone",
+            "la": "Cavitas et Trigonum vesicae"
+          },
+          "summary": {
+            "pt": "Reservatório oco revestido por urotélio (epitélio de transição) pregueado quando vazio; em sua base posterior situa-se o trígono vesical — região triangular permanentemente lisa delimitada pelos dois óstios ureterais (unidos pela prega interureteral) e pelo óstio interno da uretra.",
+            "en": "Hollow reservoir lined by folded transitional epithelium (urothelium) when empty; its posterior base forms the permanently smooth triangular vesical trigone bounded by the two ureteric orifices (linked by the interureteric crest) and the internal urethral orifice."
+          },
+          "function": {
+            "pt": "Armazena urina continuamente drenada pelos ureteres até volumes fisiológicos de ~400–500 mL sem elevação abrupta da pressão intravesical, atuando o trígono como funil sensitivo para o reflexo da micção.",
+            "en": "Stores urine continuously delivered by the ureters up to ~400–500 mL without abrupt pressure rise, with the trigone acting as a sensory funnel for the micturition reflex."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O trígono vesical e os óstios ureterais são marcos anatômicos obrigatórios na cistoscopia diagnóstica e na passagem de cateteres duplo-J.",
+              "O carcinoma urotelial de bexiga manifesta-se classicamente por hematúria macroscópica indolor, fortemente associada ao tabagismo."
+            ],
+            "en": [
+              "The vesical trigone and ureteric orifices are key anatomical landmarks during diagnostic cystoscopy and ureteral stent placement.",
+              "Urothelial carcinoma of the bladder classically presents with painless gross hematuria, strongly linked to smoking."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais três óstios delimitam os vértices do trígono vesical e por que sua mucosa permanece sempre lisa?",
+            "en": "Which three orifices form the vertices of the vesical trigone, and why does its mucosa remain permanently smooth?"
+          }
+        },
+        {
+          "id": "sec:malerep:bladder-neck",
+          "system": "organs",
+          "number": 3,
+          "pin2d": [0.18, 1.14],
+          "names": {
+            "pt": "Colo vesical e Óstio interno da uretra",
+            "en": "Bladder neck & Internal urethral orifice",
+            "la": "Cervix vesicae et Ostium urethrae internum"
+          },
+          "summary": {
+            "pt": "Região mais inferior e fixa da bexiga urinária, imediatamente superior à base da próstata, onde as fibras musculares lisas convergem ao redor do óstio interno da uretra formando o esfíncter interno da uretra.",
+            "en": "Most inferior and fixed region of the urinary bladder immediately above the prostatic base, where smooth muscle fibers converge around the internal urethral orifice to form the internal urethral sphincter."
+          },
+          "function": {
+            "pt": "Mantém a continência urinária involuntária durante o armazenamento e contrai-se reflexamente via inervação simpática (T11–L2) durante a ejaculação para impedir o refluxo de sêmen para a bexiga.",
+            "en": "Maintains involuntary urinary continence during storage and contracts reflexively via sympathetic innervation (T11–L2) during ejaculation to prevent semen reflux into the bladder."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Lesão cirúrgica do colo vesical (ex.: ressecção transuretral da próstata — RTU) ou bloqueadores alfa-1 adrenérgicos (tansulosina) podem causar ejaculação retrógrada.",
+              "O aumento do lobo mediano da próstata projeta-se diretamente contra o colo vesical, atuando como válvula obstrutiva ao fluxo urinário."
+            ],
+            "en": [
+              "Surgical disruption of the bladder neck (e.g., TURP) or alpha-1 adrenergic blockers (tamsulosin) can cause retrograde ejaculation.",
+              "Enlargement of the prostatic median lobe protrudes directly into the bladder neck, creating a ball-valve obstruction to urine flow."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual mecanismo fisiológico no colo vesical impede que o sêmen reflua para o interior da bexiga durante a ejaculação?",
+            "en": "What physiological mechanism at the bladder neck prevents semen from refluxing into the bladder during ejaculation?"
+          }
+        },
+        {
+          "id": "sec:malerep:seminal-vesicle",
+          "system": "organs",
+          "number": 4,
+          "pin2d": [0.39, 1.24],
+          "names": {
+            "pt": "Vesícula seminal (Glândula seminal)",
+            "en": "Seminal vesicle (Seminal gland)",
+            "la": "Glandula vesiculosa"
+          },
+          "summary": {
+            "pt": "Glândula tubular enovelada par (~5 cm) situada obliquamente atrás da base da bexiga urinária e lateralmente à ampola do ducto deferente, superior à próstata.",
+            "en": "Paired coiled tubular gland (~5 cm) positioned obliquely posterior to the bladder base and lateral to the ampulla of the ductus deferens, superior to the prostate."
+          },
+          "function": {
+            "pt": "Produz cerca de 60–70% do volume total do sêmen — fluido alcalino rico em frutose (energia para os espermatozoides), prostaglandinas e proteínas coagulantes — sem armazenar espermatozoides.",
+            "en": "Produces roughly 60–70% of total semen volume—an alkaline secretion rich in fructose (energy for sperm), prostaglandins, and coagulating proteins—without storing spermatozoa."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Seu ducto excretor une-se à ampola do ducto deferente para formar o ducto ejaculatório; obstrução distal causa baixo volume ejaculatório, azoospermia e pH seminal ácido.",
+              "A invasão das vesículas seminais no câncer de próstata eleva o estadiamento local para T3b na ressonância magnética multiparamétrica."
+            ],
+            "en": [
+              "Its excretory duct joins the ampulla of the ductus deferens to form the ejaculatory duct; distal obstruction produces low-volume acidic azoospermia.",
+              "Seminal vesicle invasion in prostate cancer upstages local disease to T3b on multiparametric MRI."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "A vesícula seminal armazena espermatozoides? Qual é a principal contribuição química de sua secreção para o sêmen?",
+            "en": "Does the seminal vesicle store spermatozoa, and what is the primary chemical contribution of its secretion to semen?"
+          }
+        },
+        {
+          "id": "sec:malerep:prostate",
+          "system": "organs",
+          "number": 5,
+          "pin2d": [0.14, 1.05],
+          "names": {
+            "pt": "Próstata",
+            "en": "Prostate gland",
+            "la": "Prostata"
+          },
+          "summary": {
+            "pt": "Maior glândula acessória do sistema reprodutor masculino (~20 g), de formato cônico invertido (base junto ao colo vesical e ápice sobre o diafragma urogenital), atravessada pela uretra prostática e pelos ductos ejaculatórios.",
+            "en": "Largest accessory gland of the male reproductive system (~20 g), shaped like an inverted cone (base against the bladder neck, apex on the urogenital diaphragm), traversed by the prostatic urethra and ejaculatory ducts."
+          },
+          "function": {
+            "pt": "Secreta cerca de 20–30% do volume seminal — fluido levemente ácido rico em antígeno prostático específico (PSA), ácido cítrico, zinco e enzimas que liquefazem o coágulo seminal e ativam a motilidade espermática.",
+            "en": "Secretes ~20–30% of seminal fluid—mildly acidic fluid rich in prostate-specific antigen (PSA), citric acid, zinc, and enzymes that liquefy the seminal coagulum and enhance sperm motility."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A hiperplasia prostática benigna (HPB) acomete classicamente a zona de transição periuretral e o lobo mediano, comprimindo a uretra e causando jato urinário fraco e noctúria.",
+              "O adenocarcinoma de próstata origina-se em ~70–80% dos casos na zona periférica posterior, sendo acessível à palpação no exame de toque retal."
+            ],
+            "en": [
+              "Benign prostatic hyperplasia (BPH) classically involves the periurethral transition zone and median lobe, compressing the urethra and causing weak stream and nocturia.",
+              "Prostate adenocarcinoma arises in ~70–80% of cases in the posterior peripheral zone, making it palpable on digital rectal examination."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que a hiperplasia prostática benigna (HPB) causa sintomas urinários precoces enquanto o câncer de próstata costuma ser assintomático inicialmente?",
+            "en": "Why does benign prostatic hyperplasia (BPH) cause early urinary symptoms whereas prostate cancer is often initially asymptomatic?"
+          }
+        },
+        {
+          "id": "sec:malerep:ejaculatory-duct",
+          "system": "organs",
+          "number": 6,
+          "pin2d": [0.27, 1.09],
+          "names": {
+            "pt": "Ducto ejaculatório",
+            "en": "Ejaculatory duct",
+            "la": "Ductus ejaculatorius"
+          },
+          "summary": {
+            "pt": "Canal delgado par (~2 cm) formado pela confluência da ampola do ducto deferente com o ducto excretor da vesícula seminal, percorrendo obliquamente a zona central da próstata em direção anteroinferior.",
+            "en": "Paired slender duct (~2 cm) formed by union of the ampulla of the ductus deferens and the seminal vesicle duct, coursing obliquely anteroinferiorly through the prostatic central zone."
+          },
+          "function": {
+            "pt": "Conduz os espermatozoides misturados à secreção das vesículas seminais através da próstata até a parede posterior da uretra prostática durante a fase de emissão da ejaculação.",
+            "en": "Delivers spermatozoa mixed with seminal vesicle fluid through the prostate into the posterior wall of the prostatic urethra during the emission phase of ejaculation."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Cistos ou cálculos obstruindo os ductos ejaculatórios são uma causa tratável cirurgicamente (ressecção transuretral) de infertilidade obstrutiva masculina.",
+              "Cada ducto abre-se sobre o colículo seminal (veromontanum), lateralmente ao utrículo prostático."
+            ],
+            "en": [
+              "Cysts or calculi obstructing the ejaculatory ducts are a surgically treatable cause (transurethral resection) of obstructive male infertility.",
+              "Each duct opens onto the seminal colliculus (verumontanum), just lateral to the prostatic utricle."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais dois ductos se unem para formar o ducto ejaculatório e em qual segmento da uretra ele desemboca?",
+            "en": "Which two ducts unite to form the ejaculatory duct, and into which urethral segment does it open?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "male_urethra",
+      "title": {
+        "pt": "Uretra Masculina (4 Porções) e Glândula Bulbouretral",
+        "en": "Male Urethra (4 Parts) & Bulbourethral Gland",
+        "la": "Urethra Masculina et Glandula Bulbourethralis"
+      },
+      "items": [
+        {
+          "id": "sec:malerep:prostatic-urethra",
+          "system": "organs",
+          "number": 7,
+          "pin2d": [0.2, 1.03],
+          "names": {
+            "pt": "Uretra prostática e Colículo seminal (Veromontanum)",
+            "en": "Prostatic urethra & Seminal colliculus",
+            "la": "Pars prostatica urethrae et Colliculus seminalis"
+          },
+          "summary": {
+            "pt": "Porção mais larga e dilatável da uretra masculina (~3 cm, logo abaixo da curta porção pré-prostática/intramural), caracterizada na parede posterior pela crista uretral e pelo colículo seminal (veromontanum).",
+            "en": "Widest and most dilatable segment of the male urethra (~3 cm, just below the short preprostatic/intramural part), featuring the posterior urethral crest and seminal colliculus (verumontanum)."
+          },
+          "function": {
+            "pt": "Atua como via comum dos sistemas urinário e reprodutor, recebendo os óstios dos ductos ejaculatórios no colículo seminal e dezenas de dúctulos prostáticos nos seios prostáticos laterais.",
+            "en": "Serves as the shared conduit of the urinary and reproductive tracts, receiving the ejaculatory duct openings on the seminal colliculus and prostatic ductules in the lateral prostatic sinuses."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Na ressecção transuretral da próstata (RTU), o colículo seminal (veromontanum) é o limite anatômico distal obrigatório para preservar o esfíncter externo da uretra e evitar incontinência urinária.",
+              "O utrículo prostático no ápice do colículo seminal representa o remanescente embriológico do ducto paramesonéfrico (de Müller) no homem."
+            ],
+            "en": [
+              "During TURP, the seminal colliculus (verumontanum) is the critical distal landmark preserved to protect the external urethral sphincter and prevent urinary incontinence.",
+              "The prostatic utricle at the summit of the seminal colliculus is the male embryologic remnant of the paramesonephric (Müllerian) duct."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que o colículo seminal (veromontanum) é considerado uma referência cirúrgica essencial na ressecção transuretral da próstata?",
+            "en": "Why is the seminal colliculus (verumontanum) an essential surgical landmark during transurethral resection of the prostate?"
+          }
+        },
+        {
+          "id": "sec:malerep:membranous-urethra",
+          "system": "organs",
+          "number": 8,
+          "pin2d": [0.18, 0.94],
+          "names": {
+            "pt": "Uretra membranosa (Intermédia)",
+            "en": "Membranous (intermediate) urethra",
+            "la": "Pars membranacea urethrae"
+          },
+          "summary": {
+            "pt": "Segmento mais curto (~1–1,5 cm) e menos distensível da uretra masculina, atravessando o espaço perineal profundo e a membrana perineal entre o ápice da próstata e o bulbo do pênis.",
+            "en": "Shortest (~1–1.5 cm) and least distensible segment of the male urethra, traversing the deep perineal pouch and perineal membrane between the prostatic apex and bulb of the penis."
+          },
+          "function": {
+            "pt": "Conduz urina e sêmen através do assoalho pélvico sendo envolvida pelo músculo esfíncter externo voluntário da uretra (inervado pelo nervo pudendo S2–S4), garantindo a continência urinária consciente.",
+            "en": "Conducts urine and semen through the pelvic floor while encircled by the voluntary external urethral sphincter (pudendal nerve S2–S4), maintaining conscious urinary continence."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por estar rigidamente fixada à membrana perineal, é o local mais vulnerável à ruptura uretral posterior nas fraturas de bacia — sangue no meato e próstata elevada ao toque retal contraindicam sondagem vesical às cegas.",
+              "É um dos pontos mais estreitos da uretra (junto ao meato externo), exigindo manobra suave e lubrificação abundante durante cateterismo vesical."
+            ],
+            "en": [
+              "Rigidly tethered by the perineal membrane, it is the most common site of posterior urethral injury in pelvic fractures—blood at the meatus and a high-riding prostate contraindicate blind Foley catheterization.",
+              "Together with the external meatus, it is one of the narrowest points of the male urethra, requiring gentle technique and lubrication during catheterization."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que a presença de sangue no meato uretral após trauma pélvico contraindica a passagem imediata de sonda vesical de demora?",
+            "en": "Why does blood at the urethral meatus after pelvic trauma contraindicate immediate blind Foley catheter placement?"
+          }
+        },
+        {
+          "id": "sec:malerep:bulbourethral-gland",
+          "system": "organs",
+          "number": 9,
+          "pin2d": [0.28, 0.93],
+          "names": {
+            "pt": "Glândula bulbouretral (de Cowper)",
+            "en": "Bulbourethral (Cowper) gland",
+            "la": "Glandula bulbourethralis"
+          },
+          "summary": {
+            "pt": "Par de pequenas glândulas exócrinas do tamanho de uma ervilha alojadas posterolateralmente à uretra membranosa no espaço perineal profundo, cujos ductos perfuram a membrana perineal para abrir-se na uretra bulbar.",
+            "en": "Paired pea-sized exocrine glands situated posterolateral to the membranous urethra in the deep perineal pouch, whose ducts pierce the perineal membrane to open into the bulbar urethra."
+          },
+          "function": {
+            "pt": "Libera durante a excitação sexual secreção pré-ejaculatória mucosa, viscosa e alcalina que lubrifica a uretra esponjosa e neutraliza traços de urina ácida antes da passagem do sêmen.",
+            "en": "Releases a viscous, alkaline mucoid pre-ejaculatory secretion during sexual arousal that lubricates the spongy urethra and neutralizes residual acidic urine before ejaculation."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "É o homólogo embriológico masculino das glândulas vestibulares maiores (de Bartholin) na mulher.",
+              "Cistos ou siringoceles do ducto da glândula de Cowper podem causar obstrução urinária ou gotejamento pós-miccional em jovens."
+            ],
+            "en": [
+              "It is the male embryologic homologue of the greater vestibular (Bartholin) glands in females.",
+              "Cowper's duct cysts or syringoceles can cause urinary obstruction or post-void dribbling in young males."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual é a função fisiológica da secreção pré-ejaculatória das glândulas bulbouretrais (de Cowper) antes da ejaculação?",
+            "en": "What is the physiological function of pre-ejaculatory secretions from the bulbourethral (Cowper) glands before ejaculation?"
+          }
+        },
+        {
+          "id": "sec:malerep:spongy-urethra",
+          "system": "organs",
+          "number": 10,
+          "pin2d": [-0.26, 0.85],
+          "names": {
+            "pt": "Uretra esponjosa (Peniana)",
+            "en": "Spongy (penile) urethra",
+            "la": "Pars spongiosa urethrae"
+          },
+          "summary": {
+            "pt": "Segmento mais longo (~15 cm) da uretra masculina, estendendo-se do bulbo do pênis até a glande através de todo o comprimento do corpo esponjoso, recebendo os ductos das glândulas bulbouretrais e uretrais (de Littré).",
+            "en": "Longest segment (~15 cm) of the male urethra, running from the bulb of the penis to the glans through the entire corpus spongiosum and receiving the bulbourethral and urethral (Littré) gland ducts."
+          },
+          "function": {
+            "pt": "Conduz a urina e o sêmen ao longo da haste peniana até a fossa navicular e o meio externo, mantendo-se pérvia durante a ereção graças à baixa pressão relativa do corpo esponjoso.",
+            "en": "Conducts urine and semen along the penile shaft to the navicular fossa and exterior, remaining patent during erection owing to lower pressure within the corpus spongiosum."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Traumas em 'cavaleiro' (queda a cavaleiro sobre barra rígida) comprimem a uretra bulbar contra a sínfise púbica, causando extravasamento urinário no períneo superficial limitado pelas fáscias de Colles, Dartos e Scarpa.",
+              "Uretrites infecciosas recorrentes ou instrumentação podem gerar estenoses fibrosas da uretra esponjosa com redução progressiva do jato urinário."
+            ],
+            "en": [
+              "Straddle injuries crush the bulbar urethra against the pubic symphysis, causing urine extravasation into the superficial perineal pouch bounded by Colles, Dartos, and Scarpa fasciae.",
+              "Recurrent infectious urethritis or instrumentation can lead to fibrous anterior urethral strictures with progressive weakening of the urinary stream."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Para quais planos fasciais a urina extravasa após ruptura da uretra bulbar/esponjosa em um trauma em cavaleiro?",
+            "en": "Into which fascial planes does urine extravasate following rupture of the bulbar/spongy urethra in a straddle injury?"
+          }
+        },
+        {
+          "id": "sec:malerep:navicular-fossa",
+          "system": "organs",
+          "number": 11,
+          "pin2d": [-0.3, 0.47],
+          "names": {
+            "pt": "Fossa navicular e Óstio externo da uretra",
+            "en": "Navicular fossa & External urethral orifice",
+            "la": "Fossa navicularis et Ostium urethrae externum"
+          },
+          "summary": {
+            "pt": "Dilatação terminal fusiforme da uretra esponjosa no interior da glande (fossa navicular, revestida por epitélio escamoso estratificado) que se estreita abruptamente na fenda vertical do óstio externo da uretra (meato uretral).",
+            "en": "Terminal fusiform dilation of the spongy urethra within the glans (navicular fossa, lined by stratified squamous epithelium) narrowing abruptly into the vertical slit of the external urethral orifice (meatus)."
+          },
+          "function": {
+            "pt": "Organiza a hidrodinâmica final do jato urinário em fluxo laminar coeso através da geometria em fenda vertical do óstio externo.",
+            "en": "Shapes the final hydrodynamics of the urinary stream into a cohesive laminar jet via the vertical slit geometry of the external meatus."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O óstio externo é a porção mais estreita de toda a uretra masculina; estenose meatal provoca jato fino ou desviado.",
+              "Abertura congênita anormal do meato na face ventral do pênis define hipospádia (mais comum), enquanto na face dorsal define epispádia."
+            ],
+            "en": [
+              "The external urethral orifice is the narrowest point of the entire male urethra; meatal stenosis causes a thin or splayed urinary stream.",
+              "Congenital opening of the meatus on the ventral penile surface defines hypospadias (more common), whereas a dorsal opening defines epispadias."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual é a diferença anatômica entre hipospádia e epispádia quanto à posição do óstio externo da uretra?",
+            "en": "What is the anatomical difference between hypospadias and epispadias regarding the position of the external urethral orifice?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "penis",
+      "title": {
+        "pt": "Pênis (Corpos Eréteis e Glande)",
+        "en": "Penis (Erectile Bodies & Glans)",
+        "la": "Penis"
+      },
+      "items": [
+        {
+          "id": "sec:malerep:corpus-spongiosum",
+          "system": "organs",
+          "number": 12,
+          "pin2d": [-0.06, 0.87],
+          "names": {
+            "pt": "Corpo esponjoso do pênis",
+            "en": "Corpus spongiosum of penis",
+            "la": "Corpus spongiosum penis"
+          },
+          "summary": {
+            "pt": "Coluna erétil mediana ventral que envolve integralmente a uretra esponjosa, revestida por túnica albugínea mais fina e elástica que a dos corpos cavernosos; expande-se posteriormente no bulbo e distalmente na glande.",
+            "en": "Midline ventral erectile column completely surrounding the spongy urethra, wrapped in a thinner, more elastic tunica albuginea than the corpora cavernosa; expands posteriorly as the bulb and distally as the glans."
+          },
+          "function": {
+            "pt": "Acolchoa e mantém a uretra esponjosa aberta durante a ereção de alta pressão, permitindo a passagem livre do sêmen na ejaculação sem colabamento luminal.",
+            "en": "Cushions and keeps the spongy urethra patent during high-pressure erection, allowing unobstructed passage of semen during ejaculation."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por conter a uretra em seu eixo central, lesões penetrantes ou fraturas penianas graves podem acometer o corpo esponjoso e causar uretrorragia concomitante.",
+              "A irrigação principal provém da artéria do bulbo do pênis e da artéria uretral (ramos da artéria pudenda interna)."
+            ],
+            "en": [
+              "Because it houses the urethra centrally, penetrating trauma or severe penile fracture can involve the corpus spongiosum and cause concomitant urethral bleeding.",
+              "Its primary blood supply comes from the artery of the bulb of the penis and urethral artery (internal pudendal branches)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que o corpo esponjoso não atinge a mesma rigidez extrema dos corpos cavernosos durante a ereção?",
+            "en": "Why does the corpus spongiosum not reach the same extreme rigidity as the corpora cavernosa during erection?"
+          }
+        },
+        {
+          "id": "sec:malerep:corpus-cavernosum",
+          "system": "organs",
+          "number": 13,
+          "pin2d": [-0.34, 0.97],
+          "names": {
+            "pt": "Corpo cavernoso e Túnica albugínea",
+            "en": "Corpus cavernosum & Tunica albuginea",
+            "la": "Corpus cavernosum et Tunica albuginea"
+          },
+          "summary": {
+            "pt": "Par de cilindros eréteis dorsais preenchidos por espaços sinusoidais trabeculados irrigados pelas artérias profundas (cavernosas) do pênis e encapsulados pela espessa e resistente túnica albugínea e fáscia profunda (de Buck).",
+            "en": "Paired dorsal erectile cylinders filled with trabeculated sinusoidal spaces supplied by the deep (cavernosal) arteries of the penis and encased by the thick, tough tunica albuginea and deep fascia (Buck fascia)."
+          },
+          "function": {
+            "pt": "Responsável pela rigidez da ereção: sob estímulo parassimpático (S2–S4 via óxido nítrico), o relaxamento sinusoidal aumenta o influxo arterial e comprime as veias emissárias contra a túnica albugínea (mecanismo veno-oclusivo).",
+            "en": "Generates erectile rigidity: under parasympathetic stimulation (S2–S4 via nitric oxide), sinusoidal relaxation boosts arterial inflow and compresses emissary veins against the tunica albuginea (veno-occlusive mechanism)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A ruptura traumática da túnica albugínea durante a ereção constitui a fratura peniana ('estalo' audível, detumescência súbita e hematoma em berinjela), exigindo reparo cirúrgico de urgência.",
+              "O priapismo isquêmico (ereção dolorosa > 4 h nos corpos cavernosos com glande flácida) é emergência urológica pelo risco de fibrose cavernosa e disfunção erétil definitiva."
+            ],
+            "en": [
+              "Traumatic rupture of the tunica albuginea during erection causes penile fracture (audible snap, rapid detumescence, and eggplant hematoma), requiring urgent surgical repair.",
+              "Ischemic priapism (painful erection > 4 h in the corpora cavernosa with a soft glans) is a urologic emergency due to risk of cavernosal fibrosis and permanent erectile dysfunction."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Como o mecanismo veno-oclusivo junto à túnica albugínea sustenta a rigidez dos corpos cavernosos durante a ereção?",
+            "en": "How does the veno-occlusive mechanism against the tunica albuginea sustain rigidity of the corpora cavernosa during erection?"
+          }
+        },
+        {
+          "id": "sec:malerep:bulb-of-penis",
+          "system": "organs",
+          "number": 14,
+          "pin2d": [0.24, 0.83],
+          "names": {
+            "pt": "Bulbo do pênis (Raiz)",
+            "en": "Bulb of penis (Root)",
+            "la": "Bulbus penis"
+          },
+          "summary": {
+            "pt": "Extremidade posterior dilatada e fixa do corpo esponjoso no espaço perineal superficial, aderida à face inferior da membrana perineal e revestida externamente pelo músculo bulboesponjoso.",
+            "en": "Dilated fixed posterior end of the corpus spongiosum in the superficial perineal pouch, attached to the inferior surface of the perineal membrane and enveloped externally by the bulbospongiosus muscle."
+          },
+          "function": {
+            "pt": "Ancora a raiz do pênis (junto aos ramos dos corpos cavernosos) e, pela contração rítmica do músculo bulboesponjoso (nervo pudendo), expulsa as últimas gotas de urina e impulsiona o sêmen na fase de expulsão da ejaculação.",
+            "en": "Anchors the root of the penis (alongside the crura of the corpora cavernosa) and, via rhythmic contraction of the bulbospongiosus muscle (pudendal nerve), expels terminal drops of urine and propels semen during ejaculation."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A uretra penetra a face superior do bulbo do pênis logo após cruzar a membrana perineal, formando a curvatura uretral bulbar — ponto clássico de falso trajeto em sondagens forçadas.",
+              "O nervo pudendo (S2–S4) comanda a contração somática rítmica do músculo bulboesponjoso durante o orgasmo."
+            ],
+            "en": [
+              "The urethra enters the superior aspect of the penile bulb right after piercing the perineal membrane, forming the bulbar urethral curve—a classic site for false passages during forceful catheterization.",
+              "The pudendal nerve (S2–S4) drives rhythmic somatic contraction of the bulbospongiosus muscle during orgasm."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual músculo estriado envolve o bulbo do pênis e qual é seu papel tanto na micção quanto na ejaculação?",
+            "en": "Which striated muscle wraps around the bulb of the penis, and what is its role in both micturition and ejaculation?"
+          }
+        },
+        {
+          "id": "sec:malerep:glans-penis",
+          "system": "organs",
+          "number": 15,
+          "pin2d": [-0.37, 0.57],
+          "names": {
+            "pt": "Glande do pênis (Coroa e Colo)",
+            "en": "Glans penis (Corona & Neck)",
+            "la": "Glans penis (Corona et Collum glandis)"
+          },
+          "summary": {
+            "pt": "Expansão cônica distal do corpo esponjoso que recobre em capuz as extremidades arredondadas dos corpos cavernosos, delimitada posteriormente pela margem saliente da coroa da glande e pelo sulco balanoprepucial (colo).",
+            "en": "Conical distal expansion of the corpus spongiosum capping the rounded tips of the corpora cavernosa, bounded posteriorly by the prominent corona of the glans and the balanopreputial sulcus (neck)."
+          },
+          "function": {
+            "pt": "Atua como amortecedor vascular distal durante a penetração e principal zona sensitiva erógena do pênis, ricamente inervada pelo nervo dorsal do pênis (ramo terminal do nervo pudendo).",
+            "en": "Acts as a distal vascular cushion during intercourse and the primary sensory erogenous zone of the penis, richly innervated by the dorsal nerve of the penis (terminal branch of the pudendal nerve)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A drenagem linfática da glande dirige-se aos linfonodos inguinais profundos e ilíacos externos, diferentemente da pele peniana e escroto (linfonodos inguinais superficiais).",
+              "A incapacidade de retrair o prepúcio sobre a glande caracteriza fimose; a retenção do prepúcio retraído estrangulando o colo da glande define parafimose (emergência urológica)."
+            ],
+            "en": [
+              "Lymphatics of the glans drain to deep inguinal and external iliac lymph nodes, unlike penile/scrotal skin (superficial inguinal nodes).",
+              "Inability to retract the foreskin over the glans defines phimosis; a retracted foreskin trapped behind the corona causing strangulation defines paraphimosis (a urologic emergency)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual estrutura erétil se expande distalmente para formar a glande do pênis e qual nervo provê sua inervação sensitiva?",
+            "en": "Which erectile body expands distally to form the glans penis, and which nerve provides its sensory innervation?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "testis_spermatic",
+      "title": {
+        "pt": "Testículo, Epidídimo e Ducto Deferente",
+        "en": "Testis, Epididymis & Ductus Deferens",
+        "la": "Testis, Epididymis et Ductus Deferens"
+      },
+      "items": [
+        {
+          "id": "sec:malerep:testis",
+          "system": "organs",
+          "number": 16,
+          "pin2d": [-0.08, 0.57],
+          "names": {
+            "pt": "Testículo",
+            "en": "Testis",
+            "la": "Testis"
+          },
+          "summary": {
+            "pt": "Gônada masculina ovoide par suspensa no escroto pelo funículo espermático, revestida pela túnica albugínea fibrosa e pela túnica vaginal serosa, e dividida internamente em lóbulos contendo túbulos seminíferos e células intersticiais de Leydig.",
+            "en": "Paired ovoid male gonad suspended in the scrotum by the spermatic cord, encased by the fibrous tunica albuginea and serous tunica vaginalis, and partitioned into lobules containing seminiferous tubules and Leydig cells."
+          },
+          "function": {
+            "pt": "Realiza a espermatogênese nos túbulos seminíferos (com suporte das células de Sertoli em temperatura ~2 °C abaixo da corporal) e secreta testosterona pelas células de Leydig.",
+            "en": "Performs spermatogenesis within the seminiferous tubules (supported by Sertoli cells at ~2 °C below core temperature) and secretes testosterone from interstitial Leydig cells."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A drenagem venosa pelo plexo pampiniforme converge na veia testicular esquerda em ângulo reto para a veia renal esquerda, explicando a predominância da varicocele à esquerda; linfáticos drenam para linfonodos para-aórticos (não inguinais).",
+              "Torção testicular (dor escrotal súbita intensa, testículo elevado/horizontalizado e reflexo cremastérico ausente) é emergência cirúrgica com janela ideal de 6 horas para salvamento gonadal."
+            ],
+            "en": [
+              "Venous drainage via the pampiniform plexus empties into the left renal vein at a right angle on the left, explaining left-sided varicocele predominance; lymphatics drain to para-aortic (not inguinal) nodes.",
+              "Testicular torsion (acute severe scrotal pain, high-riding transverse testis, absent cremasteric reflex) is a surgical emergency with an ideal 6-hour salvage window."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Para qual cadeia linfonodal drenam os tumores do testículo e por que ela difere da drenagem da pele do escroto?",
+            "en": "To which lymph node chain do testicular tumors drain, and why does this differ from scrotal skin drainage?"
+          }
+        },
+        {
+          "id": "sec:malerep:epididymis",
+          "system": "organs",
+          "number": 17,
+          "pin2d": [-0.1, 0.76],
+          "names": {
+            "pt": "Epidídimo (Cabeça, Corpo e Cauda)",
+            "en": "Epididymis (Head, Body & Tail)",
+            "la": "Epididymis"
+          },
+          "summary": {
+            "pt": "Estrutura em vírgula acoplada às faces superior e posterior do testículo, formada por um ducto único intensamente enovelado (~6 metros) subdividido em cabeça (recebe os dúctulos eferentes), corpo e cauda (contínua com o ducto deferente).",
+            "en": "Comma-shaped structure applied to the superior and posterior aspects of the testis, composed of a single tightly coiled duct (~6 meters) divided into head (receiving efferent ductules), body, and tail (continuous with the ductus deferens)."
+          },
+          "function": {
+            "pt": "Reabsorve fluido testicular e promove a maturação bioquímica, aquisição de motilidade progressiva e armazenamento prolongado dos espermatozoides na cauda até a ejaculação.",
+            "en": "Reabsorbs testicular fluid and promotes biochemical maturation, acquisition of progressive motility, and storage of spermatozoa in the tail until ejaculation."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Na epididimite aguda (geralmente por infecção ascendente da uretra/próstata), a elevação manual do escroto alivia a dor (sinal de Prehn positivo), auxiliando na diferenciação clínica da torção testicular.",
+              "Cistos benignos preenchidos por líquido espermático na cabeça do epidídimo constituem a espermatocele, tipicamente transiluminável ao exame físico."
+            ],
+            "en": [
+              "In acute epididymitis (typically ascending urethral/prostatic infection), manual scrotal elevation relieves pain (positive Prehn sign), helping distinguish it from testicular torsion.",
+              "Benign sperm-filled cysts of the epididymal head form a spermatocele, typically transilluminating on physical examination."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais transformações funcionais ocorrem nos espermatozoides durante sua passagem pela cabeça, corpo e cauda do epidídimo?",
+            "en": "What functional changes do spermatozoa undergo while traversing the head, body, and tail of the epididymis?"
+          }
+        },
+        {
+          "id": "sec:malerep:ductus-deferens",
+          "system": "organs",
+          "number": 18,
+          "pin2d": [-0.2, 1.22],
+          "names": {
+            "pt": "Ducto deferente (Canal deferente)",
+            "en": "Ductus deferens (Vas deferens)",
+            "la": "Ductus deferens"
+          },
+          "summary": {
+            "pt": "Ducto de parede muscular lisa muito espessa (~45 cm) que nasce da cauda do epidídimo, ascende no funículo espermático através do canal inguinal, cruza superiormente ao ureter atrás da bexiga e dilata-se na ampola do ducto deferente.",
+            "en": "Thick-walled smooth muscle duct (~45 cm) arising from the tail of the epididymis, ascending within the spermatic cord through the inguinal canal, crossing superior to the ureter behind the bladder, and expanding into the ampulla."
+          },
+          "function": {
+            "pt": "Impulsiona rapidamente os espermatozoides da cauda do epidídimo até o ducto ejaculatório por meio de contrações peristálticas vigorosas (inervação simpática) durante a fase de emissão da ejaculação.",
+            "en": "Rapidly propels spermatozoa from the epididymal tail to the ejaculatory duct via vigorous sympathetic peristaltic contractions during the emission phase of ejaculation."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por sua parede muscular espessa e firme ('consistência al dente'), é facilmente palpável no escroto superior e constitui o alvo cirúrgico da vasectomia (esterilização masculina).",
+              "A agenesia congênita bilateral dos ductos deferentes (CBAVD) é fortemente associada a mutações no gene CFTR da fibrose cística."
+            ],
+            "en": [
+              "Its thick, firm muscular wall makes it easily palpable in the upper scrotum as the surgical target for vasectomy (male sterilization).",
+              "Congenital bilateral absence of the vas deferens (CBAVD) is strongly associated with CFTR gene mutations in cystic fibrosis."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual estrutura urinária o ducto deferente cruza superiormente na cavidade pélvica antes de formar a ampola atrás da bexiga?",
+            "en": "Which urinary structure does the ductus deferens cross superiorly in the pelvis before forming its ampulla behind the bladder?"
+          }
+        }
+      ]
+    }
+  ]
+}

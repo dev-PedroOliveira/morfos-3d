@@ -1,0 +1,612 @@
+{
+  "specimenId": "female_reproductive",
+  "version": 2,
+  "groups": [
+    {
+      "id": "uterus_cervix",
+      "title": {
+        "pt": "Útero e Colo Uterino",
+        "en": "Uterus & Cervix",
+        "la": "Uterus et Cervix Uteri"
+      },
+      "items": [
+        {
+          "id": "sec:femrep:uterine-fundus",
+          "system": "organs",
+          "number": 1,
+          "pin2d": [
+            0,
+            1.24
+          ],
+          "names": {
+            "pt": "Fundo do útero",
+            "en": "Fundus of uterus",
+            "la": "Fundus uteri"
+          },
+          "summary": {
+            "pt": "Porção superior arredondada e abobadada do útero situada acima do plano de entrada das tubas uterinas, revestida externamente pelo perimétrio.",
+            "en": "Rounded dome-shaped superior portion of the uterus lying above the entry plane of the uterine tubes, covered externally by perimetrium."
+          },
+          "function": {
+            "pt": "Acomoda a expansão ascendente do útero gravídico e serve como marco anatômico direto para mensuração da altura uterina no acompanhamento pré-natal.",
+            "en": "Accommodates upward expansion of the gravid uterus and serves as the primary clinical landmark for fundal height measurement in prenatal care."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Relaciona-se superiormente com alças intestinais e anteriormente com a bexiga através da escavação vesicouterina; na gestação, atinge a cicatriz umbilical por volta da 20ª semana.",
+              "A atonia uterina pós-parto é identificada à palpação como fundo uterino amolecido e elevado, sendo a principal causa de hemorragia pós-parto."
+            ],
+            "en": [
+              "Relates superiorly to intestinal loops and anteriorly to the bladder across the vesicouterine pouch; during pregnancy it reaches the umbilicus at roughly 20 weeks.",
+              "Postpartum uterine atony presents as a boggy, elevated fundus on palpation and is the leading cause of postpartum hemorrhage."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual parâmetro obstétrico clínico utiliza o fundo do útero como referência direta, e com qual escavação peritoneal ele se relaciona anteriormente?",
+            "en": "Which clinical obstetric measurement uses the uterine fundus as its direct landmark, and which peritoneal pouch lies anterior to it?"
+          }
+        },
+        {
+          "id": "sec:femrep:uterine-cavity",
+          "system": "organs",
+          "number": 2,
+          "pin2d": [
+            0,
+            1.12
+          ],
+          "names": {
+            "pt": "Cavidade uterina",
+            "en": "Uterine cavity",
+            "la": "Cavitas uteri"
+          },
+          "summary": {
+            "pt": "Espaço virtual triangular no interior do corpo do útero, comunicando-se superiormente com os dois óstios uterinos das tubas e inferiormente com o canal cervical.",
+            "en": "Triangular potential space within the uterine body communicating superiorly with the two uterine tube ostia and inferiorly with the cervical canal."
+          },
+          "function": {
+            "pt": "Recebe o blastocisto para nidação e sustenta o desenvolvimento embrionário e fetal durante toda a gestação.",
+            "en": "Receives the blastocyst for implantation and supports embryonic and fetal development throughout pregnancy."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Avaliada diretamente por ultrassonografia transvaginal e histeroscopia na investigação de pólipos endometriais, miomas submucosos, malformações müllerianas (útero septado/bicorno) e sangramento uterino anormal.",
+              "Sinéquias intrauterinas após curetagem vigorosa podem obliterar a cavidade (síndrome de Asherman), causando amenorreia secundária e infertilidade."
+            ],
+            "en": [
+              "Directly evaluated via transvaginal ultrasound and hysteroscopy for endometrial polyps, submucosal fibroids, Müllerian anomalies (septate/bicornuate uterus), and abnormal bleeding.",
+              "Intrauterine adhesions after vigorous curettage can obliterate the cavity (Asherman syndrome), causing secondary amenorrhea and infertility."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Com quais três aberturas anatômicas a cavidade uterina se comunica em seus ângulos superior e inferior?",
+            "en": "With which three anatomical openings does the uterine cavity communicate at its superior and inferior angles?"
+          }
+        },
+        {
+          "id": "sec:femrep:endometrium",
+          "system": "organs",
+          "number": 3,
+          "pin2d": [
+            -0.055,
+            1.14
+          ],
+          "names": {
+            "pt": "Endométrio",
+            "en": "Endometrium",
+            "la": "Endometrium (Tunica mucosa)"
+          },
+          "summary": {
+            "pt": "Túnica mucosa interna do útero composta por uma camada basal profunda (regenerativa) e uma camada funcional superficial ricamente vascularizada por artérias espiraladas.",
+            "en": "Inner mucosal lining of the uterus comprising a deep regenerative stratum basale and a superficial stratum functionale richly supplied by spiral arteries."
+          },
+          "function": {
+            "pt": "Sofre proliferação e diferenciação secretora cíclicas sob estrogênio e progesterona para preparar a nidação, descamando durante a menstruação na ausência de gestação.",
+            "en": "Undergoes cyclic proliferation and secretory differentiation under estrogen and progesterone to prepare for implantation, shedding at menstruation if conception does not occur."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A presença de glândulas e estroma endometriais fora da cavidade uterina define a endometriose (dor pélvica cíclica, dismenorreia e infertilidade), enquanto sua invasão no miométrio define a adenomiose.",
+              "O espessamento endometrial na pós-menopausa exige investigação para hiperplasia ou carcinoma de endométrio."
+            ],
+            "en": [
+              "Endometrial glands and stroma outside the uterine cavity define endometriosis (cyclic pelvic pain, dysmenorrhea, infertility), while invasion into the myometrium defines adenomyosis.",
+              "Postmenopausal endometrial thickening warrants evaluation for endometrial hyperplasia or carcinoma."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual camada do endométrio descama na menstruação, qual a regenera, e qual é a diferença entre endometriose e adenomiose?",
+            "en": "Which endometrial layer sheds during menstruation, which regenerates it, and how does endometriosis differ from adenomyosis?"
+          }
+        },
+        {
+          "id": "sec:femrep:myometrium",
+          "system": "organs",
+          "number": 4,
+          "pin2d": [
+            0.08,
+            1.08
+          ],
+          "names": {
+            "pt": "Miométrio e Perimétrio",
+            "en": "Myometrium & Perimetrium",
+            "la": "Myometrium et Perimetrium"
+          },
+          "summary": {
+            "pt": "Camada muscular lisa espessa (miométrio) organizada em feixes entrelaçados, revestida externamente pela serosa peritoneal (perimétrio).",
+            "en": "Thick smooth muscle layer (myometrium) arranged in interwoven bundles, covered externally by the peritoneal serosa (perimetrium)."
+          },
+          "function": {
+            "pt": "Gera as contrações expulsivas do trabalho de parto e, após a dequitação placentária, comprime mecanicamente os ramos da artéria uterina (ligaduras vivas de Pinard) para conter o sangramento.",
+            "en": "Generates expulsive contractions during labor and, after placental delivery, mechanically compresses branches of the uterine artery (living ligatures) to achieve hemostasis."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Sítio de origem dos leiomiomas (miomas uterinos), os tumores benignos mais comuns do trato genital feminino (submucosos, intramurais ou subserosos).",
+              "Na histerectomia, atenção cirúrgica máxima ao ureter que cruza inferiormente à artéria uterina junto ao colo (regra clássica \"água sob a ponte\")."
+            ],
+            "en": [
+              "Site of origin of uterine leiomyomas (fibroids), the most common benign tumors of the female genital tract (submucosal, intramural, or subserosal).",
+              "During hysterectomy, surgeons carefully protect the ureter crossing inferior to the uterine artery near the cervix (classic rule: \"water under the bridge\")."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "O que significa a regra cirúrgica \"água sob a ponte\" na irrigação uterina e como o miométrio controla o sangramento após o parto?",
+            "en": "What does the surgical rule \"water under the bridge\" refer to in uterine blood supply, and how does the myometrium control postpartum bleeding?"
+          }
+        },
+        {
+          "id": "sec:femrep:internal-os",
+          "system": "organs",
+          "number": 5,
+          "pin2d": [
+            0,
+            1.03
+          ],
+          "names": {
+            "pt": "Istmo uterino e Óstio interno do colo",
+            "en": "Uterine isthmus & Internal cervical os",
+            "la": "Isthmus uteri et Ostium anatomicum uteri internum"
+          },
+          "summary": {
+            "pt": "Região de estreitamento (~1 cm) entre o corpo uterino e o colo, contendo o óstio interno que marca a transição entre a cavidade uterina e o canal cervical.",
+            "en": "Narrowed ~1 cm junction between the uterine body and cervix containing the internal os, marking the transition from the uterine cavity into the cervical canal."
+          },
+          "function": {
+            "pt": "Mantém o fechamento mecânico da cavidade uterina durante a gestação e, no terceiro trimestre, distende-se formando o segmento uterino inferior.",
+            "en": "Maintains mechanical closure of the uterine cavity during gestation and stretches in the third trimester to form the lower uterine segment."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O segmento uterino inferior derivado do istmo é o local padrão da histerotomia segmentar transversa na cesariana por ter parede mais fina e menor sangramento.",
+              "A dilatação indolor precoce do óstio interno no segundo trimestre caracteriza a insuficiência istmocervical, tratada com cerclagem cervical."
+            ],
+            "en": [
+              "The lower uterine segment derived from the isthmus is the standard site for transverse cesarean hysterotomy because it is thinner and bleeds less.",
+              "Painless early dilation of the internal os in the second trimester characterizes cervical insufficiency, managed with cervical cerclage."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Em qual estrutura obstétrica o istmo uterino se transforma durante a gestação, e por que ela é o local preferido para a incisão da cesariana?",
+            "en": "What obstetric structure does the uterine isthmus become during pregnancy, and why is it the preferred site for a cesarean incision?"
+          }
+        },
+        {
+          "id": "sec:femrep:cervical-canal",
+          "system": "organs",
+          "number": 6,
+          "pin2d": [
+            0,
+            0.96
+          ],
+          "names": {
+            "pt": "Canal cervical",
+            "en": "Cervical canal",
+            "la": "Canalis cervicis uteri"
+          },
+          "summary": {
+            "pt": "Conduto fusiforme no interior do colo do útero revestido por epitélio colunar simples mucossecretor organizado em pregas palmadas.",
+            "en": "Fusiform channel inside the cervix lined by mucus-secreting simple columnar epithelium arranged in palmate folds."
+          },
+          "function": {
+            "pt": "Secreta o tampão mucoso cervical (barreira antimicrobiana que se torna fina e filante na ovulação para facilitar a ascensão espermática) e é sustentado pelos ligamentos cardinais (de Mackenrodt) e uterossacrais.",
+            "en": "Secretes the cervical mucus plug (an antimicrobial barrier that thins at ovulation to facilitate sperm ascent) and is supported by the cardinal (Mackenrodt) and uterosacral ligaments."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A frouxidão dos ligamentos cardinais e uterossacrais contribui para o prolapso uterino em multíparas ou após a menopausa.",
+              "A obstrução de glândulas endocervicais mucossecretoras forma os cistos de Naboth, achado benigno muito frequente ao exame especular."
+            ],
+            "en": [
+              "Laxity of the cardinal and uterosacral ligaments contributes to uterine prolapse in multiparous or postmenopausal women.",
+              "Obstruction of mucus-secreting endocervical glands produces Nabothian cysts, a common benign finding on speculum examination."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais ligamentos pélvicos oferecem a principal sustentação passiva ao colo do útero e como o muco do canal cervical muda no período ovulatório?",
+            "en": "Which pelvic ligaments provide primary passive support to the cervix, and how does cervical mucus change around ovulation?"
+          }
+        },
+        {
+          "id": "sec:femrep:external-os",
+          "system": "organs",
+          "number": 7,
+          "pin2d": [
+            0.025,
+            0.895
+          ],
+          "names": {
+            "pt": "Colo do útero (Ectocérvice e Óstio externo)",
+            "en": "Cervix (Ectocervix & External os)",
+            "la": "Portio vaginalis cervicis et Ostium uteri"
+          },
+          "summary": {
+            "pt": "Porção vaginal do colo uterino que se projeta na cúpula vaginal, delimitada pelos lábios anterior e posterior ao redor do óstio externo do útero.",
+            "en": "Vaginal portion of the cervix projecting into the upper vagina, bounded by anterior and posterior lips surrounding the external os."
+          },
+          "function": {
+            "pt": "Marca o encontro entre o epitélio escamoso da ectocérvice e o epitélio colunar da endocérvice (junção escamocolunar / zona de transformação).",
+            "en": "Marks the meeting point between stratified squamous ectocervical epithelium and columnar endocervical epithelium (squamocolumnar junction / transformation zone)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A zona de transformação junto ao óstio externo é o sítio obrigatório de coleta do exame citopatológico (Papanicolau) e a origem principal do carcinoma cervical associado ao HPV.",
+              "O óstio externo é tipicamente puntiforme em nulíparas e assume aspecto em fenda transversa após parto vaginal."
+            ],
+            "en": [
+              "The transformation zone at the external os is the mandatory sampling site for Pap smear screening and the primary origin of HPV-associated cervical carcinoma.",
+              "The external os is typically pinpoint/circular in nulliparous women and becomes a transverse slit after vaginal delivery."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que a coleta do exame de Papanicolau deve abranger obrigatoriamente a junção escamocolunar junto ao óstio externo do colo?",
+            "en": "Why must a Pap smear specifically sample the squamocolumnar junction near the external cervical os?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vagina",
+      "title": {
+        "pt": "Vagina e Fórnices",
+        "en": "Vagina & Fornices",
+        "la": "Vagina et Fornices"
+      },
+      "items": [
+        {
+          "id": "sec:femrep:vaginal-fornix",
+          "system": "organs",
+          "number": 8,
+          "pin2d": [
+            -0.055,
+            0.9
+          ],
+          "names": {
+            "pt": "Fórnice vaginal (Lateral / Anterior / Posterior)",
+            "en": "Vaginal fornix (Lateral / Anterior / Posterior)",
+            "la": "Fornix vaginae"
+          },
+          "summary": {
+            "pt": "Recesso anular na extremidade superior da vagina ao redor da porção vaginal do colo, dividido em fórnices anterior, posterior e laterais.",
+            "en": "Annular recess at the upper end of the vagina surrounding the vaginal cervix, subdivided into anterior, posterior, and lateral fornices."
+          },
+          "function": {
+            "pt": "Recebe o colo uterino na cúpula vaginal e coloca a parede vaginal superior em contato íntimo com o fundo de saco peritoneal posterior (escavação retouterina).",
+            "en": "Cradles the cervix within the upper vagina and brings the superior vaginal wall into direct apposition with the posterior peritoneal cul-de-sac (rectouterine pouch)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O fórnice posterior é o mais profundo e separa-se da escavação retouterina (fundo de saco de Douglas) apenas pela parede vaginal e peritônio — permitindo acesso por culdocentese ou palpação de coleções pélvicas e hemoperitônio.",
+              "Os ureteres passam muito próximos aos fórnices laterais ao se dirigirem à bexiga."
+            ],
+            "en": [
+              "The posterior fornix is deepest and separated from the rectouterine pouch (pouch of Douglas) only by vaginal wall and peritoneum—allowing culdocentesis or palpation of pelvic fluid/hemoperitoneum.",
+              "The ureters pass very close to the lateral fornices on their way to the urinary bladder."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual escavação peritoneal faz contato direto com o fórnice vaginal posterior e qual é a importância clínica dessa relação?",
+            "en": "Which peritoneal pouch directly contacts the posterior vaginal fornix, and what is the clinical significance of this relationship?"
+          }
+        },
+        {
+          "id": "sec:femrep:vaginal-rugae",
+          "system": "organs",
+          "number": 9,
+          "pin2d": [
+            0,
+            0.72
+          ],
+          "names": {
+            "pt": "Canal vaginal e Rugas vaginais",
+            "en": "Vaginal canal & Vaginal rugae",
+            "la": "Vagina et Rugae vaginales"
+          },
+          "summary": {
+            "pt": "Conduto fibromuscular elástico (7 a 9 cm) revestido por epitélio escamoso estratificado não queratinizado com colunas e pregas mucosas transversais (rugas vaginais).",
+            "en": "Elastic fibromuscular tube (7–9 cm) lined by non-keratinized stratified squamous epithelium thrown into columns and transverse mucosal folds (vaginal rugae)."
+          },
+          "function": {
+            "pt": "Permite ampla distensibilidade durante a relação sexual e o parto vaginal, além de abrigar microbiota lactobacilar produtora de ácido lático que mantém o pH ácido protetor (3,8–4,5).",
+            "en": "Provides marked distensibility during intercourse and vaginal delivery, while hosting lactobacilli that produce lactic acid to maintain a protective acidic pH (3.8–4.5)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A queda estrogênica na pós-menopausa causa apagamento das rugas vaginais, adelgaçamento mucoso e elevação do pH (síndrome geniturinária da menopausa / vaginite atrófica).",
+              "O desequilíbrio da microbiota lactobacilar eleva o pH vaginal e favorece vaginose bacteriana."
+            ],
+            "en": [
+              "Postmenopausal estrogen decline flattens the vaginal rugae, thins the mucosa, and raises pH (genitourinary syndrome of menopause / atrophic vaginitis).",
+              "Disruption of lactobacillary flora raises vaginal pH and predisposes to bacterial vaginosis."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual é a função mecânica das rugas vaginais e como a microbiota vaginal protege contra infecções?",
+            "en": "What is the mechanical function of the vaginal rugae, and how does the vaginal microbiome protect against infection?"
+          }
+        },
+        {
+          "id": "sec:femrep:vaginal-wall",
+          "system": "organs",
+          "number": 10,
+          "pin2d": [
+            0.065,
+            0.65
+          ],
+          "names": {
+            "pt": "Parede fibromuscular da vagina",
+            "en": "Fibromuscular vaginal wall",
+            "la": "Tunica muscularis vaginae"
+          },
+          "summary": {
+            "pt": "Parede elástica formada por mucosa, túnica muscular lisa (camadas longitudinal externa e circular interna) e adventícia rica em fibras elásticas e plexo venoso vaginal.",
+            "en": "Elastic wall composed of mucosa, smooth muscle coat (outer longitudinal and inner circular layers), and an adventitia rich in elastic fibers and the vaginal venous plexus."
+          },
+          "function": {
+            "pt": "Oferece sustentação elástica e vascularização (via artérias vaginal e ramos da artéria uterina), separando o canal vaginal da bexiga/uretra anteriormente e do reto posteriormente.",
+            "en": "Provides elastic support and blood supply (via vaginal arteries and uterine artery branches), separating the vaginal lumen from the bladder/urethra anteriorly and rectum posteriorly."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O enfraquecimento do assoalho pélvico e das fáscias vesicovaginal ou retovaginal leva ao abaulamento da parede vaginal anterior (cistocele) ou posterior (retocele).",
+              "Traumas obstétricos prolongados podem originar fístulas vesicovaginais ou retovaginais através dessas paredes contíguas."
+            ],
+            "en": [
+              "Weakening of the pelvic floor and vesicovaginal or rectovaginal fascia leads to herniation of the anterior (cystocele) or posterior (rectocele) vaginal wall.",
+              "Prolonged obstructed labor can create vesicovaginal or rectovaginal fistulas across these adjacent walls."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais órgãos pélvicos vizinhos às paredes anterior e posterior da vagina explicam o surgimento de cistocele e retocele?",
+            "en": "Which pelvic organs adjacent to the anterior and posterior vaginal walls account for cystocele and rectocele?"
+          }
+        },
+        {
+          "id": "sec:femrep:vaginal-orifice",
+          "system": "organs",
+          "number": 11,
+          "pin2d": [
+            0,
+            0.43
+          ],
+          "names": {
+            "pt": "Óstio da vagina (Intróito vaginal)",
+            "en": "Vaginal orifice (Introitus)",
+            "la": "Ostium vaginae"
+          },
+          "summary": {
+            "pt": "Abertura inferior da vagina no vestíbulo da vagina, localizada posteriormente ao óstio externo da uretra e parcialmente delimitada pela membrana himenal ou carúnculas himenais.",
+            "en": "Inferior opening of the vagina into the vaginal vestibule, positioned posterior to the external urethral orifice and bordered by the hymen or hymenal caruncles."
+          },
+          "function": {
+            "pt": "Constitui a via de saída do fluxo menstrual e do canal de parto, sendo circundada pelos músculos bulboesponjosos, corpo perineal e ductos das glândulas vestibulares maiores (de Bartholin).",
+            "en": "Serves as the outlet for menstrual flow and the birth canal, surrounded by the bulbospongiosus muscles, perineal body, and ducts of the greater vestibular (Bartholin) glands."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A obstrução do ducto da glândula de Bartholin na margem posterolateral do intróito provoca cisto ou abscesso de Bartholin (bartolinite).",
+              "A inervação sensitiva do terço inferior da vagina e do intróito é somática (nervo pudendo, S2–S4), ao passo que os dois terços superiores têm inervação visceral."
+            ],
+            "en": [
+              "Obstruction of a Bartholin gland duct at the posterolateral margin of the introitus causes a Bartholin cyst or abscess.",
+              "Sensory innervation of the lower third of the vagina and introitus is somatic (pudendal nerve, S2–S4), whereas the upper two-thirds are viscerally innervated."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual nervo fornece inervação sensitiva somática ao intróito vaginal e qual glândula desemboca em sua margem posterolateral?",
+            "en": "Which nerve supplies somatic sensation to the vaginal introitus, and which gland opens along its posterolateral margin?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tubes_ovaries",
+      "title": {
+        "pt": "Tubas Uterinas, Ovários e Ligamentos",
+        "en": "Uterine Tubes, Ovaries & Ligaments",
+        "la": "Tubae Uterinae, Ovaria et Ligamenta"
+      },
+      "items": [
+        {
+          "id": "sec:femrep:tubal-isthmus",
+          "system": "organs",
+          "number": 12,
+          "pin2d": [
+            -0.2,
+            1.18
+          ],
+          "names": {
+            "pt": "Istmo e Parte uterina da tuba uterina",
+            "en": "Isthmus & Uterine part of uterine tube",
+            "la": "Isthmus et Pars uterina tubae uterinae"
+          },
+          "summary": {
+            "pt": "Segmento medial estreito e de parede muscular espessa da tuba uterina que se continua na parte intramural (uterina) ao penetrar o corno do útero.",
+            "en": "Narrow, thick-walled medial segment of the uterine tube continuing into the intramural (uterine) part as it pierces the uterine horn."
+          },
+          "function": {
+            "pt": "Transporta o zigoto em clivagem da ampola até a cavidade uterina por batimento ciliar e peristaltismo muscular coordenado.",
+            "en": "Transports the cleaving zygote from the ampulla into the uterine cavity via ciliary beating and coordinated muscular peristalsis."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por seu trajeto acessível e calibre uniforme, o istmo é o segmento classicamente escolhido na laqueadura tubária.",
+              "Em virtude do lúmen muito estreito, uma gravidez ectópica implantada no istmo rompe mais precocemente e com sangramento mais intenso do que na ampola."
+            ],
+            "en": [
+              "Because of its uniform caliber and accessibility, the isthmus is the classic site for tubal ligation.",
+              "Due to its very narrow lumen, an isthmic ectopic pregnancy ruptures earlier and with more brisk hemorrhage than an ampullary ectopic."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que uma gravidez ectópica localizada no istmo tubário tende a romper mais cedo do que na ampola?",
+            "en": "Why does an ectopic pregnancy implanted in the tubal isthmus tend to rupture earlier than one in the ampulla?"
+          }
+        },
+        {
+          "id": "sec:femrep:tubal-ampulla",
+          "system": "organs",
+          "number": 13,
+          "pin2d": [
+            -0.31,
+            1.36
+          ],
+          "names": {
+            "pt": "Ampola da tuba uterina",
+            "en": "Ampulla of uterine tube",
+            "la": "Ampulla tubae uterinae"
+          },
+          "summary": {
+            "pt": "Porção mais longa, tortuosa e dilatada da tuba uterina, suspensa pela mesossalpinge do ligamento largo e revestida por mucosa intensamente pregueada com células ciliadas.",
+            "en": "Longest, widest, and most tortuous segment of the uterine tube, suspended by the mesosalpinx of the broad ligament and lined by richly folded ciliated mucosa."
+          },
+          "function": {
+            "pt": "É o local fisiológico mais frequente da fecundação do ovócito secundário pelo espermatozoide e o início do transporte embrionário rumo ao útero.",
+            "en": "Serves as the most frequent physiological site of fertilization of the secondary oocyte by sperm and initiates embryonic transport toward the uterus."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "É também o sítio mais comum (~70%) de gravidez ectópica tubária — emergência obstétrica capaz de causar hemoperitônio maciço e choque hipovolêmico se rota.",
+              "A salpingite prévia (ex.: por Chlamydia trachomatis) lesa o epitélio ciliar da ampola, aumentando drasticamente o risco de gravidez ectópica e infertilidade tubária."
+            ],
+            "en": [
+              "Also the most common site (~70%) of tubal ectopic pregnancy—an obstetric emergency that can cause massive hemoperitoneum and hypovolemic shock if ruptured.",
+              "Prior salpingitis (e.g., Chlamydia trachomatis) damages ampullary cilia, markedly increasing the risk of ectopic pregnancy and tubal factor infertility."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual evento reprodutivo fisiológico e qual emergência obstétrica ocorrem com maior frequência na ampola da tuba uterina?",
+            "en": "Which physiological reproductive event and which obstetric emergency occur most frequently in the tubal ampulla?"
+          }
+        },
+        {
+          "id": "sec:femrep:infundibulum-fimbriae",
+          "system": "organs",
+          "number": 14,
+          "pin2d": [
+            0.36,
+            1.28
+          ],
+          "names": {
+            "pt": "Infundíbulo, Óstio abdominal e Fímbrias",
+            "en": "Infundibulum, Abdominal ostium & Fimbriae",
+            "la": "Infundibulum et Fimbriae tubae uterinae"
+          },
+          "summary": {
+            "pt": "Extremidade distal em funil da tuba uterina que se abre diretamente na cavidade peritoneal pelo óstio abdominal, margeada por projeções digitiformes ciliadas (fímbrias).",
+            "en": "Funnel-shaped distal end of the uterine tube opening directly into the peritoneal cavity via the abdominal ostium, fringed by finger-like ciliated projections (fimbriae)."
+          },
+          "function": {
+            "pt": "Na ovulação, as fímbrias (especialmente a fímbria ovárica) varrem a superfície do ovário e criam correntes líquidas que captam o ovócito liberado para o interior da tuba.",
+            "en": "At ovulation, the fimbriae (especially the ovarian fimbria) sweep across the ovarian surface and generate fluid currents that capture the released oocyte into the tube."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O óstio abdominal constitui a única comunicação anatômica natural entre o meio externo e a cavidade peritoneal — via pela qual infecções genitais ascendem causando doença inflamatória pélvica (DIP) e síndrome de Fitz-Hugh-Curtis.",
+              "A aderência das fímbrias após salpingite pode obstruir o óstio abdominal e acumular líquido na tuba (hidrossalpinge)."
+            ],
+            "en": [
+              "The abdominal ostium creates the only natural communication between the external environment and the peritoneal cavity—enabling ascending infections to cause pelvic inflammatory disease (PID) and Fitz-Hugh-Curtis syndrome.",
+              "Post-salpingitis fimbrial agglutination can seal the abdominal ostium and distend the tube with fluid (hydrosalpinx)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que infecções do trato genital inferior feminino podem evoluir para peritonite pélvica (doença inflamatória pélvica)?",
+            "en": "Why can lower female genital tract infections ascend to cause pelvic peritonitis (pelvic inflammatory disease)?"
+          }
+        },
+        {
+          "id": "sec:femrep:ovary",
+          "system": "organs",
+          "number": 15,
+          "pin2d": [
+            -0.33,
+            1.22
+          ],
+          "names": {
+            "pt": "Ovário",
+            "en": "Ovary",
+            "la": "Ovarium"
+          },
+          "summary": {
+            "pt": "Gônada feminina par situada na fossa ovárica da parede pélvica lateral, suspensa posteriormente pelo mesovário e lateralmente pelo ligamento suspensor do ovário (infundibulopélvico).",
+            "en": "Paired female gonad situated in the ovarian fossa of the lateral pelvic wall, suspended posteriorly by the mesovarium and laterally by the suspensory (infundibulopelvic) ligament."
+          },
+          "function": {
+            "pt": "Promove a maturação folicular e a ovulação (ovogênese) e secreta os hormônios esteroides sexuais estrogênio e progesterona.",
+            "en": "Drives follicular maturation and ovulation (oogenesis) and secretes the sex steroid hormones estrogen and progesterone."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Os vasos ováricos trafegam no ligamento suspensor do ovário: artéria ovárica direta da aorta abdominal; veia ovárica direita drenando na VCI e esquerda na veia renal esquerda — drenagem linfática segue para linfonodos para-aórticos.",
+              "Cistos ou massas ovarianas podem causar torção anexial (isquemia aguda por torção do pedículo vascular no ligamento suspensor), emergência ginecológica cirúrgica."
+            ],
+            "en": [
+              "Ovarian vessels travel in the suspensory ligament: ovarian arteries arise directly from the abdominal aorta; the right ovarian vein drains into the IVC and the left into the left renal vein—lymphatics drain to para-aortic nodes.",
+              "Ovarian cysts or masses can precipitate adnexal torsion (acute ischemia from twisting of the vascular pedicle), a surgical gynecologic emergency."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por qual ligamento chegam os vasos ováricos ao ovário, e para qual cadeia linfonodal drenam os tumores ovarianos?",
+            "en": "Through which ligament do the ovarian vessels reach the ovary, and to which lymph node chain do ovarian tumors drain?"
+          }
+        },
+        {
+          "id": "sec:femrep:ovarian-ligament",
+          "system": "organs",
+          "number": 16,
+          "pin2d": [
+            0.225,
+            1.145
+          ],
+          "names": {
+            "pt": "Ligamento próprio do ovário (Útero-ovárico)",
+            "en": "Proper ovarian ligament (Utero-ovarian)",
+            "la": "Ligamentum ovarii proprium"
+          },
+          "summary": {
+            "pt": "Cordão fibromuscular situado na folha posterior do ligamento largo que une o polo medial (uterino) do ovário ao ângulo lateral do útero, logo abaixo da junção uterotubária.",
+            "en": "Fibromuscular cord within the posterior leaf of the broad ligament anchoring the medial (uterine) pole of the ovary to the lateral uterine angle just below the uterotubal junction."
+          },
+          "function": {
+            "pt": "Estabiliza medialmente o ovário em relação ao útero e conduz o ramo ovárico da artéria uterina (anastomose arterial útero-ovárica), sem conter o tronco principal dos vasos ováricos.",
+            "en": "Medially stabilizes the ovary relative to the uterus and carries the ovarian branch of the uterine artery (utero-ovarian anastomosis), without carrying the main ovarian vessels."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Corresponde ao remanescente embriológico proximal do gubernáculo feminino (cuja porção distal origina o ligamento redondo do útero, que atravessa o canal inguinal até os lábios maiores).",
+              "Diferenciar ligamento próprio do ovário (fixa ao útero) de ligamento suspensor do ovário (fixa à parede pélvica e carrega os vasos ováricos principais) é ponto clássico de anatomia cirúrgica."
+            ],
+            "en": [
+              "Represents the proximal embryological remnant of the female gubernaculum (whose distal portion forms the round ligament of the uterus traversing the inguinal canal to the labia majora).",
+              "Distinguishing the proper ovarian ligament (anchors to uterus) from the suspensory ligament (anchors to pelvic wall and carries main ovarian vessels) is a classic surgical anatomy pearl."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "De qual estrutura embriológica deriva o ligamento próprio do ovário, e qual é a diferença funcional entre ele e o ligamento suspensor do ovário?",
+            "en": "From which embryological structure does the proper ovarian ligament derive, and how does it differ functionally from the suspensory ligament of the ovary?"
+          }
+        }
+      ]
+    }
+  ]
+}

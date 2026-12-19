@@ -1,0 +1,386 @@
+{
+  "specimenId": "diaphragm",
+  "version": 2,
+  "groups": [
+    {
+      "id": "diaphragm_structure",
+      "title": {
+        "pt": "Cúpulas, Centro Tendíneo e Pilares",
+        "en": "Domes, Central Tendon & Crura",
+        "la": "Centrum Tendineum et Crura"
+      },
+      "items": [
+        {
+          "id": "sec:diaphragm:central-tendon",
+          "system": "muscular",
+          "number": 1,
+          "pin2d": [
+            0,
+            1.13
+          ],
+          "names": {
+            "pt": "Centro tendíneo e Porção esternal",
+            "en": "Central tendon & Sternal part",
+            "la": "Centrum tendineum et Pars sternalis"
+          },
+          "summary": {
+            "pt": "Aponeurose central em formato de trevo (folíolos anterior, direito e esquerdo) sem inserção óssea direta, onde convergem todas as fibras musculares do diafragma, conectada anteriormente ao processo xifoide pela porção esternal.",
+            "en": "Trefoil central aponeurosis (anterior, right, and left leaflets) without direct bony attachment into which all diaphragmatic muscle fibers converge, linked anteriorly to the xiphoid process by the sternal part."
+          },
+          "function": {
+            "pt": "Serve como plataforma tendínea inextensível que se funde superiormente ao pericárdio fibroso do coração e se rebaixa durante a contração inspiratória para expandir a cavidade torácica.",
+            "en": "Serves as a non-contractile aponeurotic platform fused superiorly with the fibrous pericardium that descends during inspiratory contraction to expand the thoracic cavity."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Os pequenos espaços entre a porção esternal e a porção costal (trígonos esternocostais / forames de Morgagni) dão passagem aos vasos epigástricos superiores e são o sítio da rara hérnia diafragmática anterior de Morgagni.",
+              "A fusão íntima do centro tendíneo com o pericárdio fibroso (ligamento frenopericárdico) faz o coração acompanhar suavemente os movimentos respiratórios."
+            ],
+            "en": [
+              "Small gaps between the sternal and costal parts (sternocostal triangles / foramina of Morgagni) transmit the superior epigastric vessels and are the site of anterior Morgagni diaphragmatic hernias.",
+              "Firm fusion between the central tendon and fibrous pericardium (phrenopericardial ligament) couples cardiac position subtly with respiratory excursion."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Com qual envelope cardíaco a face superior do centro tendíneo se funde, e qual hérnia diafragmática ocorre entre as porções esternal e costal?",
+            "en": "With which cardiac covering does the superior surface of the central tendon fuse, and which diaphragmatic hernia occurs between the sternal and costal parts?"
+          }
+        },
+        {
+          "id": "sec:diaphragm:right-dome",
+          "system": "muscular",
+          "number": 2,
+          "pin2d": [
+            -0.21,
+            1.15
+          ],
+          "names": {
+            "pt": "Cúpula diafragmática direita",
+            "en": "Right dome of diaphragm",
+            "la": "Cupula dextra diaphragmatis"
+          },
+          "summary": {
+            "pt": "Hemicúpula diafragmática mais elevada (alcança a 5ª costela na expiração forçada), moldada inferiormente pelo volumoso lobo direito do fígado através do recesso subfrênico direito.",
+            "en": "Higher hemidiaphragmatic dome (reaching the 5th rib on full expiration), molded inferiorly by the large right hepatic lobe across the right subphrenic recess."
+          },
+          "function": {
+            "pt": "Recebe inervação motora exclusiva do nervo frênico direito (C3–C5 — \"C3, 4, 5 keeps the diaphragm alive\") e rebaixa-se na inspiração para expandir o pulmão direito.",
+            "en": "Receives sole motor innervation from the right phrenic nerve (C3–C5 — \"C3, 4, 5 keeps the diaphragm alive\") and descends on inspiration to expand the right lung."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Elevação assimétrica acentuada da hemicúpula direita na radiografia de tórax sugere paralisia do nervo frênico direito (ex.: infiltração por tumor pulmonar/mediastinal), hepatomegalia ou abscesso subfrênico.",
+              "A irritação da pleura ou peritônio subjacente à cúpula direita pode causar dor referida no ombro direito via fibras aferentes frênicas (C3–C4)."
+            ],
+            "en": [
+              "Marked asymmetric elevation of the right hemidiaphragm on chest radiograph suggests right phrenic nerve palsy (e.g., mediastinal/lung tumor invasion), hepatomegaly, or subphrenic abscess.",
+              "Irritation of the pleura or peritoneum on the right dome can refer pain to the right shoulder via phrenic sensory fibers (C3–C4)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que a cúpula diafragmática direita é normalmente mais alta que a esquerda, e quais raízes medulares formam o nervo frênico?",
+            "en": "Why is the right diaphragmatic dome normally higher than the left, and which spinal cord roots form the phrenic nerve?"
+          }
+        },
+        {
+          "id": "sec:diaphragm:left-dome",
+          "system": "muscular",
+          "number": 3,
+          "pin2d": [
+            0.22,
+            1.1
+          ],
+          "names": {
+            "pt": "Cúpula diafragmática esquerda",
+            "en": "Left dome of diaphragm",
+            "la": "Cupula sinistra diaphragmatis"
+          },
+          "summary": {
+            "pt": "Hemicúpula ligeiramente mais baixa (~5º espaço intercostal), relacionada superiormente ao coração e pulmão esquerdo e inferiormente ao fundo gástrico (bolha gástrica) e ao baço.",
+            "en": "Slightly lower hemidiaphragmatic dome (~5th intercostal space), related superiorly to the heart and left lung and inferiorly to the gastric fundus (gastric bubble) and spleen."
+          },
+          "function": {
+            "pt": "Contrai-se sob comando exclusivo do nervo frênico esquerdo (C3–C5), promovendo a expansão inspiratória do pulmão esquerdo.",
+            "en": "Contracts under the sole motor control of the left phrenic nerve (C3–C5), driving inspiratory expansion of the left lung."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A irritação peritoneal sob a cúpula esquerda (ex.: sangue livre por ruptura esplênica) gera dor referida na ponta do ombro esquerdo (sinal de Kehr) pelos dermátomos C3–C4 compartilhados com o nervo frênico.",
+              "Em traumas toracoabdominais fechados, a ruptura diafragmática traumática é muito mais frequente à esquerda porque o fígado protege e amortece a cúpula direita."
+            ],
+            "en": [
+              "Peritoneal irritation beneath the left dome (e.g., free blood from splenic rupture) produces referred pain to the left shoulder tip (Kehr sign) via shared C3–C4 dermatomes.",
+              "In blunt thoracoabdominal trauma, diaphragmatic rupture occurs far more often on the left because the liver buffers and protects the right dome."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual é a base neuroanatômica do sinal de Kehr (dor no ombro esquerdo após ruptura de baço)?",
+            "en": "What is the neuroanatomical basis of Kehr sign (left shoulder pain after splenic rupture)?"
+          }
+        },
+        {
+          "id": "sec:diaphragm:costal-part",
+          "system": "muscular",
+          "number": 4,
+          "pin2d": [
+            -0.36,
+            0.96
+          ],
+          "names": {
+            "pt": "Porção costal do diafragma",
+            "en": "Costal part of diaphragm",
+            "la": "Pars costalis diaphragmatis"
+          },
+          "summary": {
+            "pt": "Maior componente muscular do diafragma, composto por largas faixas radiadas originadas na face interna das seis últimas costelas e cartilagens costais (7ª a 12ª).",
+            "en": "Largest muscular component of the diaphragm, consisting of broad radiating slips arising from the inner surfaces of the lower six ribs and costal cartilages (7th–12th)."
+          },
+          "function": {
+            "pt": "Interdigita-se com o músculo transverso do abdome e, ao contrair, rebaixa as cúpulas aumentando o diâmetro vertical do tórax e gerando pressão intratorácica negativa — responsável por ~70–80% do volume corrente na inspiração basal.",
+            "en": "Interdigitates with the transversus abdominis and flattens the domes upon contraction, increasing vertical thoracic diameter and generating negative intrathoracic pressure (~70–80% of resting tidal volume)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Enquanto a sensibilidade central do diafragma segue pelo nervo frênico (C3–C5), a sensibilidade da margem periférica costal é conduzida pelos nervos intercostais inferiores (T6–T12) e subcostal.",
+              "Na doença pulmonar obstrutiva crônica (DPOC) grave, a hiperinsuflação achata as cúpulas costais, reduzindo drasticamente a eficiência mecânica do diafragma (sinal de Hoover)."
+            ],
+            "en": [
+              "While central diaphragmatic sensation travels via the phrenic nerve (C3–C5), peripheral costal margin sensation is carried by the lower intercostal (T6–T12) and subcostal nerves.",
+              "In severe COPD, lung hyperinflation flattens the costal domes and severely impairs diaphragmatic mechanical advantage (Hoover sign)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais nervos conduzem a sensibilidade da margem costal periférica do diafragma em contraste com a região central?",
+            "en": "Which nerves carry sensory innervation from the peripheral costal margin of the diaphragm in contrast to its central region?"
+          }
+        },
+        {
+          "id": "sec:diaphragm:lumbar-arcuate",
+          "system": "muscular",
+          "number": 5,
+          "pin2d": [
+            0.28,
+            0.86
+          ],
+          "names": {
+            "pt": "Porção lombar e Ligamentos arqueados",
+            "en": "Lumbar part & Arcuate ligaments",
+            "la": "Pars lumbalis et Ligamenta arcuata"
+          },
+          "summary": {
+            "pt": "Margem muscular posterior do diafragma originada dos pilares lombares e dos ligamentos arqueados medial (sobre o psoas maior) e lateral (sobre o quadrado lombar, de L1 à 12ª costela).",
+            "en": "Posterior muscular margin of the diaphragm arising from the lumbar crura and the medial (over psoas major) and lateral (over quadratus lumborum, L1 to 12th rib) arcuate ligaments."
+          },
+          "function": {
+            "pt": "Fecha a transição posterolateral entre as cavidades torácica e retroperitoneal, formando pontes fibrosas sobre os músculos da parede abdominal posterior.",
+            "en": "Seals the posterolateral boundary between the thoracic and retroperitoneal cavities, forming fibrous arches over the posterior abdominal wall muscles."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A falha de fechamento embrionário da membrana pleuroperitoneal no trígono lombocostal posterolateral origina a hérnia diafragmática congênita de Bochdalek (85–90% à esquerda, causando hipoplasia pulmonar neonatal).",
+              "O tronco simpático abdominal desce posteriormente ao ligamento arqueado medial para entrar no retroperitônio."
+            ],
+            "en": [
+              "Failure of embryonic pleuroperitoneal membrane closure at the posterolateral lumbocostal triangle causes congenital Bochdalek diaphragmatic hernia (85–90% left-sided, causing neonatal pulmonary hypoplasia).",
+              "The sympathetic trunk descends posterior to the medial arcuate ligament to enter the retroperitoneum."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual hérnia diafragmática congênita clássica ocorre na região posterolateral lombar (e em qual lado é mais frequente)?",
+            "en": "Which classic congenital diaphragmatic hernia occurs in the posterolateral lumbar region, and on which side is it more frequent?"
+          }
+        },
+        {
+          "id": "sec:diaphragm:right-crus",
+          "system": "muscular",
+          "number": 6,
+          "pin2d": [
+            -0.08,
+            0.74
+          ],
+          "names": {
+            "pt": "Pilar diafragmático direito (L1–L3)",
+            "en": "Right crus of diaphragm (L1–L3)",
+            "la": "Crus dextrum diaphragmatis"
+          },
+          "summary": {
+            "pt": "Feixe musculotendíneo mais longo, largo e espesso que se insere na face anterolateral dos corpos vertebrais e discos intervertebrais de L1 a L3.",
+            "en": "Longer, broader, and thicker musculotendinous bundle anchoring to the anterolateral vertebral bodies and intervertebral discs of L1 through L3."
+          },
+          "function": {
+            "pt": "Ancora posteriormente o diafragma à coluna lombar e emite fibras superiores que cruzam para a esquerda envolvendo o esôfago como uma alça muscular (esfíncter esofágico externo antirrefluxo).",
+            "en": "Anchors the diaphragm posteriorly to the lumbar spine and sends superior fibers leftward to loop around the esophagus as a muscular sling (external antireflux sphincter)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "É atravessado pelo nervo esplâncnico maior direito e pela veia ázigos; origina ainda o ligamento suspensor do duodeno (músculo de Treitz) que sustenta a flexura duodenojejunal.",
+              "A contração do pilar direito durante a inspiração comprime o esôfago distal, prevenindo refluxo gastroesofágico sob pressão negativa intratorácica."
+            ],
+            "en": [
+              "Pierced by the right greater splanchnic nerve and azygos vein; also gives origin to the suspensory ligament of the duodenum (ligament of Treitz).",
+              "Contraction of the right crus during inspiration pinches the distal esophagus, preventing gastroesophageal reflux under negative intrathoracic pressure."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual pilar diafragmático é mais longo (L1–L3) e forma a alça muscular ao redor do hiato esofágico?",
+            "en": "Which diaphragmatic crus is longer (L1–L3) and forms the muscular sling around the esophageal hiatus?"
+          }
+        },
+        {
+          "id": "sec:diaphragm:left-crus",
+          "system": "muscular",
+          "number": 7,
+          "pin2d": [
+            0.1,
+            0.74
+          ],
+          "names": {
+            "pt": "Pilar diafragmático esquerdo (L1–L2)",
+            "en": "Left crus of diaphragm (L1–L2)",
+            "la": "Crus sinistrum diaphragmatis"
+          },
+          "summary": {
+            "pt": "Feixe musculotendíneo mais curto e estreito inserido nos corpos vertebrais e discos intervertebrais de L1 e L2.",
+            "en": "Shorter and narrower musculotendinous bundle attaching to the vertebral bodies and intervertebral discs of L1 and L2."
+          },
+          "function": {
+            "pt": "Estabiliza o lado esquerdo da porção lombar e une-se ao pilar direito anteriormente à aorta abdominal através do arco fibroso do ligamento arqueado mediano.",
+            "en": "Stabilizes the left side of the lumbar part and unites with the right crus anterior to the abdominal aorta via the fibrous arch of the median arcuate ligament."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "É atravessado pelo nervo esplâncnico maior esquerdo e pela veia hemiázigos.",
+              "A assimetria entre pilar direito (L1–L3) e pilar esquerdo (L1–L2) acompanha a presença do fígado à direita e o trajeto do esôfago à esquerda."
+            ],
+            "en": [
+              "Pierced by the left greater splanchnic nerve and hemiazygos vein.",
+              "The length asymmetry between right (L1–L3) and left (L1–L2) crura reflects hepatic mass on the right and esophageal course on the left."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Em quais vértebras lombares se insere o pilar diafragmático esquerdo e quais estruturas o perfuram?",
+            "en": "To which lumbar vertebrae does the left diaphragmatic crus attach, and which structures pierce it?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "diaphragm_hiatuses",
+      "title": {
+        "pt": "Forame da VCI e Hiatos (T8 · T10 · T12)",
+        "en": "Caval Opening & Hiatuses (T8 · T10 · T12)",
+        "la": "Foramen et Hiatus Diaphragmatis"
+      },
+      "items": [
+        {
+          "id": "sec:diaphragm:caval-opening",
+          "system": "muscular",
+          "number": 8,
+          "pin2d": [
+            -0.06,
+            1.06
+          ],
+          "names": {
+            "pt": "Forame da veia cava inferior (T8)",
+            "en": "Caval opening (T8)",
+            "la": "Foramen venae cavae"
+          },
+          "summary": {
+            "pt": "Abertura mais superior e anterior do diafragma (nível vertebral T8), situada no interior do próprio centro tendíneo ligeiramente à direita da linha média.",
+            "en": "Most superior and anterior diaphragmatic opening (T8 vertebral level), located directly within the central tendon slightly right of the midline."
+          },
+          "function": {
+            "pt": "Dá passagem à veia cava inferior (VCI) e a ramos terminais do nervo frênico direito (mnemônico clássico: \"I Ate 10 Eggs At 12\" — T8 IVC).",
+            "en": "Transmits the inferior vena cava (IVC) and terminal branches of the right phrenic nerve (classic mnemonic: \"I Ate 10 Eggs At 12\" — T8 IVC)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por situar-se em tecido aponeurótico aderido à adventícia da VCI, a contração inspiratória do diafragma traciona e dilata o forame, potencializando o retorno venoso ao átrio direito (\"bomba toracoabdominal\").",
+              "Diferentemente do hiato esofágico, o forame da VCI não comprime a veia durante a inspiração."
+            ],
+            "en": [
+              "Because it lies in aponeurotic tissue fused to the IVC adventitia, inspiratory contraction widens the opening and augments venous return to the right atrium (\"thoracoabdominal pump\").",
+              "Unlike the esophageal hiatus, the caval opening never constricts its vessel during inspiration."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que a contração inspiratória do diafragma dilata o forame da veia cava inferior em vez de comprimi-lo?",
+            "en": "Why does inspiratory contraction of the diaphragm widen the caval opening rather than constricting it?"
+          }
+        },
+        {
+          "id": "sec:diaphragm:esophageal-hiatus",
+          "system": "muscular",
+          "number": 9,
+          "pin2d": [
+            0.08,
+            1.05
+          ],
+          "names": {
+            "pt": "Hiato esofágico (T10)",
+            "en": "Esophageal hiatus (T10)",
+            "la": "Hiatus esophageus"
+          },
+          "summary": {
+            "pt": "Abertura muscular oval localizada no nível vertebral T10, ligeiramente à esquerda da linha média e formada predominantemente por uma alça de fibras do pilar diafragmático direito.",
+            "en": "Oval muscular opening at the T10 vertebral level, slightly left of the midline and formed predominantly by a muscular sling from the right diaphragmatic crus."
+          },
+          "function": {
+            "pt": "Dá passagem ao esôfago, aos troncos vagais anterior e posterior e aos ramos esofágicos dos vasos gástricos esquerdos, atuando como esfíncter externo antirrefluxo.",
+            "en": "Transmits the esophagus, anterior and posterior vagal trunks, and esophageal branches of the left gastric vessels, functioning as an external antireflux sphincter."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O alargamento do hiato e a frouxidão do ligamento frenoesofágico permitem a migração da junção esofagogástrica ou do fundo gástrico para o tórax (hérnia de hiato por deslizamento ou paraesofágica), frequentemente associada à doença do refluxo gastroesofágico (DRGE).",
+              "Na cirurgia de fundoplicatura (Nissen), realiza-se a hiatoplastia aproximando os pilares do hiato esofágico."
+            ],
+            "en": [
+              "Hiatal widening and laxity of the phrenoesophageal ligament allow herniation of the gastroesophageal junction or gastric fundus into the thorax (sliding or paraesophageal hiatal hernia), commonly linked to GERD.",
+              "During Nissen fundoplication, surgeons perform crural repair (hiatoplasty) to tighten the esophageal hiatus."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais estruturas atravessam o hiato esofágico no nível T10 e qual patologia decorre da sua frouxidão?",
+            "en": "Which structures pass through the esophageal hiatus at the T10 level, and what condition results from its laxity?"
+          }
+        },
+        {
+          "id": "sec:diaphragm:aortic-hiatus",
+          "system": "muscular",
+          "number": 10,
+          "pin2d": [
+            0,
+            1
+          ],
+          "names": {
+            "pt": "Hiato aórtico (T12) e Ligamento arqueado mediano",
+            "en": "Aortic hiatus (T12) & Median arcuate ligament",
+            "la": "Hiatus aorticus et Ligamentum arcuatum medianum"
+          },
+          "summary": {
+            "pt": "Abertura mais posterior e inferior do diafragma (nível vertebral T12), situada posteriormente ao músculo sob o arco fibroso do ligamento arqueado mediano entre os pilares direito e esquerdo.",
+            "en": "Most posterior and inferior diaphragmatic opening (T12 vertebral level), lying behind the muscle beneath the fibrous arch of the median arcuate ligament between the right and left crura."
+          },
+          "function": {
+            "pt": "Dá passagem à aorta descendente, ao ducto torácico e, frequentemente, à veia ázigos, protegendo o fluxo sanguíneo arterial sistêmico das contrações respiratórias.",
+            "en": "Transmits the descending aorta, thoracic duct, and often the azygos vein, shielding systemic arterial flow from respiratory contractions."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por ser uma passagem retrocrural delimitada por arco tendíneo e coluna vertebral, a contração do diafragma não comprime a aorta durante a inspiração.",
+              "Em casos raros de inserção baixa do ligamento arqueado mediano, ocorre compressão extrínseca do tronco celíaco (síndrome do ligamento arqueado mediano / síndrome de Dunbar), causando dor abdominal pós-prandial."
+            ],
+            "en": [
+              "Because it is a retrocrural passage bounded by a tendinous arch and the vertebral column, diaphragmatic contraction does not compress the aorta during inspiration.",
+              "In rare cases of a low-lying median arcuate ligament, extrinsic compression of the celiac trunk (median arcuate ligament / Dunbar syndrome) causes postprandial abdominal pain."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais estruturas atravessam o hiato aórtico no nível T12 e por que a contração diafragmática não prejudica o fluxo aórtico?",
+            "en": "Which structures traverse the aortic hiatus at the T12 level, and why does diaphragmatic contraction not impede aortic blood flow?"
+          }
+        }
+      ]
+    }
+  ]
+}
