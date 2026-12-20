@@ -1,0 +1,531 @@
+{
+  "specimenId": "liver_biliary",
+  "version": 2,
+  "groups": [
+    {
+      "id": "liver_lobes",
+      "title": {
+        "pt": "Fígado (Lobos, Face Visceral e Ligamentos)",
+        "en": "Liver (Lobes, Visceral Surface & Ligaments)",
+        "la": "Hepar (Lobi et Facies Visceralis)"
+      },
+      "items": [
+        {
+          "id": "sec:liver:right-lobe",
+          "system": "organs",
+          "number": 1,
+          "pin2d": [0.31, 0.96],
+          "names": {
+            "pt": "Lobo direito do fígado (Face visceral)",
+            "en": "Right lobe of liver (Visceral surface)",
+            "la": "Lobus hepatis dexter (Facies visceralis)"
+          },
+          "summary": {
+            "pt": "Maior lobo anatômico do fígado (segmentos V–VIII de Couinaud), revestido pela cápsula fibrosa hepática (de Glisson); sua face visceral exibe impressões cólica (flexura hepática), renal direita, suprarrenal e duodenal, enquanto a face posterossuperior abriga a área nua (sem peritônio, delimitada pelos ligamentos coronário e triangulares).",
+            "en": "Largest anatomical lobe of the liver (Couinaud segments V–VIII), encased by the fibrous capsule of Glisson; its visceral surface bears colic, right renal, suprarenal, and duodenal impressions, while its posterosuperior aspect houses the bare area (peritoneum-free, bounded by the coronary and triangular ligaments)."
+          },
+          "function": {
+            "pt": "Executa a maior parcela das funções metabólicas hepáticas (síntese proteica e de fatores de coagulação, detoxificação, gliconeogênese, armazenamento de glicogênio e produção contínua de bile).",
+            "en": "Performs the bulk of hepatic metabolic functions (protein and clotting factor synthesis, detoxification, gluconeogenesis, glycogen storage, and continuous bile production)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A distensão aguda da cápsula de Glisson (hepatite aguda, congestão venosa ou tumor) desencadeia dor surda no hipocôndrio direito, pois o parênquima hepático em si não possui fibras álgicas.",
+              "Na face diafragmática anterior, é separado do lobo esquerdo pelo ligamento falciforme e pelo ligamento redondo, mas a divisão cirúrgica funcional segue a linha de Cantlie."
+            ],
+            "en": [
+              "Acute stretching of Glisson's capsule (acute hepatitis, venous congestion, or tumor) produces dull right upper quadrant pain, as the liver parenchyma itself lacks pain fibers.",
+              "On the anterior diaphragmatic surface it is separated from the left lobe by the falciform and round ligaments, whereas functional surgical division follows Cantlie's line."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual estrutura anatômica é responsável pela dor hepática na hepatomegalia aguda e quais impressões viscerais marcam o lobo direito?",
+            "en": "Which anatomical structure accounts for hepatic pain in acute hepatomegaly, and which visceral impressions mark the right lobe?"
+          }
+        },
+        {
+          "id": "sec:liver:left-lobe",
+          "system": "organs",
+          "number": 2,
+          "pin2d": [-0.28, 0.88],
+          "names": {
+            "pt": "Lobo esquerdo do fígado (Impressão gástrica)",
+            "en": "Left lobe of liver (Gastric impression)",
+            "la": "Lobus hepatis sinister"
+          },
+          "summary": {
+            "pt": "Lobo anatômico menor situado à esquerda do ligamento falciforme (segmentos II e III de Couinaud), afinando-se em cunha sobre o epigástrio com face visceral côncava moldada sobre o estômago (impressão gástrica) e o esôfago abdominal.",
+            "en": "Smaller anatomical lobe situated left of the falciform ligament (Couinaud segments II and III), tapering into a wedge across the epigastrium with a concave visceral surface molded over the stomach (gastric impression) and abdominal esophagus."
+          },
+          "function": {
+            "pt": "Contribui para o metabolismo hepatocitário e produção biliar drenada pelo ducto hepático esquerdo, formando com o segmento IV o hemifígado funcional esquerdo à esquerda da linha de Cantlie.",
+            "en": "Contributes to hepatocyte metabolism and bile production drained via the left hepatic duct, uniting with segment IV to form the functional left hemiliver left of Cantlie's line."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A divisão cirúrgica funcional em hemifígados direito e esquerdo segue a linha de Cantlie (da fossa da vesícula biliar à VCI, plano da veia hepática média), e não o ligamento falciforme.",
+              "Os segmentos laterais esquerdos (II e III) são frequentemente utilizados em transplantes hepáticos pediátricos intervivos (split liver)."
+            ],
+            "en": [
+              "Functional surgical division into right and left hemilivers follows Cantlie's line (from gallbladder fossa to IVC, along the middle hepatic vein), rather than the falciform ligament.",
+              "The left lateral segments (II and III) are frequently used in pediatric living-donor and split-liver transplantation."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual linha anatômica divide funcionalmente o fígado em hemifígados direito e esquerdo na cirurgia hepática?",
+            "en": "Which anatomical line functionally divides the liver into right and left hemilivers in hepatic surgery?"
+          }
+        },
+        {
+          "id": "sec:liver:caudate-lobe",
+          "system": "organs",
+          "number": 3,
+          "pin2d": [-0.1, 0.96],
+          "names": {
+            "pt": "Lobo caudado (Segmento I)",
+            "en": "Caudate lobe (Segment I)",
+            "la": "Lobus caudatus"
+          },
+          "summary": {
+            "pt": "Lobo posterior autônomo (Segmento I de Couinaud) localizado superiormente ao hilo hepático entre o sulco da veia cava inferior à direita e a fissura do ligamento venoso à esquerda, formando o teto do forame epiploico (de Winslow).",
+            "en": "Autonomous posterior lobe (Couinaud Segment I) located superior to the porta hepatis between the IVC groove on the right and the fissure for the ligamentum venosum on the left, forming the roof of the epiploic foramen (of Winslow)."
+          },
+          "function": {
+            "pt": "Possui vascularização independente — recebe ramos portais e arteriais tanto do lado direito quanto do esquerdo e drena diretamente por pequenas veias hepáticas próprias na veia cava inferior.",
+            "en": "Possesses independent vascularization—receiving portal and arterial branches from both right and left sides and draining directly into the inferior vena cava via dedicated small hepatic veins."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Na síndrome de Budd-Chiari (trombose das veias hepáticas principais), o lobo caudado é poupado pela sua drenagem direta na VCI e sofre hipertrofia compensatória marcante.",
+              "O aumento da razão lobo caudado/lobo direito na tomografia ou ultrassonografia é um achado clássico de cirrose hepática."
+            ],
+            "en": [
+              "In Budd-Chiari syndrome (thrombosis of the main hepatic veins), the caudate lobe is spared due to its direct venous drainage into the IVC and undergoes striking compensatory hypertrophy.",
+              "An increased caudate-to-right-lobe ratio on CT or ultrasound is a classic imaging hallmark of hepatic cirrhosis."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que o lobo caudado (Segmento I) hipertrofia compensatoriamente na síndrome de Budd-Chiari?",
+            "en": "Why does the caudate lobe (Segment I) undergo compensatory hypertrophy in Budd-Chiari syndrome?"
+          }
+        },
+        {
+          "id": "sec:liver:quadrate-lobe",
+          "system": "organs",
+          "number": 4,
+          "pin2d": [0.03, 0.56],
+          "names": {
+            "pt": "Lobo quadrado (Segmento IVb)",
+            "en": "Quadrate lobe (Segment IVb)",
+            "la": "Lobus quadratus"
+          },
+          "summary": {
+            "pt": "Lobo anteroinferior da face visceral delimitado lateralmente pela fossa da vesícula biliar, medialmente pela fissura do ligamento redondo do fígado (remanescente da veia umbilical esquerda fetal) e posteriormente pelo hilo hepático.",
+            "en": "Anteroinferior lobe of the visceral surface bounded laterally by the gallbladder fossa, medially by the fissure for the round ligament of the liver (remnant of the fetal left umbilical vein), and posteriorly by the porta hepatis."
+          },
+          "function": {
+            "pt": "Embora anatomicamente situe-se à direita do ligamento falciforme, recebe irrigação e drenagem biliar do pedículo esquerdo — integrando funcionalmente o hemifígado esquerdo (Segmento IVb de Couinaud).",
+            "en": "Although anatomically located right of the falciform ligament, it is supplied and drained by the left hepatic pedicle—functionally belonging to the left hemiliver (Couinaud Segment IVb)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A veia paraumbilical que acompanha o ligamento redondo pode recanalizar-se na hipertensão portal grave, originando circulação colateral periumbilical ('cabeça de medusa').",
+              "Faz relação direta com o piloro e a primeira porção do duodeno no andar supramesocólico."
+            ],
+            "en": [
+              "Paraumbilical veins running along the round ligament can recanalize in severe portal hypertension, creating periumbilical venous collaterals (caput medusae).",
+              "Directly overlies the pylorus and superior (first) part of the duodenum in the supracolic compartment."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "A qual hemifígado funcional (direito ou esquerdo) pertence o lobo quadrado (Segmento IVb) e qual estrutura embriológica forma o ligamento redondo?",
+            "en": "To which functional hemiliver (right or left) does the quadrate lobe (Segment IVb) belong, and which embryologic vessel forms the round ligament?"
+          }
+        },
+        {
+          "id": "sec:liver:porta-hepatis",
+          "system": "organs",
+          "number": 5,
+          "pin2d": [0.09, 0.86],
+          "names": {
+            "pt": "Hilo hepático (Porta do fígado)",
+            "en": "Porta hepatis (Hepatic hilum)",
+            "la": "Porta hepatis"
+          },
+          "summary": {
+            "pt": "Fissura transversa profunda na região central da face visceral (~5 cm), situada entre os lobos caudado e quadrado, onde se fixa o ligamento hepatoduodenal (borda livre do omento menor).",
+            "en": "Deep transverse fissure at the center of the visceral surface (~5 cm), situated between the caudate and quadrate lobes, receiving the hepatoduodenal ligament (free edge of the lesser omentum)."
+          },
+          "function": {
+            "pt": "Permite a entrada e saída da tríade portal (ducto hepático/colédoco anterior-direito, artéria hepática própria anterior-esquerda e veia porta posterior), além de vasos linfáticos e plexo nervoso hepático.",
+            "en": "Transmits the portal triad (bile duct anterolateral right, proper hepatic artery anteromedial left, and portal vein posterior) along with hepatic lymphatics and autonomic nerves."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A manobra de Pringle (compressão digital ou pinçamento temporário do ligamento hepatoduodenal no forame de Winslow) interrompe o fluxo da veia porta e artéria hepática para controlar hemorragias hepáticas maciças no trauma.",
+              "Se o sangramento persistir após a manobra de Pringle, suspeita-se de lesão das veias hepáticas ou da veia cava inferior retro-hepática."
+            ],
+            "en": [
+              "The Pringle maneuver (digital compression or temporary clamping of the hepatoduodenal ligament at the foramen of Winslow) arrests portal vein and hepatic artery inflow to control massive liver hemorrhage.",
+              "Continued bleeding despite a Pringle maneuver suggests injury to the hepatic veins or retrohepatic inferior vena cava."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual é a disposição espacial exata dos três elementos da tríade portal no interior do ligamento hepatoduodenal?",
+            "en": "What is the exact spatial arrangement of the three structures of the portal triad within the hepatoduodenal ligament?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "biliary_tree",
+      "title": {
+        "pt": "Vesícula Biliar, Vias Biliares e Trígono de Callot",
+        "en": "Gallbladder, Biliary Ducts & Calot Triangle",
+        "la": "Vesica Biliaris et Ductus Biliares"
+      },
+      "items": [
+        {
+          "id": "sec:liver:gb-fundus",
+          "system": "organs",
+          "number": 6,
+          "pin2d": [0.21, 0.55],
+          "names": {
+            "pt": "Fundo da vesícula biliar",
+            "en": "Fundus of gallbladder",
+            "la": "Fundus vesicae biliaris"
+          },
+          "summary": {
+            "pt": "Extremidade cega e arredondada anteroinferior da vesícula biliar, totalmente recoberta por peritônio, que se projeta além da margem inferior do fígado em contato com a parede abdominal anterior.",
+            "en": "Rounded blind anteroinferior extremity of the gallbladder, completely invested by peritoneum, projecting beyond the inferior liver margin to contact the anterior abdominal wall."
+          },
+          "function": {
+            "pt": "Atua como porção distal de reservatório biliar e ponto de projeção superficial da vesícula biliar no hipocôndrio direito (altura da 9ª cartilagem costal na borda lateral do músculo reto abdominal).",
+            "en": "Acts as the distal bile reservoir and surface projection landmark of the gallbladder in the right upper quadrant (tip of the 9th costal cartilage at the lateral rectus border)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O ponto cístico (cruzamento da 9ª cartilagem costal direita com a borda lateral do reto abdominal) é o local exato de pesquisa do sinal de Murphy (interrupção súbita da inspiração profunda por dor) na colecistite aguda.",
+              "O sinal de Courvoisier-Terrier (vesícula palpável, distendida e indolor associada à icterícia) sugere neoplasia periampular ou de cabeça de pâncreas."
+            ],
+            "en": [
+              "The cystic point (intersection of the right 9th costal cartilage and lateral rectus border) is where Murphy's sign (inspiratory arrest from pain) is elicited in acute cholecystitis.",
+              "Courvoisier's sign (palpable, distended, painless gallbladder with jaundice) suggests periampullary or pancreatic head malignancy."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual é a referência anatômica de superfície do fundo da vesícula biliar para pesquisa do sinal de Murphy?",
+            "en": "What is the surface anatomy landmark of the gallbladder fundus used to elicit Murphy's sign?"
+          }
+        },
+        {
+          "id": "sec:liver:gb-body",
+          "system": "organs",
+          "number": 7,
+          "pin2d": [0.19, 0.65],
+          "names": {
+            "pt": "Corpo da vesícula biliar",
+            "en": "Body of gallbladder",
+            "la": "Corpus vesicae biliaris"
+          },
+          "summary": {
+            "pt": "Porção principal da vesícula biliar alojada na fossa cística da face visceral hepática (aderida diretamente à cápsula de Glisson sem peritônio interposto na face superior), relacionando-se inferiormente com o cólon transverso e o duodeno.",
+            "en": "Main portion of the gallbladder nestled in the cystic fossa of the visceral liver surface (directly adherent to Glisson's capsule without intervening peritoneum superiorly), resting over the transverse colon and duodenum."
+          },
+          "function": {
+            "pt": "Armazena e concentra de 30 a 50 mL de bile absorvendo água e eletrólitos, contraindo-se sob estímulo da colecistocinina (CCK) após refeições gordurosas para emulsificação lipídica.",
+            "en": "Stores and concentrates 30–50 mL of bile by absorbing water and electrolytes, contracting under cholecystokinin (CCK) stimulation after fatty meals to aid lipid emulsification."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Cálculos biliares (colelitíase) podem inflamar a parede aderida ao duodeno formando fístula colecistoduodenal — a migração de um grande cálculo pode obstruir a válvula ileocecal (íleo biliar, tríade de Rigler).",
+              "A calcificação difusa da parede vesicular ('vesícula em porcelana') associa-se a risco elevado de adenocarcinoma de vesícula biliar."
+            ],
+            "en": [
+              "Gallstones (cholelithiasis) can erode into the adjacent duodenum forming a cholecystoduodenal fistula—a large stone impacting at the ileocecal valve causes gallstone ileus (Rigler triad).",
+              "Diffuse mural calcification ('porcelain gallbladder') carries an increased risk of gallbladder adenocarcinoma."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual hormônio duodenal desencadeia a contração do corpo da vesícula biliar após uma refeição rica em gorduras?",
+            "en": "Which duodenal hormone triggers contraction of the gallbladder body after a fatty meal?"
+          }
+        },
+        {
+          "id": "sec:liver:gb-neck",
+          "system": "organs",
+          "number": 8,
+          "pin2d": [0.14, 0.75],
+          "names": {
+            "pt": "Colo da vesícula biliar (Infundíbulo)",
+            "en": "Neck of gallbladder (Infundibulum)",
+            "la": "Collum vesicae biliaris"
+          },
+          "summary": {
+            "pt": "Segmento estreitado em forma de 'S' voltado para o hilo hepático que conecta o corpo ao ducto cístico, frequentemente apresentando uma dilatação sacular inferomedial chamada infundíbulo ou bolsa de Hartmann.",
+            "en": "Narrowed S-shaped segment directed toward the porta hepatis connecting the body to the cystic duct, often exhibiting an inferomedial outpouching known as the infundibulum or Hartmann pouch."
+          },
+          "function": {
+            "pt": "Direciona o fluxo biliar entre a cavidade vesicular e o ducto cístico, mantendo a continuidade da mucosa pregueada em direção à válvula espiral de Heister.",
+            "en": "Channels bile flow between the gallbladder lumen and the cystic duct, transitioning into the spiral mucosal folds of the valve of Heister."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A bolsa de Hartmann é o sítio mais comum de impactação de cálculos na cólica biliar e na colecistite aguda obstrutiva.",
+              "Um cálculo volumoso impactado no infundíbulo pode comprimir extrinsecamente o ducto hepático comum adjacente, provocando icterícia obstrutiva (síndrome de Mirizzi)."
+            ],
+            "en": [
+              "Hartmann's pouch is the most frequent site of gallstone impaction causing biliary colic and acute calculous cholecystitis.",
+              "A large stone impacted in the infundibulum can extrinsically compress the adjacent common hepatic duct, producing obstructive jaundice (Mirizzi syndrome)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "O que caracteriza a síndrome de Mirizzi e qual porção da vesícula biliar está envolvida?",
+            "en": "What characterizes Mirizzi syndrome, and which portion of the gallbladder is involved?"
+          }
+        },
+        {
+          "id": "sec:liver:cystic-calot",
+          "system": "organs",
+          "number": 9,
+          "pin2d": [0.01, 0.715],
+          "names": {
+            "pt": "Ducto cístico e Trígono cístico (de Callot)",
+            "en": "Cystic duct & Cystohepatic (Calot) triangle",
+            "la": "Ductus cysticus et Trigonum cystohepaticum"
+          },
+          "summary": {
+            "pt": "Conduto de ~3–4 cm com prega espiral interna (válvula de Heister) que une o colo da vesícula ao ducto hepático comum; forma a borda inferior do trígono hepatocístico (de Callot), delimitado ainda pelo ducto hepático comum (medial) e pela borda inferior do fígado (superior).",
+            "en": "Duct (~3–4 cm) containing spiral mucosal folds (valve of Heister) joining the gallbladder neck to the common hepatic duct; forms the inferior border of the hepatocystic (Calot) triangle, alongside the common hepatic duct (medial) and inferior liver edge (superior)."
+          },
+          "function": {
+            "pt": "Permite fluxo bidirecional da bile (entrada na vesícula durante o jejum e saída rumo ao colédoco durante a digestão), servindo como marco cirúrgico central para disseção segura na colecistectomia.",
+            "en": "Allows bidirectional bile flow (into the gallbladder during fasting and into the common bile duct during digestion), serving as the pivotal surgical landmark for safe cholecystectomy."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O trígono hepatocístico (de Callot) contém a artéria cística (geralmente ramo da artéria hepática direita) e o linfonodo cístico — a obtenção da 'visão crítica de segurança' de Strasberg previne lesão iatrogênica da via biliar principal.",
+              "Variações anatômicas da inserção do ducto cístico (inserção baixa, espiral posterior ou no ducto hepático direito) são frequentes e exigem identificação cuidadosa."
+            ],
+            "en": [
+              "The hepatocystic (Calot) triangle contains the cystic artery (usually from the right hepatic artery) and cystic lymph node—achieving Strasberg's critical view of safety prevents iatrogenic bile duct injury.",
+              "Anatomical variants of cystic duct insertion (low insertion, posterior spiral course, or right hepatic duct insertion) are common and require careful identification."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais são os três limites do trígono hepatocístico (de Callot) e qual artéria crítica corre em seu interior?",
+            "en": "What are the three boundaries of the hepatocystic (Calot) triangle, and which critical artery courses within it?"
+          }
+        },
+        {
+          "id": "sec:liver:common-bile-duct",
+          "system": "organs",
+          "number": 10,
+          "pin2d": [0.08, 0.66],
+          "names": {
+            "pt": "Ducto hepático comum e Ducto colédoco",
+            "en": "Common hepatic duct & Common bile duct",
+            "la": "Ductus hepaticus communis et Ductus choledochus"
+          },
+          "summary": {
+            "pt": "Via biliar extra-hepática principal formada pela união dos ductos hepáticos direito e esquerdo (ducto hepático comum), que ao receber o ducto cístico continua como ducto colédoco descendo na margem direita do ligamento hepatoduodenal.",
+            "en": "Main extrahepatic biliary conduit formed by confluence of the right and left hepatic ducts (common hepatic duct), which continues as the common bile duct after receiving the cystic duct along the right edge of the hepatoduodenal ligament."
+          },
+          "function": {
+            "pt": "Conduz toda a bile hepática e vesicular posteriormente à 1ª porção do duodeno e através da cabeça do pâncreas até unir-se ao ducto pancreático principal (de Wirsung) na ampola hepatopancreática (de Vater).",
+            "en": "Carries all hepatic and gallbladder bile posterior to the first part of the duodenum and through the pancreatic head to join the main pancreatic duct (of Wirsung) at the hepatopancreatic ampulla (of Vater)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A obstrução do colédoco por cálculo (coledocolitíase) produz síndrome colestática (icterícia, colúria e acolia fecal) e pode evoluir para colangite aguda (tríade de Charcot: febre, icterícia e dor em HCD).",
+              "Cálculos impactados na ampola de Vater obstruem simultaneamente o ducto de Wirsung, sendo a principal causa de pancreatite aguda biliar."
+            ],
+            "en": [
+              "Common bile duct stone obstruction (choledocholithiasis) causes cholestatic jaundice (jaundice, dark urine, pale stools) and can progress to acute cholangitis (Charcot triad: fever, jaundice, RUQ pain).",
+              "Stones impacted at the ampulla of Vater simultaneously obstruct the duct of Wirsung, representing the leading cause of gallstone pancreatitis."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais três sinais clínicos compõem a tríade de Charcot na colangite aguda secundária à obstrução do ducto colédoco?",
+            "en": "Which three clinical findings constitute Charcot's triad in acute cholangitis secondary to common bile duct obstruction?"
+          }
+        },
+        {
+          "id": "sec:liver:cystic-node",
+          "system": "organs",
+          "number": 11,
+          "pin2d": [0.055, 0.79],
+          "names": {
+            "pt": "Linfonodo cístico (de Mascagni / Lund)",
+            "en": "Cystic lymph node (of Lund)",
+            "la": "Nodus cysticus"
+          },
+          "summary": {
+            "pt": "Linfonodo sentinela constante alojado no ângulo entre o colo da vesícula biliar e o ducto cístico, no interior do trígono hepatocístico (de Callot), imediatamente superficial à artéria cística.",
+            "en": "Constant sentinel lymph node nestled in the angle between the gallbladder neck and cystic duct within the hepatocystic (Calot) triangle, directly overlying the cystic artery."
+          },
+          "function": {
+            "pt": "Atua como primeira estação de drenagem linfática da vesícula biliar e do ducto cístico, drenando posteriormente para os linfonodos hepáticos ao longo da tríade portal e linfonodos celíacos.",
+            "en": "Serves as the primary lymphatic drainage station for the gallbladder and cystic duct, subsequently draining to hepatic portal nodes and celiac lymph nodes."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Durante a colecistectomia videolaparoscópica, o linfonodo de Lund é uma referência anatômica preciosa: a artéria cística situa-se quase sempre imediatamente profunda a ele.",
+              "Sua linfadenomegalia reacional ocorre frequentemente na colecistite aguda e também é avaliada no estadiamento do câncer de vesícula biliar."
+            ],
+            "en": [
+              "During laparoscopic cholecystectomy, Lund's node is a valuable anatomical landmark: the cystic artery almost always lies directly deep to it.",
+              "Reactive enlargement is common in acute cholecystitis, and it is routinely sampled in gallbladder carcinoma staging."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual vaso arterial costuma localizar-se imediatamente profundo ao linfonodo cístico (de Mascagni / Lund) na colecistectomia?",
+            "en": "Which arterial vessel typically lies directly deep to the cystic lymph node (of Lund) during cholecystectomy?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hepatic_vasculature",
+      "title": {
+        "pt": "Tríade Portal e Drenagem Venosa Hepática",
+        "en": "Portal Triad & Hepatic Venous Drainage",
+        "la": "Vasa Hepatica"
+      },
+      "items": [
+        {
+          "id": "sec:liver:portal-vein",
+          "system": "vascular",
+          "number": 12,
+          "pin2d": [-0.035, 0.81],
+          "names": {
+            "pt": "Veia porta hepática",
+            "en": "Hepatic portal vein",
+            "la": "Vena portae hepatis"
+          },
+          "summary": {
+            "pt": "Grande tronco venoso avalvular (~8 cm) formado posteriormente ao colo do pâncreas pela confluência da veia mesentérica superior com a veia esplênica, ocupando a posição mais posterior da tríade portal no ligamento hepatoduodenal.",
+            "en": "Large valveless venous trunk (~8 cm) formed behind the pancreatic neck by union of the superior mesenteric and splenic veins, occupying the most posterior position of the portal triad within the hepatoduodenal ligament."
+          },
+          "function": {
+            "pt": "Fornece cerca de 75–80% do fluxo sanguíneo hepático (e ~50% do oxigênio), transportando sangue venoso rico em nutrientes, hormônios pancreáticos e xenobióticos absorvidos no trato gastrointestinal para processamento de primeira passagem nos sinusoides.",
+            "en": "Supplies roughly 75–80% of hepatic blood flow (and ~50% of oxygen), delivering nutrient-rich venous blood, pancreatic hormones, and absorbed xenobiotics from the GI tract for first-pass sinusoidal processing."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O aumento da resistência intra-hepática na cirrose eleva a pressão portal (> 10 mmHg), abrindo anastomoses portossistêmicas: varizes esofágicas (gástrica esquerda/ázigo), cabeça de medusa (paraumbilicais) e varizes retais.",
+              "Também provoca esplenomegalia congestiva (hiperesplenismo) e ascite; a descompressão pode ser realizada por shunt portossistêmico intra-hepático transjugular (TIPS)."
+            ],
+            "en": [
+              "Increased intrahepatic resistance in cirrhosis raises portal pressure (> 10 mmHg), opening portosystemic shunts: esophageal varices (left gastric/azygos), caput medusae (paraumbilical), and rectal varices.",
+              "Also causes congestive splenomegaly and ascites; portal decompression can be achieved via transjugular intrahepatic portosystemic shunt (TIPS)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais duas veias se unem atrás do colo do pâncreas para formar a veia porta hepática e que porcentagem do fluxo hepático ela fornece?",
+            "en": "Which two veins unite behind the pancreatic neck to form the hepatic portal vein, and what percentage of hepatic blood flow does it provide?"
+          }
+        },
+        {
+          "id": "sec:liver:hepatic-artery",
+          "system": "vascular",
+          "number": 13,
+          "pin2d": [-0.08, 0.76],
+          "names": {
+            "pt": "Artéria hepática comum e Própria (Ramos D/E)",
+            "en": "Common & Proper hepatic artery (R/L branches)",
+            "la": "Arteria hepatica communis et propria"
+          },
+          "summary": {
+            "pt": "Ramo do tronco celíaco (artéria hepática comum) que, após originar a artéria gastroduodenal, ascende no ligamento hepatoduodenal como artéria hepática própria (à esquerda do colédoco e anterior à veia porta) e bifurca-se em ramos hepáticos direito e esquerdo.",
+            "en": "Branch of the celiac trunk (common hepatic artery) that, after giving off the gastroduodenal artery, ascends in the hepatoduodenal ligament as the proper hepatic artery (left of the bile duct, anterior to the portal vein) and divides into right and left hepatic branches."
+          },
+          "function": {
+            "pt": "Fornece ~20–25% do fluxo sanguíneo hepático porém ~50% do suprimento de oxigênio ao fígado e constitui a fonte exclusiva de irrigação arterial da árvore biliar (além de originar a artéria cística pelo ramo direito).",
+            "en": "Provides ~20–25% of hepatic blood flow yet ~50% of hepatic oxygen delivery, and serves as the sole arterial supply to the biliary tree (while the right branch typically gives rise to the cystic artery)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por irrigar exclusivamente os ductos biliares, a trombose da artéria hepática após transplante hepático provoca necrose e estenoses isquêmicas graves da árvore biliar.",
+              "Variações anatômicas (como artéria hepática direita substituída nascendo da artéria mesentérica superior) ocorrem em ~25–30% dos pacientes e são críticas em cirurgias hepatobiliopancreáticas."
+            ],
+            "en": [
+              "Because it exclusively supplies the bile ducts, hepatic artery thrombosis after liver transplantation causes severe ischemic biliary necrosis and strictures.",
+              "Anatomical variants (such as a replaced right hepatic artery arising from the SMA) occur in ~25–30% of patients and are critical in hepatobiliary surgery."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que a trombose da artéria hepática compromete gravemente as vias biliares mesmo com a veia porta pérvia?",
+            "en": "Why does hepatic artery thrombosis severely damage the biliary tree even when the portal vein remains patent?"
+          }
+        },
+        {
+          "id": "sec:liver:ivc",
+          "system": "vascular",
+          "number": 14,
+          "pin2d": [0.01, 1.04],
+          "names": {
+            "pt": "Veia cava inferior (Segmento retro-hepático)",
+            "en": "Inferior vena cava (Retrohepatic segment)",
+            "la": "Vena cava inferior"
+          },
+          "summary": {
+            "pt": "Porção superior abdominal da maior veia sistêmica do corpo, alojada em um sulco profundo (por vezes um túnel parenquimatoso) na face posterior do fígado entre o lobo direito e o lobo caudado.",
+            "en": "Upper abdominal portion of the body's largest systemic vein, lodged in a deep groove (occasionally a parenchymal tunnel) on the posterior liver surface between the right and caudate lobes."
+          },
+          "function": {
+            "pt": "Recebe diretamente as veias hepáticas (direita, média, esquerda e veias curtas do lobo caudado) imediatamente abaixo do diafragma, atravessando o forame da VCI no nível de T8 rumo ao átrio direito; atua também como o principal elemento de fixação posterior do fígado.",
+            "en": "Directly receives the hepatic veins (right, middle, left, and short caudate veins) just beneath the diaphragm, passing through the caval opening at T8 to the right atrium; also serves as the liver's primary posterior fixation."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Lesões traumáticas da VCI retro-hepática possuem altíssima mortalidade pela dificuldade de exposição cirúrgica e sangramento venoso maciço que não cessa com a manobra de Pringle.",
+              "Na insuficiência cardíaca direita grave, a congestão retrógrada pela VCI e veias hepáticas gera hepatomegalia pulsátil e 'fígado em noz-moscada'."
+            ],
+            "en": [
+              "Traumatic retrohepatic IVC injuries carry very high mortality due to difficult surgical exposure and massive venous hemorrhage uncontrolled by the Pringle maneuver.",
+              "In severe right heart failure, retrograde congestion through the IVC and hepatic veins produces pulsatile hepatomegaly and 'nutmeg liver'."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Em qual nível vertebral a veia cava inferior atravessa o centro tendíneo do diafragma logo acima do fígado?",
+            "en": "At which vertebral level does the inferior vena cava pierce the central tendon of the diaphragm just above the liver?"
+          }
+        },
+        {
+          "id": "sec:liver:hepatic-veins",
+          "system": "vascular",
+          "number": 15,
+          "pin2d": [-0.055, 1.105],
+          "names": {
+            "pt": "Veias hepáticas (Direita, Média e Esquerda)",
+            "en": "Hepatic veins (Right, Middle & Left)",
+            "la": "Venae hepaticae"
+          },
+          "summary": {
+            "pt": "Três grandes troncos venosos avalvulares (direita, média e esquerda) formados pela convergência das veias centrolobulares e sublobulares, emergindo na face posterossuperior do fígado para desembocar diretamente na VCI retro-hepática.",
+            "en": "Three major valveless venous trunks (right, middle, and left) formed by convergence of central and sublobular veins, emerging from the posterosuperior liver to empty directly into the retrohepatic IVC."
+          },
+          "function": {
+            "pt": "Drenam todo o sangue processado pelos sinusoides hepáticos para a circulação sistêmica; percorrem os planos intersegmentares (fissuras portais) delimitando os setores cirúrgicos de Couinaud.",
+            "en": "Drain all sinusoidal blood into the systemic circulation; course within the intersegmental planes (portal fissures) delineating Couinaud's surgical sectors."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Diferentemente das tríades portais (que correm no centro de cada segmento de Couinaud), as veias hepáticas correm nas fronteiras entre os segmentos — a veia hepática média define a linha de Cantlie.",
+              "A trombose aguda ou crônica das veias hepáticas define a síndrome de Budd-Chiari (tríade clássica: dor abdominal, ascite e hepatomegalia, com hipertrofia poupada do lobo caudado)."
+            ],
+            "en": [
+              "Unlike portal triads (which run centrally within each Couinaud segment), hepatic veins course along intersegmental boundaries—the middle hepatic vein defines Cantlie's line.",
+              "Acute or chronic hepatic vein thrombosis defines Budd-Chiari syndrome (classic triad: abdominal pain, ascites, and hepatomegaly with sparing hypertrophy of the caudate lobe)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual é a diferença de trajeto entre as veias hepáticas e os ramos da tríade portal na segmentação hepática de Couinaud?",
+            "en": "How does the anatomical course of the hepatic veins differ from portal triad branches in Couinaud liver segmentation?"
+          }
+        }
+      ]
+    }
+  ]
+}

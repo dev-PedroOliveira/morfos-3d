@@ -1,0 +1,564 @@
+{
+  "specimenId": "intestines",
+  "version": 2,
+  "groups": [
+    {
+      "id": "small_intestine",
+      "title": {
+        "pt": "Intestino Delgado (Jejuno e Íleo)",
+        "en": "Small Intestine (Jejunum & Ileum)",
+        "la": "Intestinum Tenue"
+      },
+      "items": [
+        {
+          "id": "sec:intestines:duodenojejunal",
+          "system": "organs",
+          "number": 1,
+          "pin2d": [-0.12, 1.35],
+          "names": {
+            "pt": "Flexura duodenojejunal (Ângulo de Treitz)",
+            "en": "Duodenojejunal flexure (Angle of Treitz)",
+            "la": "Flexura duodenojejunalis"
+          },
+          "summary": {
+            "pt": "Ângulo agudo de transição (~L2, à esquerda da linha média) entre o duodeno retroperitoneal e o jejuno intraperitoneal, sustentado superiormente pelo ligamento suspensor do duodeno (músculo de Treitz).",
+            "en": "Sharp transitional bend (~L2, left of midline) between the retroperitoneal duodenum and intraperitoneal jejunum, suspended superiorly by the suspensory ligament of the duodenum (ligament of Treitz)."
+          },
+          "function": {
+            "pt": "Estabiliza o início do intestino delgado mesentérico e define o marco anatômico e clínico que divide o trato gastrointestinal superior do inferior.",
+            "en": "Stabilizes the origin of the mesenteric small bowel and serves as the anatomical and clinical landmark dividing the upper from the lower gastrointestinal tract."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Sangramentos proximais ao ângulo de Treitz definem hemorragia digestiva alta (HDA — hematêmese/melena), enquanto sangramentos distais definem hemorragia digestiva baixa (HDB — hematoquezia).",
+              "Na má rotação intestinal congênita, a posição anômala do ângulo de Treitz na seriografia contrastada confirma o diagnóstico e alerta para risco de volvo de intestino médio."
+            ],
+            "en": [
+              "Bleeding proximal to the ligament of Treitz defines upper GI hemorrhage (hematemesis/melena), whereas distal bleeding defines lower GI hemorrhage (hematochezia).",
+              "In congenital intestinal malrotation, an abnormal position of the angle of Treitz on upper GI series confirms the diagnosis and signals midgut volvulus risk."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Como o ângulo de Treitz (flexura duodenojejunal) classifica clinicamente as hemorragias digestivas?",
+            "en": "How does the angle of Treitz (duodenojejunal flexure) clinically classify gastrointestinal hemorrhages?"
+          }
+        },
+        {
+          "id": "sec:intestines:jejunum",
+          "system": "organs",
+          "number": 2,
+          "pin2d": [-0.07, 1.04],
+          "names": {
+            "pt": "Jejuno",
+            "en": "Jejunum",
+            "la": "Jejunum"
+          },
+          "summary": {
+            "pt": "Representa os 2/5 proximais do intestino delgado mesentérico (predominantemente no quadrante superior esquerdo), caracterizado por parede mais espessa, calibre maior, pregas circulares (de Kerckring) altas e densas, pouca gordura mesentérica e vasos retos longos.",
+            "en": "Comprises the proximal two-fifths of the mesenteric small intestine (predominantly left upper quadrant), characterized by thicker walls, wider lumen, tall dense plicae circulares, less mesenteric fat, and long vasa recta."
+          },
+          "function": {
+            "pt": "Principal sítio de absorção de macronutrientes (carboidratos, aminoácidos, lipídios) e micronutrientes (ferro e folato), irrigado pelas artérias jejunais da artéria mesentérica superior (AMS).",
+            "en": "Primary site for absorption of macronutrients (carbohydrates, amino acids, lipids) and micronutrients (iron and folate), supplied by jejunal branches of the superior mesenteric artery (SMA)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Ao contrário do íleo, o jejuno possui poucas arcadas arteriais mesentéricas (1–2) porém vasos retos longos e janelas mesentéricas translúcidas — critério intraoperatório clássico para diferenciar jejuno de íleo.",
+              "Na radiografia de obstrução intestinal delgada, as pregas circulares densas atravessam toda a largura da alça ('sinal da pilha de moedas')."
+            ],
+            "en": [
+              "Unlike the ileum, the jejunum features fewer arterial arcades (1–2) but long vasa recta and translucent mesenteric windows—classic intraoperative criteria distinguishing jejunum from ileum.",
+              "On small bowel obstruction radiographs, dense plicae circulares span the full luminal width ('stack of coins' sign)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais características macroscópicas da parede e do mesentério diferenciam o jejuno do íleo durante uma laparotomia?",
+            "en": "Which gross features of the bowel wall and mesentery distinguish the jejunum from the ileum during laparotomy?"
+          }
+        },
+        {
+          "id": "sec:intestines:ileum",
+          "system": "organs",
+          "number": 3,
+          "pin2d": [0.09, 0.78],
+          "names": {
+            "pt": "Íleo",
+            "en": "Ileum",
+            "la": "Ileum"
+          },
+          "summary": {
+            "pt": "Representa os 3/5 distais do intestino delgado mesentérico (quadrante inferior direito e pelve), apresentando parede mais fina, pregas circulares escassas, abundantes placas de Peyer submucosas, mais gordura mesentérica e múltiplas arcadas arteriais com vasos retos curtos.",
+            "en": "Comprises the distal three-fifths of the mesenteric small intestine (right lower quadrant and pelvis), featuring thinner walls, sparse plicae circulares, abundant submucosal Peyer patches, more mesenteric fat, and multiple arterial arcades with short vasa recta."
+          },
+          "function": {
+            "pt": "Único sítio de absorção da vitamina B12 (ligada ao fator intrínseco) e de reabsorção dos sais biliares na circulação entero-hepática, além de exercer vigilância imune mucosa pelas placas de Peyer.",
+            "en": "Exclusive site for absorption of vitamin B12 (bound to intrinsic factor) and reabsorption of bile salts in the enterohepatic circulation, plus mucosal immune surveillance via Peyer patches."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O íleo distal é o sítio mais frequentemente acometido na doença de Crohn (ileíte terminal); ressecções ileais extensas causam deficiência de vitamina B12, diarreia por má absorção de sais biliares e cálculos biliares/renais de oxalato.",
+              "O divertículo de Meckel (remanescente do ducto onfalomesentérico) ocorre pela 'regra dos 2': em ~2% da população, a ~2 pés (~60 cm) da valva ileocecal, podendo conter mucosa gástrica ectópica sangrante."
+            ],
+            "en": [
+              "The distal ileum is the most common site of Crohn disease (terminal ileitis); extensive ileal resection causes vitamin B12 deficiency, bile-acid malabsorption diarrhea, and gallstones/oxalate kidney stones.",
+              "Meckel diverticulum (vitelline duct remnant) follows the 'rule of 2s': ~2% of the population, ~2 feet (~60 cm) from the ileocecal valve, often containing acid-secreting ectopic gastric mucosa."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais duas substâncias essenciais dependem exclusivamente do íleo terminal para sua absorção e qual divertículo congênito ocorre a ~60 cm da valva ileocecal?",
+            "en": "Which two essential substances rely exclusively on the terminal ileum for absorption, and which congenital diverticulum arises ~60 cm from the ileocecal valve?"
+          }
+        },
+        {
+          "id": "sec:intestines:ileocecal",
+          "system": "organs",
+          "number": 4,
+          "pin2d": [-0.15, 0.72],
+          "names": {
+            "pt": "Íleo terminal e Valva ileocecal (Óstio ileal)",
+            "en": "Terminal ileum & Ileocecal valve",
+            "la": "Ileum terminale et Ostium ileale"
+          },
+          "summary": {
+            "pt": "Junção de desembocadura do íleo terminal na face posteromedial do ceco, projetando-se internamente como a papila/valva ileocecal (lábios superior e inferior prolongados lateralmente pelos frênulos do óstio ileal).",
+            "en": "Junction where the terminal ileum empties into the posteromedial cecum, protruding internally as the ileocecal papilla/valve (superior and inferior lips extending laterally as the frenula of the ileal orifice)."
+          },
+          "function": {
+            "pt": "Controla a liberação intermitente do quimo ileal para o ceco (reflexo gastroileal) e dificulta o refluxo do conteúdo rico em bactérias colônicas de volta ao intestino delgado.",
+            "en": "Controls intermittent emptying of ileal chyme into the cecum (gastroileal reflex) and limits reflux of bacteria-rich colonic contents back into the small bowel."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Em obstruções colônicas distais (ex.: tumor estenosante de sigmoide) com valva ileocecal competente, forma-se uma obstrução em alça fechada — o ceco dilata progressivamente com alto risco de perfuração.",
+              "A junção ileocecal é o sítio mais comum de intussuscepção intestinal (invaginação ileocólica) em crianças de 6 meses a 2 anos."
+            ],
+            "en": [
+              "In distal colonic obstruction (e.g., obstructing sigmoid carcinoma) with a competent ileocecal valve, a closed-loop obstruction develops—progressively distending the cecum toward perforation.",
+              "The ileocecal junction is the most common site of intestinal intussusception (ileocolic) in infants aged 6 months to 2 years."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual complicação cirúrgica grave ocorre em uma obstrução colônica distal quando a valva ileocecal permanece competente?",
+            "en": "Which life-threatening surgical complication develops in distal colonic obstruction when the ileocecal valve remains competent?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cecum_colon_features",
+      "title": {
+        "pt": "Ceco, Apêndice e Características do Cólon",
+        "en": "Cecum, Appendix & Colonic Features",
+        "la": "Cecum, Appendix et Taeniae Coli"
+      },
+      "items": [
+        {
+          "id": "sec:intestines:cecum",
+          "system": "organs",
+          "number": 5,
+          "pin2d": [-0.28, 0.68],
+          "names": {
+            "pt": "Ceco",
+            "en": "Cecum",
+            "la": "Cecum"
+          },
+          "summary": {
+            "pt": "Bolsa cega inicial do intestino grosso (~7,5 cm de comprimento e largura) situada na fossa ilíaca direita, geralmente intraperitoneal (porém sem mesentério próprio), recebendo o íleo terminal e originando o apêndice vermiforme.",
+            "en": "Blind-ended initial pouch of the large intestine (~7.5 cm in length and width) housed in the right iliac fossa, typically intraperitoneal (yet lacking a true mesentery), receiving the terminal ileum and giving rise to the vermiform appendix."
+          },
+          "function": {
+            "pt": "Recebe o conteúdo líquido do intestino delgado, inicia a absorção de água e eletrólitos e é irrigado pela artéria ileocólica (ramo terminal da artéria mesentérica superior).",
+            "en": "Receives liquid small bowel effluent, initiates water and electrolyte absorption, and is supplied by the ileocolic artery (terminal branch of the superior mesenteric artery)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por ter o maior diâmetro e a parede mais fina do intestino grosso, sofre a maior tensão parietal (lei de Laplace) — diâmetro cecal > 9–12 cm na obstrução indica risco iminente de perfuração.",
+              "Tumores malignos do ceco costumam ser vegetantes e assintomáticos localmente por longo tempo, apresentando-se classicamente como anemia ferropriva por sangramento oculto."
+            ],
+            "en": [
+              "Having the widest diameter and thinnest wall in the colon, it sustains the highest wall tension (Laplace's law)—cecal diameter > 9–12 cm in obstruction signals impending perforation.",
+              "Cecal malignancies often grow exophytically without early obstruction, classically presenting with iron-deficiency anemia from occult GI bleeding."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que os tumores do ceco costumam causar anemia ferropriva em vez de obstrução intestinal precoce?",
+            "en": "Why do cecal tumors typically present with iron-deficiency anemia rather than early bowel obstruction?"
+          }
+        },
+        {
+          "id": "sec:intestines:appendix",
+          "system": "organs",
+          "number": 6,
+          "pin2d": [-0.16, 0.6],
+          "names": {
+            "pt": "Apêndice vermiforme",
+            "en": "Vermiform appendix",
+            "la": "Appendix vermiformis"
+          },
+          "summary": {
+            "pt": "Divertículo tubular estreito rico em tecido linfoide (~6–10 cm) implantado na face posteromedial do ceco no ponto exato de convergência das três tênias do cólon, suspenso pelo mesoapêndice contendo a artéria apendicular.",
+            "en": "Narrow lymphoid-rich tubular diverticulum (~6–10 cm) arising from the posteromedial cecum at the exact convergence of the three taeniae coli, suspended by the mesoappendix carrying the appendicular artery."
+          },
+          "function": {
+            "pt": "Atua como órgão linfoide associado à mucosa (GALT) e reservatório de microbiota intestinal comensal; sua posição mais frequente é retrocecal (seguida pela pélvica).",
+            "en": "Functions as mucosa-associated lymphoid tissue (GALT) and a reservoir for commensal gut flora; its most frequent anatomical position is retrocecal (followed by pelvic)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A obstrução de seu lúmen por fecalito ou hiperplasia linfoide desencadeia apendicite aguda: dor visceral periumbilical inicial (T10) que migra para a fossa ilíaca direita (ponto de McBurney, a 1/3 lateral entre EIAS direita e umbigo) com sinal de Blumberg positivo.",
+              "Durante a apendicectomia, seguir a tênia livre do ceco até sua base conduz de forma infalível à implantação do apêndice, mesmo quando retrocecal."
+            ],
+            "en": [
+              "Luminal obstruction by a fecalith or lymphoid hyperplasia triggers acute appendicitis: initial periumbilical visceral pain (T10) migrating to the right lower quadrant (McBurney point, one-third from right ASIS to umbilicus) with rebound tenderness.",
+              "During appendectomy, tracing the anterior taenia libera inferiorly reliably leads directly to the appendiceal base even when retrocecal."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual referência anatômica na superfície do ceco permite localizar infalivelmente a base do apêndice vermiforme durante uma cirurgia?",
+            "en": "Which anatomical landmark on the cecal surface reliably leads to the base of the vermiform appendix during surgery?"
+          }
+        },
+        {
+          "id": "sec:intestines:taeniae-coli",
+          "system": "organs",
+          "number": 7,
+          "pin2d": [-0.3, 0.85],
+          "names": {
+            "pt": "Tênias do cólon (Livre, Mesocólica e Omental)",
+            "en": "Taeniae coli (Free, Mesocolic & Omental)",
+            "la": "Taeniae coli"
+          },
+          "summary": {
+            "pt": "Três fitas espessadas de musculatura lisa longitudinal externa (tênia livre anterior, tênia mesocólica e tênia omental) que percorrem todo o cólon desde a base do apêndice até a junção retossigmoide.",
+            "en": "Three thickened longitudinal smooth muscle ribbons (anterior free taenia libera, mesocolic taenia, and omental taenia) running along the colon from the appendiceal base to the rectosigmoid junction."
+          },
+          "function": {
+            "pt": "Por serem mais curtas que a parede circular subjacente, sua contração tônica franje o intestino grosso formando as haustrações cólicas e impulsiona o bolo fecal em movimentos de massa.",
+            "en": "Shorter than the underlying circular muscle coat, their tonic contraction puckers the large bowel into haustra and drives propulsive mass movements."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "As três tênias convergem na base do apêndice e abrem-se novamente em uma camada longitudinal externa contínua no reto — portanto estão ausentes tanto no apêndice quanto no reto.",
+              "Os vasos retos penetram a camada muscular ao lado das tênias, criando pontos focais de menor resistência por onde herniam os divertículos colônicos (falsos divertículos)."
+            ],
+            "en": [
+              "The three taeniae converge at the appendiceal base and fan back out into a continuous outer longitudinal layer at the rectum—thus they are absent in both the appendix and rectum.",
+              "Vasa recta pierce the muscularis beside the taeniae, creating focal weak spots where colonic diverticula (false diverticula) herniate."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Em quais dois segmentos do intestino grosso as tênias do cólon estão ausentes?",
+            "en": "In which two segments of the large intestine are the taeniae coli absent?"
+          }
+        },
+        {
+          "id": "sec:intestines:haustra",
+          "system": "organs",
+          "number": 8,
+          "pin2d": [0.29, 0.85],
+          "names": {
+            "pt": "Haustrações (Haustros) e Apêndices omentais",
+            "en": "Haustra & Omental appendices",
+            "la": "Haustra coli et Appendices omentales"
+          },
+          "summary": {
+            "pt": "Saculações sequenciais características da parede colônica separadas internamente por pregas semilunares (causadas pelo encurtamento tônico das tênias), acompanhadas externamente pelos apêndices omentais/epiploicos (pequenas bolsas de gordura peritoneais).",
+            "en": "Characteristic sequential sacculations of the colonic wall separated internally by semilunar folds (created by tonic shortening of the taeniae), accompanied externally by omental (epiploic) appendices (small peritoneal fat tags)."
+          },
+          "function": {
+            "pt": "Retardam o trânsito do conteúdo colônico permitindo a mistura segmentar (haustração) que otimiza a absorção de água e eletrólitos; junto às tênias, formam a tríade macroscópica identificadora do intestino grosso.",
+            "en": "Slow colonic transit through segmental haustral churning to maximize water and electrolyte absorption; together with taeniae coli, form the macroscopic triad identifying large bowel."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Na radiografia simples de abdome, as pregas das haustrações NÃO cruzam toda a largura da alça (diferente das pregas circulares do delgado), permitindo distinguir obstrução de delgado vs cólon.",
+              "A perda difusa das haustrações na retocolite ulcerativa crônica gera o clássico aspecto radiológico de 'cólon em cano de chumbo'; a torção de um apêndice epiploico causa apendagite epiploica (simula diverticulite/apendicite)."
+            ],
+            "en": [
+              "On plain abdominal radiographs, haustral markings do NOT span the full width of the bowel (unlike small bowel plicae circulares), distinguishing large from small bowel obstruction.",
+              "Diffuse loss of haustra in chronic ulcerative colitis produces the classic 'lead-pipe colon' appearance; torsion of an epiploic appendage causes epiploic appendagitis."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Como as haustrações do intestino grosso se diferenciam radiograficamente das pregas circulares do intestino delgado?",
+            "en": "How do colonic haustra differ radiographically from small bowel plicae circulares?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "colon_rectum",
+      "title": {
+        "pt": "Cólons, Flexuras, Reto e Canal Anal",
+        "en": "Colons, Flexures, Rectum & Anal Canal",
+        "la": "Colon, Rectum et Canalis Analis"
+      },
+      "items": [
+        {
+          "id": "sec:intestines:ascending-colon",
+          "system": "organs",
+          "number": 9,
+          "pin2d": [-0.34, 1.03],
+          "names": {
+            "pt": "Cólon ascendente",
+            "en": "Ascending colon",
+            "la": "Colon ascendens"
+          },
+          "summary": {
+            "pt": "Segmento secundariamente retroperitoneal (~15 cm) que ascende pelo flanco direito do ceco até a face visceral do fígado, ladeado lateralmente pelo sulco (canal) paracólico direito e posteriormente pela fáscia de Toldt.",
+            "en": "Secondarily retroperitoneal segment (~15 cm) ascending along the right flank from the cecum to the visceral liver surface, bordered laterally by the right paracolic gutter and posteriorly by Toldt's fascia."
+          },
+          "function": {
+            "pt": "Reabsorve grande volume de água e sódio do quimo ileal, sendo irrigado pelas artérias ileocólica e cólica direita (ramos da artéria mesentérica superior) e inervado pelo nervo vago.",
+            "en": "Reabsorbs substantial water and sodium from ileal effluent, supplied by the ileocolic and right colic arteries (SMA branches) and innervated by the vagus nerve."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O sulco paracólico direito comunica a pelve com o espaço hepatorrenal (bolsa de Morison) e o espaço subfrênico direito, permitindo a disseminação de líquido livre, sangue ou infecções abdominais.",
+              "A incisão cirúrgica da linha branca de Toldt no sulco paracólico direito mobiliza medialmente o cólon ascendente na hemicolectomia direita."
+            ],
+            "en": [
+              "The right paracolic gutter connects the pelvis with the hepatorenal recess (Morison pouch) and right subphrenic space, channeling free fluid, blood, or infection.",
+              "Incising the white line of Toldt along the right paracolic gutter mobilizes the ascending colon medially during right hemicolectomy."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual artéria principal irriga o cólon ascendente e qual é o papel clínico do sulco paracólico direito?",
+            "en": "Which major artery supplies the ascending colon, and what is the clinical significance of the right paracolic gutter?"
+          }
+        },
+        {
+          "id": "sec:intestines:hepatic-flexure",
+          "system": "organs",
+          "number": 10,
+          "pin2d": [-0.31, 1.26],
+          "names": {
+            "pt": "Flexura cólica direita (Hepática)",
+            "en": "Right colic (hepatic) flexure",
+            "la": "Flexura coli dextra"
+          },
+          "summary": {
+            "pt": "Ângulo de transição entre o cólon ascendente retroperitoneal e o cólon transverso intraperitoneal situado no hipocôndrio direito, sob a impressão cólica do lobo direito do fígado e anterior ao rim direito e 2ª porção do duodeno.",
+            "en": "Transitional bend between the retroperitoneal ascending colon and intraperitoneal transverse colon in the right upper quadrant, beneath the colic impression of the right liver lobe and anterior to the right kidney and 2nd part of the duodenum."
+          },
+          "function": {
+            "pt": "Redireciona o trânsito colônico para o plano transverso; situa-se mais baixa e mais anterior que a flexura esplênica devido ao volume ocupado pelo lobo direito do fígado.",
+            "en": "Redirects colonic transit into the transverse plane; sits lower and more anterior than the splenic flexure due to the overlying right lobe of the liver."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Na mobilização cirúrgica da flexura hepática, a 2ª porção do duodeno e a cabeça do pâncreas situam-se imediatamente posteriores e devem ser protegidas contra lesão inadvertida.",
+              "Sua relação íntima com a vesícula biliar explica a formação ocasional de fístulas colecistocólicas na colelitíase crônica."
+            ],
+            "en": [
+              "During surgical mobilization of the hepatic flexure, the 2nd part of the duodenum and pancreatic head lie directly posterior and must be carefully protected.",
+              "Its close proximity to the gallbladder explains occasional cholecystocolic fistulas in chronic gallstone disease."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que a flexura cólica direita (hepática) posiciona-se mais baixa que a flexura cólica esquerda (esplênica)?",
+            "en": "Why is the right colic (hepatic) flexure positioned lower than the left colic (splenic) flexure?"
+          }
+        },
+        {
+          "id": "sec:intestines:transverse-colon",
+          "system": "organs",
+          "number": 11,
+          "pin2d": [0.06, 1.2],
+          "names": {
+            "pt": "Cólon transverso",
+            "en": "Transverse colon",
+            "la": "Colon transversum"
+          },
+          "summary": {
+            "pt": "Segmento mais longo (~45 cm) e mais móvel do intestino grosso, totalmente intraperitoneal e suspenso pelo mesocólon transverso (com inserção do omento maior em sua tênia omental), cruzando o abdome da flexura hepática à esplênica.",
+            "en": "Longest (~45 cm) and most mobile segment of the large intestine, completely intraperitoneal and suspended by the transverse mesocolon (with greater omentum attached to its omental taenia), crossing from hepatic to splenic flexure."
+          },
+          "function": {
+            "pt": "Marca a transição embriológica e vascular do intestino grosso: seus 2/3 proximais derivam do intestino médio (artéria cólica média da AMS e nervo vago) e seu 1/3 distal deriva do intestino posterior (artéria cólica esquerda da AMI e nervos esplâncnicos pélvicos S2–S4).",
+            "en": "Marks the embryologic and vascular transition of the colon: its proximal two-thirds derive from the midgut (middle colic artery from SMA and vagus nerve) while its distal third derives from the hindgut (left colic artery from IMA and pelvic splanchnics S2–S4)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A artéria marginal (de Drummond) e o arco de Riolano anastomosam os territórios da AMS e da AMI ao longo da borda mesentérica do cólon transverso.",
+              "O mesocólon transverso divide a cavidade peritoneal nos andares supramesocólico e inframesocólico."
+            ],
+            "en": [
+              "The marginal artery (of Drummond) and arc of Riolan anastomose the SMA and IMA territories along the mesenteric border of the transverse colon.",
+              "The transverse mesocolon divides the peritoneal cavity into supracolic and infracolic compartments."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual artéria anastomótica conecta os territórios da artéria mesentérica superior e inferior ao longo do cólon transverso?",
+            "en": "Which anastomotic artery links the superior and inferior mesenteric artery territories along the transverse colon?"
+          }
+        },
+        {
+          "id": "sec:intestines:splenic-flexure",
+          "system": "organs",
+          "number": 12,
+          "pin2d": [0.35, 1.28],
+          "names": {
+            "pt": "Flexura cólica esquerda (Esplênica)",
+            "en": "Left colic (splenic) flexure",
+            "la": "Flexura coli sinistra"
+          },
+          "summary": {
+            "pt": "Ângulo agudo mais alto, profundo e menos móvel que a flexura hepática, alojado no hipocôndrio esquerdo sob o polo inferior do baço, anterior ao rim esquerdo e fixado ao diafragma pelo ligamento frenocólico.",
+            "en": "Acute bend higher, deeper, and less mobile than the hepatic flexure, nestled in the left upper quadrant beneath the lower pole of the spleen, anterior to the left kidney, and anchored to the diaphragm by the phrenicocolic ligament."
+          },
+          "function": {
+            "pt": "Conduz o conteúdo colônico do cólon transverso ao cólon descendente; situa-se exatamente na fronteira entre a irrigação da AMS e da AMI (ponto crítico de Griffith).",
+            "en": "Directs colonic contents from transverse to descending colon; lies precisely at the watershed boundary between SMA and IMA perfusion (Griffith's point)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por situar-se no ponto de fronteira vascular de Griffith (entre artéria cólica média e cólica esquerda), a flexura esplênica é o sítio mais vulnerável à colite isquêmica em episódios de hipotensão ou baixo débito cardíaco.",
+              "Durante a colectomia esquerda, a tração excessiva da flexura esplênica pode provocar laceração da cápsula esplênica e hemorragia grave."
+            ],
+            "en": [
+              "Located at Griffith's vascular watershed point (between middle and left colic arteries), the splenic flexure is the site most vulnerable to ischemic colitis during hypotension or low-flow states.",
+              "Excessive traction on the splenic flexure during left colectomy can tear the splenic capsule and cause severe hemorrhage."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que a flexura esplênica (ponto de Griffith) é o local mais suscetível à colite isquêmica?",
+            "en": "Why is the splenic flexure (Griffith's point) the site most susceptible to ischemic colitis?"
+          }
+        },
+        {
+          "id": "sec:intestines:descending-colon",
+          "system": "organs",
+          "number": 13,
+          "pin2d": [0.3, 1.03],
+          "names": {
+            "pt": "Cólon descendente",
+            "en": "Descending colon",
+            "la": "Colon descendens"
+          },
+          "summary": {
+            "pt": "Segmento secundariamente retroperitoneal (~25 cm) de calibre mais estreito que o ascendente, descendo pelo flanco esquerdo da flexura esplênica até a fossa ilíaca esquerda ladeado externamente pelo sulco paracólico esquerdo.",
+            "en": "Secondarily retroperitoneal segment (~25 cm) narrower than the ascending colon, descending along the left flank from the splenic flexure to the left iliac fossa bordered laterally by the left paracolic gutter."
+          },
+          "function": {
+            "pt": "Compacta e conduz o bolo fecal semissólido rumo ao cólon sigmoide; é irrigado pela artéria cólica esquerda (ramo da artéria mesentérica inferior — AMI) e drenado pela veia mesentérica inferior.",
+            "en": "Compacts and conveys semisolid feces toward the sigmoid colon; supplied by the left colic artery (branch of the inferior mesenteric artery — IMA) and drained by the inferior mesenteric vein."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Diferentemente do cólon direito, neoplasias do cólon descendente e esquerdo costumam crescer de forma estenosante anular ('em maçã mordida'), causando alteração do hábito intestinal e obstrução precoce.",
+              "A inervação parassimpática provém dos nervos esplâncnicos pélvicos (S2–S4), e não mais do nervo vago."
+            ],
+            "en": [
+              "Unlike right-sided colon cancers, left/descending colon tumors tend to grow circumferentially ('apple-core' lesion), causing altered bowel habits and earlier obstruction.",
+              "Parasympathetic innervation arises from the pelvic splanchnic nerves (S2–S4) rather than the vagus nerve."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual artéria principal irriga o cólon descendente e qual é sua inervação parassimpática?",
+            "en": "Which main artery supplies the descending colon, and what provides its parasympathetic innervation?"
+          }
+        },
+        {
+          "id": "sec:intestines:sigmoid-colon",
+          "system": "organs",
+          "number": 14,
+          "pin2d": [0.22, 0.66],
+          "names": {
+            "pt": "Cólon sigmoide",
+            "en": "Sigmoid colon",
+            "la": "Colon sigmoideum"
+          },
+          "summary": {
+            "pt": "Alça intraperitoneal em forma de 'S' (~40 cm) dotada de grande mobilidade pelo mesocólon sigmoide em 'V' invertido (cujo ápice cruza o ureter esquerdo e a bifurcação dos vasos ilíacos comuns esquerdos), estendendo-se até a junção retossigmoide (~S3).",
+            "en": "S-shaped intraperitoneal loop (~40 cm) given wide mobility by the inverted V-shaped sigmoid mesocolon (whose apex overlies the left ureter and left common iliac bifurcation), ending at the rectosigmoid junction (~S3)."
+          },
+          "function": {
+            "pt": "Armazena fezes formadas antes da defecação e impulsiona-as para o reto; irrigado pelas artérias sigmoideas (ramos da AMI), com junção vascular crítica no ponto de Sudeck (entre última sigmoidea e retal superior).",
+            "en": "Stores formed stool prior to defecation and propels it into the rectum; supplied by sigmoid arteries (IMA branches), featuring the watershed zone of Sudeck between the lowest sigmoid and superior rectal arteries."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Por apresentar o menor calibre e a maior pressão intraluminal do cólon, o sigmoide é o sítio mais comum de doença diverticular e diverticulite aguda (dor em fossa ilíaca esquerda — 'apendicite do lado esquerdo').",
+              "Sua redundância e mesentério longo predispõem ao volvo de sigmoide em idosos (sinal do 'grão de café' na radiografia); junto ao reto, concentra a maioria dos adenocarcinomas colorretais."
+            ],
+            "en": [
+              "Having the narrowest lumen and highest intraluminal pressure in the colon, the sigmoid is the most frequent site of diverticulosis and acute diverticulitis (left lower quadrant pain).",
+              "Its redundant loop and long mesentery predispose elderly patients to sigmoid volvulus ('coffee-bean' sign on X-ray); alongside the rectum, it accounts for most colorectal cancers."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual estrutura urinária passa imediatamente sob o ápice da raiz do mesocólon sigmoide e deve ser identificada na sigmoidectomia?",
+            "en": "Which urinary structure passes directly beneath the apex of the sigmoid mesocolon root and must be identified during sigmoidectomy?"
+          }
+        },
+        {
+          "id": "sec:intestines:rectum",
+          "system": "organs",
+          "number": 15,
+          "pin2d": [0.01, 0.56],
+          "names": {
+            "pt": "Reto e Ampola retal",
+            "en": "Rectum & Rectal ampulla",
+            "la": "Rectum et Ampulla recti"
+          },
+          "summary": {
+            "pt": "Segmento pélvico terminal fixo (~12–15 cm, iniciando em S3) desprovido de tênias, haustrações e apêndices omentais; apresenta três pregas transversas internas (válvulas de Houston) e uma dilatação inferior (ampola retal) apoiada no assoalho pélvico.",
+            "en": "Fixed pelvic terminal bowel (~12–15 cm, beginning at S3) lacking taeniae, haustra, and omental appendices; displays three internal transverse folds (valves of Houston) and a distal dilation (rectal ampulla) resting on the pelvic floor."
+          },
+          "function": {
+            "pt": "Atua como reservatório temporário de fezes (ampola retal) cuja distensão dispara o reflexo de defecação; possui tripla irrigação arterial — retal superior (AMI), retal média (ilíaca interna) e retal inferior (pudenda interna).",
+            "en": "Serves as a temporary fecal reservoir (rectal ampulla) whose distension triggers the defecation reflex; receives triple arterial supply—superior rectal (IMA), middle rectal (internal iliac), and inferior rectal (internal pudendal)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A reflexão peritoneal anterior do reto forma a escavação retovesical no homem e a escavação retouterina (fundo de saco de Douglas — ponto mais declive da cavidade peritoneal) na mulher.",
+              "A anastomose entre a veia retal superior (sistema porta) e as veias retais média/inferior (sistema cava inferior) forma importante shunt portossistêmico na hipertensão portal."
+            ],
+            "en": [
+              "Anterior peritoneal reflection from the rectum forms the rectovesical pouch in males and the rectouterine pouch (pouch of Douglas—most dependent peritoneal recess) in females.",
+              "Anastomosis between the superior rectal vein (portal system) and middle/inferior rectal veins (systemic caval system) forms a major portosystemic shunt in portal hypertension."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais três artérias irrigam o reto e quais sistemas venosos se anastomosam na drenagem venosa retal?",
+            "en": "Which three arteries supply the rectum, and which venous systems anastomose in rectal venous drainage?"
+          }
+        },
+        {
+          "id": "sec:intestines:anal-canal",
+          "system": "organs",
+          "number": 16,
+          "pin2d": [0.01, 0.43],
+          "names": {
+            "pt": "Canal anal, Linha pectínea e Esfíncteres",
+            "en": "Anal canal, Pectinate line & Sphincters",
+            "la": "Canalis analis et Linea pectinata"
+          },
+          "summary": {
+            "pt": "Porção terminal (~4 cm) atravessando a alça do músculo puborretal até a margem anal, envolta pelos esfíncteres anal interno (músculo liso involuntário) e externo (músculo estriado voluntário); internamente dividida pela linha pectínea (dentada) na base das colunas e válvulas anais.",
+            "en": "Terminal conduit (~4 cm) passing through the puborectalis sling to the anal verge, encircled by the internal (involuntary smooth muscle) and external (voluntary striated muscle) anal sphincters; divided internally by the pectinate (dentate) line at the base of the anal columns and valves."
+          },
+          "function": {
+            "pt": "Garante a continência fecal (tônus basal do esfíncter interno + ângulo anorretal do puborretal + contração voluntária do esfíncter externo pelo nervo pudendo) e coordena a evacuação.",
+            "en": "Maintains fecal continence (resting tone of internal sphincter + puborectalis anorectal angle + voluntary external sphincter contraction via pudendal nerve) and coordinates defecation."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Acima da linha pectínea (origem endodérmica, epitélio colunar): inervação visceral INDOLOR, drenagem venosa portal e linfonodos ilíacos internos → hemorroidas internas (sangramento vermelho-vivo indolor).",
+              "Abaixo da linha pectínea (origem ectodérmica, epitélio escamoso): inervação somática pelo nervo pudendo MUITO DOLOROSA, drenagem sistêmica (cava) e linfonodos inguinais superficiais → hemorroidas externas trombosadas e fissuras anais dolorosas."
+            ],
+            "en": [
+              "Above the pectinate line (endodermal, columnar epithelium): PAINLESS visceral innervation, portal venous drainage, and internal iliac lymph nodes → internal hemorrhoids (painless bright-red bleeding).",
+              "Below the pectinate line (ectodermal, squamous epithelium): PAINFUL somatic pudendal innervation, systemic caval drainage, and superficial inguinal lymph nodes → painful thrombosed external hemorrhoids and anal fissures."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que as hemorroidas internas (acima da linha pectínea) costumam ser indolores enquanto as hemorroidas externas (abaixo da linha pectínea) são muito dolorosas?",
+            "en": "Why are internal hemorrhoids (above the pectinate line) typically painless whereas external hemorrhoids (below the pectinate line) are intensely painful?"
+          }
+        }
+      ]
+    }
+  ]
+}

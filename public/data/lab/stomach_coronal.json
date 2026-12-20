@@ -1,0 +1,465 @@
+{
+  "specimenId": "stomach_coronal",
+  "version": 2,
+  "groups": [
+    {
+      "id": "esophagus_cardia",
+      "title": {
+        "pt": "Esôfago Distal e Junção Esofagogástrica",
+        "en": "Distal Esophagus & EG Junction",
+        "la": "Esophagus et Cardia"
+      },
+      "items": [
+        {
+          "id": "sec:stomach:esophagus",
+          "system": "organs",
+          "number": 1,
+          "pin2d": [-0.02, 1.25],
+          "names": {
+            "pt": "Esôfago abdominal (Porção distal)",
+            "en": "Abdominal esophagus (Distal portion)",
+            "la": "Pars abdominalis esophagi"
+          },
+          "summary": {
+            "pt": "Curto segmento muscular (~2 cm) do esôfago que atravessa o hiato esofágico do diafragma (nível T10) acompanhado pelos troncos vagais anterior e posterior até desembocar no óstio cárdico.",
+            "en": "Short muscular segment (~2 cm) of the esophagus traversing the diaphragmatic esophageal hiatus (T10) accompanied by the anterior and posterior vagal trunks to enter the cardial orifice."
+          },
+          "function": {
+            "pt": "Conduz o bolo alimentar ao estômago por peristalse coordenada e mantém a zona de alta pressão do esfíncter esofágico inferior (EEI), prevenindo o refluxo gastroesofágico.",
+            "en": "Propels the food bolus into the stomach via coordinated peristalsis and sustains the high-pressure lower esophageal sphincter (LES) zone preventing gastroesophageal reflux."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O relaxamento inadequado do EEI por degeneração do plexo mioentérico (de Auerbach) causa acalasia (disfagia progressiva para sólidos e líquidos e esôfago em 'bico de pássaro').",
+              "A incompetência do EEI ou hérnia de hiato por deslizamento favorece a doença do refluxo gastroesofágico (DRGE) e esofagite erosiva."
+            ],
+            "en": [
+              "Failure of LES relaxation due to myenteric (Auerbach) plexus degeneration causes achalasia (progressive dysphagia to solids and liquids with 'bird-beak' tapering).",
+              "LES incompetence or sliding hiatal hernia promotes gastroesophageal reflux disease (GERD) and erosive esophagitis."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Em qual nível vertebral o esôfago atravessa o diafragma e quais troncos nervosos o acompanham pelo hiato esofágico?",
+            "en": "At which vertebral level does the esophagus cross the diaphragm, and which nerve trunks accompany it through the esophageal hiatus?"
+          }
+        },
+        {
+          "id": "sec:stomach:esophageal-varices",
+          "system": "vascular",
+          "number": 2,
+          "pin2d": [0.03, 1.13],
+          "names": {
+            "pt": "Plexo submucoso e Varizes esofágicas (Correlação clínica)",
+            "en": "Submucosal plexus & Esophageal varices (Clinical)",
+            "la": "Plexus venosus submucosus esophagi"
+          },
+          "summary": {
+            "pt": "Importante anastomose portossistêmica na submucosa do terço distal do esôfago onde tributárias da veia gástrica esquerda (sistema porta) comunicam-se com as veias esofágicas inferiores (sistema ázigos/cava superior).",
+            "en": "Critical portosystemic anastomosis within the distal esophageal submucosa where left gastric vein tributaries (portal system) communicate with inferior esophageal veins (azygos/SVC system)."
+          },
+          "function": {
+            "pt": "Drena fisiologicamente o sangue venoso do esôfago distal; sob hipertensão portal crônica, atua como via colateral de escape desviando sangue da veia porta para a circulação sistêmica.",
+            "en": "Physiologically drains venous blood from the distal esophagus; under chronic portal hypertension, serves as a collateral bypass shunting portal blood to the systemic circulation."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Na cirrose hepática, a dilatação tortuosa desse plexo forma varizes esofágicas (visíveis em azul-arroxeado no corte) sujeitas à ruptura com hemorragia digestiva alta maciça e hematêmese.",
+              "O tratamento endoscópico de escolha na hemorragia varicosa aguda é a ligadura elástica associada a vasoconstritores esplâncnicos (terlipressina/octreotida)."
+            ],
+            "en": [
+              "In hepatic cirrhosis, tortuous dilation of this plexus forms esophageal varices (visible as bluish-purple veins in section) prone to rupture and massive upper GI bleeding.",
+              "First-line endoscopic management of acute variceal hemorrhage is endoscopic band ligation combined with splanchnic vasoconstrictors (terlipressin/octreotide)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais dois sistemas venosos se anastomosam na submucosa do esôfago distal originando as varizes esofágicas na hipertensão portal?",
+            "en": "Which two venous systems anastomose in the distal esophageal submucosa to produce esophageal varices in portal hypertension?"
+          }
+        },
+        {
+          "id": "sec:stomach:cardia",
+          "system": "organs",
+          "number": 3,
+          "pin2d": [0.09, 1.04],
+          "names": {
+            "pt": "Cárdia e Óstio cárdico (Junção esofagogástrica)",
+            "en": "Cardia & Cardial orifice (EG junction)",
+            "la": "Cardia et Ostium cardiacum"
+          },
+          "summary": {
+            "pt": "Região de transição (~T11, à esquerda da linha média) que circunda o óstio cárdico na entrada do esôfago no estômago; internamente exibe a linha Z (junção escamocolunar) entre a mucosa esofágica pálida e a mucosa gástrica rosada.",
+            "en": "Transitional zone (~T11, left of midline) surrounding the cardial orifice where the esophagus enters the stomach; internally marked by the Z-line (squamocolumnar junction) between pale esophageal and reddish gastric mucosa."
+          },
+          "function": {
+            "pt": "Recebe o bolo alimentar do esôfago e secreta muco protetor rico em bicarbonato por meio das glândulas cárdicas para proteger a junção contra o conteúdo ácido gástrico.",
+            "en": "Receives the swallowed bolus from the esophagus and secretes bicarbonate-rich mucus via cardial glands to protect the junction from gastric acid."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O refluxo ácido crônico nessa transição pode induzir metaplasia intestinal colunar (esôfago de Barrett), lesão pré-maligna com risco aumentado para adenocarcinoma de esôfago distal.",
+              "Lacerações longitudinais da mucosa na junção esofagogástrica após vômitos intensos caracterizam a síndrome de Mallory-Weiss."
+            ],
+            "en": [
+              "Chronic acid reflux across this junction can induce columnar intestinal metaplasia (Barrett esophagus), a premalignant condition predisposing to distal esophageal adenocarcinoma.",
+              "Longitudinal mucosal tears at the gastroesophageal junction after forceful vomiting define Mallory-Weiss syndrome."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "O que representa a linha Z na endoscopia digestiva alta e qual alteração histológica define o esôfago de Barrett?",
+            "en": "What does the Z-line represent on upper endoscopy, and what histologic change defines Barrett esophagus?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stomach_body",
+      "title": {
+        "pt": "Estômago (Porções, Curvaturas e Pregas)",
+        "en": "Stomach (Parts, Curvatures & Rugae)",
+        "la": "Gaster"
+      },
+      "items": [
+        {
+          "id": "sec:stomach:fundus",
+          "system": "organs",
+          "number": 4,
+          "pin2d": [0.21, 1.09],
+          "names": {
+            "pt": "Fundo gástrico e Incisura cárdica",
+            "en": "Gastric fundus & Cardial notch",
+            "la": "Fundus gastricus et Incisura cardialis"
+          },
+          "summary": {
+            "pt": "Cúpula superior dilatada do estômago acima do plano horizontal do óstio cárdico, separada do esôfago pela incisura cárdica (ângulo de His) e alojada diretamente sob a hemicúpula diafragmática esquerda.",
+            "en": "Superior dome-shaped portion of the stomach rising above the horizontal plane of the cardial orifice, separated from the esophagus by the cardial notch (angle of His) beneath the left hemidiaphragm."
+          },
+          "function": {
+            "pt": "Acomoda ar deglutido e alimentos por relaxamento receptivo vagal, enquanto o ângulo agudo da incisura cárdica atua como válvula mecânica antirrefluxo; irrigado pelas artérias gástricas curtas (da esplênica).",
+            "en": "Accommodates swallowed air and food via vagal receptive relaxation, while the acute angle of His acts as an antireflux flap valve; supplied by short gastric arteries (from splenic artery)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Na radiografia de tórax/abdome em ortostase, o ar acumulado no fundo forma a 'bolha gástrica' sob o diafragma esquerdo — ar livre acima dela (pneumoperitônio) indica perfuração de víscera oca.",
+              "Na cirurgia antirrefluxo (fundoplicatura de Nissen), o fundo gástrico é envolvido em 360° ao redor do esôfago distal para reforçar o EEI."
+            ],
+            "en": [
+              "On upright chest/abdominal radiographs, gas in the fundus forms the gastric bubble beneath the left hemidiaphragm—free subdiaphragmatic air (pneumoperitoneum) indicates perforated viscus.",
+              "During Nissen fundoplication for GERD, the gastric fundus is wrapped 360° around the distal esophagus to reinforce the LES."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual artéria origina as artérias gástricas curtas que irrigam o fundo gástrico e qual é o papel do ângulo de His?",
+            "en": "Which artery gives rise to the short gastric arteries supplying the fundus, and what is the role of the angle of His?"
+          }
+        },
+        {
+          "id": "sec:stomach:body",
+          "system": "organs",
+          "number": 5,
+          "pin2d": [0.18, 0.89],
+          "names": {
+            "pt": "Corpo do estômago e Pregas gástricas",
+            "en": "Body of stomach & Gastric rugae",
+            "la": "Corpus gastricum et Plicae gastricae"
+          },
+          "summary": {
+            "pt": "Maior porção do estômago, estendendo-se do fundo até o plano da incisura angular; sua superfície interna exibe pregas longitudinais reversíveis da mucosa e submucosa (pregas gástricas / rugae) que se aplanam na distensão.",
+            "en": "Largest region of the stomach extending from the fundus to the plane of the angular incisure; its lumen displays reversible longitudinal mucosal-submucosal folds (gastric rugae) that flatten with distension."
+          },
+          "function": {
+            "pt": "Abriga as glândulas oxínticas com células parietais (secretam HCl e fator intrínseco para absorção ileal de vitamina B12) e células principais (pepsinogênio), promovendo digestão ácida e enzimática.",
+            "en": "Houses oxyntic glands containing parietal cells (secreting HCl and intrinsic factor for ileal vitamin B12 absorption) and chief cells (pepsinogen), driving acid-peptic digestion."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A destruição autoimune das células parietais (gastrite atrófica autoimune) causa acloridria e deficiência de vitamina B12 (anemia perniciosa).",
+              "O espessamento gigante das pregas gástricas com hipoproteinemia caracteriza a doença de Ménétrier; o apagamento focal das pregas exige biópsia para afastar neoplasia."
+            ],
+            "en": [
+              "Autoimmune destruction of parietal cells (autoimmune atrophic gastritis) causes achlorhydria and vitamin B12 deficiency (pernicious anemia).",
+              "Giant hypertrophy of gastric rugae with protein-losing gastropathy defines Ménétrier disease; focal effacement warrants biopsy to exclude malignancy."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que a gastrite atrófica do corpo gástrico leva à deficiência de vitamina B12?",
+            "en": "Why does atrophic gastritis of the gastric body lead to vitamin B12 deficiency?"
+          }
+        },
+        {
+          "id": "sec:stomach:lesser-curvature",
+          "system": "organs",
+          "number": 6,
+          "pin2d": [0.04, 0.94],
+          "names": {
+            "pt": "Curvatura menor do estômago",
+            "en": "Lesser curvature of stomach",
+            "la": "Curvatura minor gastris"
+          },
+          "summary": {
+            "pt": "Borda côncava direita mais curta do estômago onde se insere o omento menor (ligamento hepatogástrico), percorrida pela arcada arterial formada pelas artérias gástricas esquerda e direita.",
+            "en": "Shorter concave right border of the stomach giving attachment to the lesser omentum (hepatogastric ligament) and bordered by the arterial arcade of the left and right gastric arteries."
+          },
+          "function": {
+            "pt": "Forma internamente o canal gástrico (Magenstrasse), via longitudinal preferencial que conduz líquidos rapidamente da cárdia ao canal pilórico mesmo com o estômago cheio.",
+            "en": "Forms the internal gastric canal (Magenstrasse), a longitudinal pathway directing swallowed liquids rapidly from the cardia to the pyloric canal even when the stomach is full."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A artéria gástrica esquerda nasce diretamente do tronco celíaco e anastomosa-se com a artéria gástrica direita (da hepática própria) ao longo da curvatura menor.",
+              "Úlceras gástricas penetrantes na curvatura menor podem erodir a artéria gástrica esquerda causando hemorragia digestiva alta grave."
+            ],
+            "en": [
+              "The left gastric artery arises directly from the celiac trunk and anastomoses with the right gastric artery (from the proper hepatic) along the lesser curvature.",
+              "Penetrating lesser curvature ulcers can erode the left gastric artery, producing severe upper gastrointestinal hemorrhage."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais duas artérias formam a arcada vascular da curvatura menor do estômago e de onde cada uma se origina?",
+            "en": "Which two arteries form the vascular arcade along the lesser curvature, and where does each originate?"
+          }
+        },
+        {
+          "id": "sec:stomach:angular-incisure",
+          "system": "organs",
+          "number": 7,
+          "pin2d": [-0.04, 0.84],
+          "names": {
+            "pt": "Incisura angular",
+            "en": "Angular incisure (Angular notch)",
+            "la": "Incisura angularis"
+          },
+          "summary": {
+            "pt": "Reentrância angular nítida na porção inferior da curvatura menor onde o eixo do estômago muda da direção vertical para horizontal-oblíqua rumo ao piloro.",
+            "en": "Sharp angular indentation along the lower lesser curvature where the gastric axis shifts from vertical to horizontal-oblique toward the pylorus."
+          },
+          "function": {
+            "pt": "Constitui o marco anatômico e endoscópico padrão que separa o corpo do estômago (proximal) da parte pilórica/antro (distal).",
+            "en": "Serves as the standard anatomical and endoscopic landmark separating the gastric body (proximal) from the pyloric part/antrum (distal)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "É um sítio clássico de úlcera gástrica benigna (classificação de Johnson tipo I) e área obrigatória no protocolo de Sydney de biópsias para pesquisa de Helicobacter pylori e metaplasia intestinal.",
+              "Na endoscopia em retrovisão, a incisura angular orienta a inspeção completa da curvatura menor e da cárdia."
+            ],
+            "en": [
+              "It is a classic site for benign gastric ulcer (Johnson type I) and a mandatory biopsy site in the Sydney protocol for Helicobacter pylori and intestinal metaplasia.",
+              "During endoscopic retroflexion, the angular incisure guides complete inspection of the lesser curvature and cardia."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais duas grandes regiões do estômago são separadas pelo plano que passa pela incisura angular?",
+            "en": "Which two major regions of the stomach are divided by the plane passing through the angular incisure?"
+          }
+        },
+        {
+          "id": "sec:stomach:greater-curvature",
+          "system": "organs",
+          "number": 8,
+          "pin2d": [0.27, 0.82],
+          "names": {
+            "pt": "Curvatura maior e Parede muscular gástrica",
+            "en": "Greater curvature & Gastric muscular wall",
+            "la": "Curvatura major et Tunica muscularis"
+          },
+          "summary": {
+            "pt": "Longa borda convexa esquerda do estômago onde se inserem o ligamento gastroesplênico e o omento maior, percorrida pela arcada das artérias gastroomentais (gastroepiploicas) esquerda e direita; em corte revela a espessa túnica muscular em 3 camadas.",
+            "en": "Long convex left border giving attachment to the gastrosplenic ligament and greater omentum, bordered by the left and right gastro-omental (gastroepiploic) arterial arcade; in section displays the thick 3-layered muscular coat."
+          },
+          "function": {
+            "pt": "As três camadas musculares lisas (oblíqua interna exclusiva do estômago, circular média e longitudinal externa) trituram e homogeneízam mecanicamente o alimento em quimo.",
+            "en": "The three smooth muscle layers (inner oblique unique to the stomach, middle circular, and outer longitudinal) mechanically churn and homogenize food into chyme."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Na gastrectomia vertical (sleeve gástrico bariátrico), grande parte da curvatura maior e do fundo é ressecada, reduzindo o reservatório e a produção de grelina.",
+              "A arcada gastroomental direita (ramo da gastroduodenal) é preservada como pedículo vascular principal na confecção do tubo gástrico após esofagectomia."
+            ],
+            "en": [
+              "In sleeve gastrectomy for bariatric surgery, much of the greater curvature and fundus is resected, reducing capacity and ghrelin secretion.",
+              "The right gastro-omental artery (from the gastroduodenal) is preserved as the primary vascular pedicle for a gastric conduit after esophagectomy."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual camada muscular lisa é exclusiva do estômago em comparação ao restante do tubo digestório?",
+            "en": "Which smooth muscle layer is unique to the stomach compared with the rest of the gastrointestinal tract?"
+          }
+        },
+        {
+          "id": "sec:stomach:pyloric-antrum",
+          "system": "organs",
+          "number": 9,
+          "pin2d": [0.05, 0.72],
+          "names": {
+            "pt": "Antro pilórico",
+            "en": "Pyloric antrum",
+            "la": "Antrum pyloricum"
+          },
+          "summary": {
+            "pt": "Porção inicial afunilada da parte pilórica, distal à incisura angular, caracterizada por mucosa mais lisa (menos pregueada que o corpo) e espessa camada muscular circular.",
+            "en": "Funnel-shaped initial portion of the pyloric part distal to the angular incisure, characterized by smoother mucosa (fewer rugae than the body) and a robust circular muscle layer."
+          },
+          "function": {
+            "pt": "Abriga as células G enteroendócrinas produtoras de gastrina (que estimula a secreção ácida das células parietais) e atua como bomba muscular propulsiva triturando partículas sólidas antes do piloro.",
+            "en": "Houses enteroendocrine G cells producing gastrin (stimulating parietal cell acid secretion) and functions as a muscular pump grinding solid particles before pyloric transit."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O antro pilórico é o nicho preferencial de colonização inicial pelo Helicobacter pylori, desencadeando gastrite antral crônica e hipergastrinemia.",
+              "O adenocarcinoma gástrico distal ocorre mais frequentemente no antro, podendo evoluir para obstrução do esvaziamento gástrico."
+            ],
+            "en": [
+              "The pyloric antrum is the preferred initial colonization site for Helicobacter pylori, driving chronic antral gastritis and hypergastrinemia.",
+              "Distal gastric adenocarcinoma arises most frequently in the antrum and can progress to gastric outlet obstruction."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual hormônio é secretado pelas células G do antro pilórico e qual é seu efeito sobre a secreção ácida do corpo gástrico?",
+            "en": "Which hormone is secreted by G cells in the pyloric antrum, and how does it regulate acid secretion in the gastric body?"
+          }
+        },
+        {
+          "id": "sec:stomach:pylorus",
+          "system": "organs",
+          "number": 10,
+          "pin2d": [-0.21, 0.85],
+          "names": {
+            "pt": "Canal pilórico e Óstio/Esfíncter pilórico",
+            "en": "Pyloric canal & Pyloric sphincter",
+            "la": "Canalis pyloricus et Ostium pyloricum"
+          },
+          "summary": {
+            "pt": "Segmento tubular estreito terminal (~2–3 cm) que culmina no anel muscular circular espessado do esfíncter pilórico (plano transpilórico ~L1), delimitando a transição gastroduodenal.",
+            "en": "Narrow terminal tubular segment (~2–3 cm) ending in the thickened circular smooth muscle ring of the pyloric sphincter (transpyloric plane ~L1), marking the gastroduodenal junction."
+          },
+          "function": {
+            "pt": "Regula o esvaziamento fracionado e controlado do quimo ácido para o duodeno (evitando sobrecarga osmótica e ácida) e impede o refluxo duodenogástrico excessivo de bile.",
+            "en": "Regulates controlled, metered emptying of acidic chyme into the duodenum (preventing osmotic/acid overload) and limits excessive duodenogastric bile reflux."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A estenose hipertrófica do piloro em lactentes (3–6 semanas) manifesta-se com vômitos em jato não biliosos, alcalose metabólica hipoclorêmica e 'oliva pilórica' palpável.",
+              "A veia pré-pilórica (de Mayo) cruza anteriormente a junção piloroduodenal, servindo como marcador cirúrgico visual do piloro."
+            ],
+            "en": [
+              "Hypertrophic pyloric stenosis in infants (3–6 weeks) presents with non-bilious projectile vomiting, hypochloremic metabolic alkalosis, and a palpable 'olive' mass.",
+              "The prepyloric vein (of Mayo) crosses anterior to the pyloroduodenal junction, serving as a reliable surgical landmark for the pylorus."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que os vômitos na estenose hipertrófica do piloro são caracteristicamente não biliosos?",
+            "en": "Why is the vomiting in hypertrophic pyloric stenosis characteristically non-bilious?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "duodenum_clinical",
+      "title": {
+        "pt": "Duodeno Proximal e Correlações Clínicas",
+        "en": "Proximal Duodenum & Clinical Correlations",
+        "la": "Duodenum et Correlatio Clinica"
+      },
+      "items": [
+        {
+          "id": "sec:stomach:duodenal-bulb",
+          "system": "organs",
+          "number": 11,
+          "pin2d": [-0.32, 0.87],
+          "names": {
+            "pt": "Bulbo duodenal (1ª porção do duodeno)",
+            "en": "Duodenal bulb (1st part of duodenum)",
+            "la": "Pars superior duodeni (Ampulla)"
+          },
+          "summary": {
+            "pt": "Segmento inicial dilatado e de mucosa lisa (~5 cm, com os 2 cm proximais intraperitoneais) imediatamente distal ao esfíncter pilórico, relacionado posteriormente à artéria gastroduodenal, colédoco e veia porta.",
+            "en": "Dilated, smooth-walled initial segment (~5 cm, proximal 2 cm intraperitoneal) immediately distal to the pyloric sphincter, lying anterior to the gastroduodenal artery, common bile duct, and portal vein."
+          },
+          "function": {
+            "pt": "Recebe diretamente o quimo ácido gástrico e inicia sua neutralização alcalina através das glândulas submucosas duodenais (de Brunner) produtoras de muco rico em bicarbonato.",
+            "en": "Directly receives acidic gastric chyme and initiates alkaline neutralization via submucosal duodenal (Brunner) glands secreting bicarbonate-rich mucus."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "É o sítio mais comum de úlcera duodenal: úlceras da parede anterior perfuram para a cavidade peritoneal livre (pneumoperitônio), enquanto úlceras da parede posterior podem erodir a artéria gastroduodenal causando sangramento maciço.",
+              "A dor epigástrica da úlcera duodenal tipicamente melhora após alimentação (fechamento pilórico e tamponamento ácido) e piora 2–3 horas depois ou à noite."
+            ],
+            "en": [
+              "It is the most common site of duodenal ulcer: anterior wall ulcers perforate into the free peritoneal cavity (pneumoperitoneum), whereas posterior wall ulcers can erode the gastroduodenal artery causing massive hemorrhage.",
+              "Epigastric pain from duodenal ulcers classically improves with meals and recurs 2–3 hours later or at night."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual artéria corre imediatamente posterior à 1ª porção do duodeno e pode ser erodida por uma úlcera duodenal posterior?",
+            "en": "Which artery courses immediately posterior to the 1st part of the duodenum and risks erosion by a posterior duodenal ulcer?"
+          }
+        },
+        {
+          "id": "sec:stomach:duodenum-2",
+          "system": "organs",
+          "number": 12,
+          "pin2d": [-0.33, 0.74],
+          "names": {
+            "pt": "Duodeno descendente (2ª porção)",
+            "en": "Descending duodenum (2nd part)",
+            "la": "Pars descendens duodeni"
+          },
+          "summary": {
+            "pt": "Segmento retroperitoneal vertical (~7–10 cm) que desce à direita de L1–L3 contornando a cabeça do pâncreas, marcando o início das pregas circulares permanentes (válvulas coniventes de Kerckring).",
+            "en": "Vertical retroperitoneal segment (~7–10 cm) descending right of L1–L3 around the pancreatic head, marking the onset of permanent circular mucosal folds (plicae circulares / valves of Kerckring)."
+          },
+          "function": {
+            "pt": "Amplia a superfície absortiva pelas pregas circulares e recebe a bile e o suco pancreático na parede posteromedial através da papila duodenal maior (ampola de Vater) e menor.",
+            "en": "Expands absorptive surface area via circular folds and receives bile and pancreatic juice along its posteromedial wall through the major (ampulla of Vater) and minor duodenal papillae."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A papila duodenal maior marca o limite embriológico entre o intestino anterior (irrigado pelo tronco celíaco) e o intestino médio (irrigado pela artéria mesentérica superior).",
+              "A biópsia da 2ª porção duodenal é o padrão-ouro diagnóstico para doença celíaca (atrofia vilositária e linfocitose intraepitelial)."
+            ],
+            "en": [
+              "The major duodenal papilla marks the embryologic boundary between the foregut (celiac trunk) and midgut (superior mesenteric artery).",
+              "Biopsy of the 2nd part of the duodenum is the diagnostic gold standard for celiac disease (villous atrophy and intraepithelial lymphocytosis)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual marco anatômico na 2ª porção do duodeno separa embriologicamente o intestino anterior do intestino médio?",
+            "en": "Which anatomical landmark in the 2nd part of the duodenum embryologically separates the foregut from the midgut?"
+          }
+        },
+        {
+          "id": "sec:stomach:peptic-ulcer",
+          "system": "organs",
+          "number": 13,
+          "pin2d": [-0.11, 0.76],
+          "names": {
+            "pt": "Úlcera péptica gástrica (Correlação clínica)",
+            "en": "Gastric peptic ulcer (Clinical correlation)",
+            "la": "Ulcus pepticum gastris"
+          },
+          "summary": {
+            "pt": "Lesão escavada da mucosa e muscular da mucosa situada no antro/curvatura menor, decorrente do desequilíbrio entre fatores agressores (HCl/pepsina) e mecanismos citoprotetores mucosos (muco, bicarbonato e prostaglandinas).",
+            "en": "Excavated defect breaching the mucosa and muscularis mucosae in the antrum/lesser curvature, resulting from imbalance between aggressive factors (HCl/pepsin) and mucosal cytoprotective defenses (mucus, bicarbonate, prostaglandins)."
+          },
+          "function": {
+            "pt": "Modelo patológico integrado à peça para correlacionar diretamente a anatomia do antro e curvatura menor com a fisiopatologia da doença ulcerosa péptica e da hemorragia digestiva alta.",
+            "en": "Pathologic correlation integrated into the specimen directly linking antral and lesser curvature anatomy with peptic ulcer disease and upper GI hemorrhage."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "As duas principais causas são infecção por Helicobacter pylori e uso crônico de AINEs (inibem COX-1 reduzindo prostaglandinas protetoras); a dor epigástrica da úlcera gástrica tipicamente piora logo após as refeições.",
+              "Toda úlcera gástrica deve ser biopsiada nas bordas (e reavaliada após tratamento) para descartar adenocarcinoma gástrico ulcerado."
+            ],
+            "en": [
+              "The two leading causes are Helicobacter pylori infection and chronic NSAID use (COX-1 inhibition depleting protective prostaglandins); gastric ulcer pain typically worsens soon after eating.",
+              "Every gastric ulcer requires margin biopsy (and repeat endoscopy after healing) to exclude ulcerated gastric adenocarcinoma."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Como o comportamento da dor pós-prandial ajuda a diferenciar clinicamente uma úlcera gástrica de uma úlcera duodenal?",
+            "en": "How does postprandial pain timing help clinically distinguish a gastric ulcer from a duodenal ulcer?"
+          }
+        }
+      ]
+    }
+  ]
+}

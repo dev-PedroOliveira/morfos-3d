@@ -1,0 +1,356 @@
+{
+  "specimenId": "breast_anatomy",
+  "version": 2,
+  "groups": [
+    {
+      "id": "mammary_gland",
+      "title": {
+        "pt": "Glândula Mamária, Ductos e Superfície",
+        "en": "Mammary Gland, Ducts & Surface",
+        "la": "Glandula Mammaria"
+      },
+      "items": [
+        {
+          "id": "sec:breast:lobules",
+          "system": "organs",
+          "number": 1,
+          "pin2d": [-0.13, 0.9],
+          "names": {
+            "pt": "Lóbulos da glândula mamária",
+            "en": "Mammary gland lobules",
+            "la": "Lobi et Lobuli glandulae mammariae"
+          },
+          "summary": {
+            "pt": "Glândula sudorípara apócrina modificada organizada em 15 a 20 lobos radiados subdivididos em lóbulos secretores túbulo-alveolares, com maior concentração glandular no quadrante superolateral (prolongamento axilar / cauda de Spence).",
+            "en": "Modified apocrine sweat gland organized into 15–20 radial lobes subdivided into tubuloalveolar secretory lobules, with the greatest glandular density in the upper outer quadrant (axillary tail of Spence)."
+          },
+          "function": {
+            "pt": "Sintetizam e secretam o leite materno nos alvéolos sob estímulo da prolactina (adeno-hipófise) durante a lactação, expandindo-se intensamente na gestação por ação estrogênica e progestacional.",
+            "en": "Synthesize and secrete breast milk within alveoli under anterior pituitary prolactin stimulation during lactation, undergoing marked gestational hypertrophy driven by estrogen and progesterone."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A unidade ducto-lobular terminal (TDLU) é o sítio de origem da maioria dos cânceres de mama; cerca de 50% dos carcinomas mamários ocorrem no quadrante superolateral (cauda de Spence).",
+              "O carcinoma lobular invasivo costuma crescer em fileiras celulares isoladas ('fila indiana') pela perda de E-caderina, sendo frequentemente bilateral ou multifocal."
+            ],
+            "en": [
+              "The terminal duct lobular unit (TDLU) is the site of origin of most breast cancers; roughly 50% of breast carcinomas arise in the upper outer quadrant (tail of Spence).",
+              "Invasive lobular carcinoma classically infiltrates in single-file strands due to E-cadherin loss and is more frequently multifocal or bilateral."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Em qual quadrante da mama ocorre a maior porcentagem dos carcinomas mamários e por qual motivo anatômico?",
+            "en": "In which quadrant of the breast do most breast carcinomas occur, and what is the anatomical reason?"
+          }
+        },
+        {
+          "id": "sec:breast:lactiferous-ducts",
+          "system": "organs",
+          "number": 2,
+          "pin2d": [-0.07, 0.87],
+          "names": {
+            "pt": "Ductos lactíferos e Seios lactíferos",
+            "en": "Lactiferous ducts & Lactiferous sinuses",
+            "la": "Ductus lactiferi et Sinus lactiferi"
+          },
+          "summary": {
+            "pt": "Rede de 15 a 20 ductos excretores que convergem radialmente dos lobos mamários em direção ao mamilo, apresentando dilatações fusiformes subareolares (seios lactíferos) antes de abrir-se na ponta da papila.",
+            "en": "Radial network of 15–20 excretory ducts converging from the mammary lobes toward the nipple, forming subareolar fusiform dilations (lactiferous sinuses) before opening onto the nipple tip."
+          },
+          "function": {
+            "pt": "Conduzem o leite dos alvéolos ao mamilo impulsionados pela contração das células mioepiteliais sob ação da ocitocina (neuro-hipófise — reflexo neuroendócrino de ejeção láctea).",
+            "en": "Conduct milk from alveoli to the nipple propelled by myoepithelial cell contraction under posterior pituitary oxytocin stimulation (milk let-down reflex)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O carcinoma ductal invasivo (sem outra especificação) representa cerca de 75–80% de todos os cânceres de mama invasivos.",
+              "O papiloma intraductal nos grandes ductos subareolares é a causa benigna mais comum de derrame papilar hemorrágico unilateral espontâneo."
+            ],
+            "en": [
+              "Invasive ductal carcinoma (no special type) accounts for ~75–80% of all invasive breast cancers.",
+              "Intraductal papilloma within major subareolar ducts is the most common benign cause of spontaneous unilateral bloody nipple discharge."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual hormônio neuro-hipofisário promove a contração das células mioepiteliais ao redor dos ductos lactíferos durante a amamentação?",
+            "en": "Which posterior pituitary hormone stimulates contraction of myoepithelial cells around the lactiferous ducts during breastfeeding?"
+          }
+        },
+        {
+          "id": "sec:breast:cooper-ligaments",
+          "system": "organs",
+          "number": 3,
+          "pin2d": [-0.11, 0.81],
+          "names": {
+            "pt": "Tecido adiposo e Ligamentos suspensores (de Cooper)",
+            "en": "Adipose tissue & Suspensory (Cooper) ligaments",
+            "la": "Corpus adiposum et Ligamenta suspensoria mammaria"
+          },
+          "summary": {
+            "pt": "Estroma adiposo subcutâneo que envolve e acolchoa os lobos glandulares (determinando o volume e contorno da mama não lactante), atravessado por septos fibrosos densos — os ligamentos suspensores da mama (de Cooper) — que ligam a derme à fáscia peitoral.",
+            "en": "Subcutaneous adipose stroma enveloping the glandular lobes (determining non-lactating breast volume and contour), traversed by dense fibrous septa—the suspensory ligaments of Cooper—anchoring the dermis to the pectoral fascia."
+          },
+          "function": {
+            "pt": "Oferecem sustentação estrutural elástica à glândula mamária sobre a parede torácica anterior e compartimentalizam o tecido adiposo retromamário e pré-mamário.",
+            "en": "Provide elastic structural support to the mammary gland against the anterior chest wall and compartmentalize the premammary and retromammary adipose stroma."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A infiltração e encurtamento dos ligamentos de Cooper por um tumor maligno traciona a pele subjacente, gerando retração cutânea focal (sinal de alerta ao exame físico).",
+              "O bloqueio dos linfáticos dérmicos por células tumorais causa edema cutâneo com poros foliculares retraídos pelos ligamentos de Cooper, produzindo o aspecto em 'casca de laranja' (peau d'orange)."
+            ],
+            "en": [
+              "Malignant infiltration and shortening of Cooper's ligaments tethers the overlying skin, producing focal skin dimpling on physical examination.",
+              "Tumor obstruction of dermal lymphatics causes cutaneous edema with hair follicles tethered by Cooper's ligaments, producing the 'peau d'orange' (orange-peel) appearance."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Por que o comprometimento tumoral dos ligamentos suspensores de Cooper provoca retração cutânea na mama?",
+            "en": "Why does tumor involvement of Cooper's suspensory ligaments produce skin dimpling on the breast?"
+          }
+        },
+        {
+          "id": "sec:breast:nipple",
+          "system": "organs",
+          "number": 4,
+          "pin2d": [0.21, 0.83],
+          "names": {
+            "pt": "Mamilo (Papila mamária)",
+            "en": "Nipple (Mammary papilla)",
+            "la": "Papilla mammaria"
+          },
+          "summary": {
+            "pt": "Proeminência cônica pigmentada situada habitualmente no nível do 4º espaço intercostal, composta por pele sem pelos, fibras musculares lisas circulares e longitudinais e 15–20 óstios terminais dos ductos lactíferos.",
+            "en": "Pigmented conical prominence typically positioned at the 4th intercostal space, composed of hairless skin, circular and longitudinal smooth muscle fibers, and 15–20 terminal lactiferous duct openings."
+          },
+          "function": {
+            "pt": "Permite a preensão pelo lactente e a saída do leite; sua rica inervação sensitiva pelo ramo cutâneo lateral do 4º nervo intercostal (dermátomo T4) dispara o reflexo neuroendócrino de prolactina e ocitocina na sucção.",
+            "en": "Enables infant latch and milk delivery; its rich sensory innervation via the lateral cutaneous branch of the 4th intercostal nerve (T4 dermatome) triggers the prolactin and oxytocin neuroendocrine reflexes on suckling."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Retração mamilar unilateral adquirida recente ou derrame papilar sanguinolento espontâneo são sinais clínicos suspeitos de carcinoma subareolar.",
+              "Eritema descamativo persistente e pruriginoso do mamilo e aréola que não responde a corticoides pode representar doença de Paget da mama (quase sempre associada a carcinoma ductal subjacente)."
+            ],
+            "en": [
+              "Recent unilateral acquired nipple inversion or spontaneous bloody nipple discharge are clinical red flags for subareolar carcinoma.",
+              "Persistent eczematous scaling and erythema of the nipple-areola unresponsive to topical steroids may represent Paget disease of the breast (almost always linked to underlying ductal carcinoma)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual dermátomo torácico e qual nervo intercostal fornecem a inervação sensitiva da papila mamária (mamilo)?",
+            "en": "Which thoracic dermatome and intercostal nerve supply sensory innervation to the nipple?"
+          }
+        },
+        {
+          "id": "sec:breast:areola",
+          "system": "organs",
+          "number": 5,
+          "pin2d": [0.16, 0.85],
+          "names": {
+            "pt": "Aréola mamária e Tubérculos de Montgomery",
+            "en": "Areola & Montgomery tubercles",
+            "la": "Areola mammae et Glandulae areolares"
+          },
+          "summary": {
+            "pt": "Área cutânea circular hiperpigmentada ao redor do mamilo (que escurece na gravidez por ação hormonal), pontilhada por pequenas elevações papulares — os tubérculos de Montgomery (glândulas areolares).",
+            "en": "Circular hyperpigmented cutaneous disc surrounding the nipple (darkening during pregnancy under hormonal influence), studded with small papular elevations known as Montgomery tubercles (areolar glands)."
+          },
+          "function": {
+            "pt": "As glândulas sebáceas dos tubérculos de Montgomery secretam lipídios lubrificantes e antimicrobianos que protegem a pele do complexo aréolo-papilar contra fissuras durante a amamentação.",
+            "en": "Sebaceous glands within Montgomery's tubercles secrete lubricating, antimicrobial lipids that protect the nipple-areola skin against cracking during breastfeeding."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O escurecimento da aréola e a hipertrofia dos tubérculos de Montgomery constituem sinais presuntivos clássicos de gestação.",
+              "O plexo linfático subareolar (de Sappey) concentra a drenagem superficial da mama antes de seguir rumo aos linfonodos axilares — local de injeção subareolar na pesquisa do linfonodo sentinela."
+            ],
+            "en": [
+              "Areolar darkening and hypertrophy of Montgomery's tubercles are classic presumptive clinical signs of pregnancy.",
+              "The subareolar lymphatic plexus (of Sappey) collects superficial breast lymph before draining to axillary nodes—making the subareolar zone the standard injection site for sentinel lymph node mapping."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual é a função das secreções dos tubérculos de Montgomery na aréola mamária durante a lactação?",
+            "en": "What is the function of secretions from Montgomery's tubercles on the areola during lactation?"
+          }
+        },
+        {
+          "id": "sec:breast:inframammary-fold",
+          "system": "organs",
+          "number": 6,
+          "pin2d": [0.17, 0.76],
+          "names": {
+            "pt": "Sulco inframamário e Drenagem linfática axilar",
+            "en": "Inframammary fold & Axillary lymphatic drainage",
+            "la": "Sulcus inframammarius et Nodi lymphoidei axillares"
+          },
+          "summary": {
+            "pt": "Prega cutânea inferior na base da mama (nível da 6ª costela, marcando o limite inferior da extensão vertical da 2ª à 6ª costela); referência anatômica para as vias de drenagem linfática mamária.",
+            "en": "Inferior cutaneous crease at the base of the breast (6th rib level, marking the lower limit of the 2nd–6th rib vertical extent); key landmark for mammary lymphatic drainage pathways."
+          },
+          "function": {
+            "pt": "Mais de 75% da drenagem linfática da mama (especialmente quadrantes laterais) converge para os linfonodos axilares (peitorais/anteriores → centrais → apicais), enquanto os quadrantes mediais drenam para os linfonodos paraesternais (torácicos internos).",
+            "en": "Over 75% of breast lymph (especially from lateral quadrants) drains to the axillary lymph nodes (pectoral/anterior → central → apical), while medial quadrants drain to parasternal (internal thoracic) nodes."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A biópsia do linfonodo sentinela axilar permite estadiar a axila no câncer de mama inicial evitando o linfedema de membro superior associado ao esvaziamento axilar completo.",
+              "Cerca de 5–10% da drenagem dos quadrantes inferiores pode comunicar-se com linfáticos subdiafragmáticos e abdominais (via reto abdominal)."
+            ],
+            "en": [
+              "Axillary sentinel lymph node biopsy stages the axilla in early breast cancer while avoiding the upper-limb lymphedema associated with complete axillary lymph node dissection.",
+              "A small fraction of inferior quadrant lymph can communicate with subdiaphragmatic and abdominal lymphatics."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Para qual cadeia linfonodal drena mais de 75% da linfa da mama e qual cadeia recebe principalmente os quadrantes mediais?",
+            "en": "Which lymph node chain receives over 75% of mammary lymph, and which chain primarily drains the medial quadrants?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chest_wall",
+      "title": {
+        "pt": "Parede Torácica e Relações Musculares",
+        "en": "Chest Wall & Muscular Relations",
+        "la": "Paries Thoracis"
+      },
+      "items": [
+        {
+          "id": "sec:breast:pectoralis-major",
+          "system": "muscular",
+          "number": 7,
+          "pin2d": [-0.15, 0.96],
+          "names": {
+            "pt": "Músculo peitoral maior e Fáscia peitoral",
+            "en": "Pectoralis major muscle & Pectoral fascia",
+            "la": "Musculus pectoralis major et Fascia pectoralis"
+          },
+          "summary": {
+            "pt": "Grande músculo em leque da parede torácica anterior recoberto pela fáscia peitoral, sobre o qual repousam cerca de dois terços do leito mamário separados pelo espaço retromamário de tecido conjuntivo frouxo.",
+            "en": "Large fan-shaped anterior chest wall muscle covered by pectoral fascia, supporting roughly two-thirds of the breast bed across the loose connective tissue of the retromammary space."
+          },
+          "function": {
+            "pt": "Promove adução e rotação medial do úmero; o espaço retromamário permite o deslizamento livre da mama sobre a fáscia peitoral e define o plano cirúrgico de mastectomias e implantes submusculares.",
+            "en": "Adducts and medially rotates the humerus; the retromammary space allows free gliding of the breast over the pectoral fascia and defines the surgical plane for mastectomy and subpectoral implants."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "A perda da mobilidade da mama ao contrair o peitoral maior (mãos na cintura) indica invasão tumoral da fáscia peitoral ou do músculo.",
+              "A irrigação arterial da mama provém principalmente dos ramos perfurantes da artéria torácica interna (medial), da artéria torácica lateral (lateral) e dos ramos intercostais."
+            ],
+            "en": [
+              "Loss of breast mobility when contracting the pectoralis major (hands pressed on hips) indicates tumor invasion of the pectoral fascia or muscle.",
+              "Breast arterial supply derives mainly from internal thoracic perforators (medial), lateral thoracic artery (lateral), and intercostal branches."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual espaço anatômico separa a glândula mamária da fáscia do músculo peitoral maior e o que sugere a perda de mobilidade nesse plano?",
+            "en": "Which anatomical space separates the mammary gland from the pectoralis major fascia, and what does loss of mobility in this plane suggest?"
+          }
+        },
+        {
+          "id": "sec:breast:serratus-anterior",
+          "system": "muscular",
+          "number": 8,
+          "pin2d": [-0.19, 0.81],
+          "names": {
+            "pt": "Músculo serrátil anterior (Leito lateral)",
+            "en": "Serratus anterior muscle (Lateral bed)",
+            "la": "Musculus serratus anterior"
+          },
+          "summary": {
+            "pt": "Músculo serrilhado da parede torácica lateral que forma o terço lateral do leito mamário (em continuidade com o peitoral maior medialmente) e a parede medial da axila.",
+            "en": "Serrated muscle of the lateral thoracic wall forming the lateral one-third of the breast bed (continuous with pectoralis major medially) and the medial wall of the axilla."
+          },
+          "function": {
+            "pt": "Protrai, roda superiormente e mantém a escápula firmemente aplicada contra a caixa torácica durante a elevação do membro superior, sob inervação do nervo torácico longo (C5–C7).",
+            "en": "Protracts, upwardly rotates, and holds the scapula firmly against the thoracic cage during arm elevation, innervated by the long thoracic nerve (C5–C7)."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "O nervo torácico longo (de Charles Bell) corre superficialmente sobre o serrátil anterior na parede medial da axila — sua lesão iatrogênica em esvaziamentos axilares ou mastectomias causa escápula alada.",
+              "Junto com o peitoral maior, pode ser utilizado para cobertura lateral de expansores/implantes na reconstrução mamária."
+            ],
+            "en": [
+              "The long thoracic nerve (of Bell) runs superficially on the serratus anterior along the medial axillary wall—iatrogenic injury during axillary lymph node dissection causes winged scapula.",
+              "Alongside the pectoralis major, it can provide lateral coverage for tissue expanders/implants in breast reconstruction."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Qual nervo corre sobre a superfície do músculo serrátil anterior na axila e qual sinal clínico resulta de sua lesão cirúrgica?",
+            "en": "Which nerve courses on the surface of the serratus anterior in the axilla, and what clinical sign results from its surgical injury?"
+          }
+        },
+        {
+          "id": "sec:breast:ribs",
+          "system": "skeletal",
+          "number": 9,
+          "pin2d": [-0.14, 0.75],
+          "names": {
+            "pt": "Arcos costais (2ª a 6ª costelas)",
+            "en": "Ribs (2nd to 6th ribs)",
+            "la": "Costae (II–VI)"
+          },
+          "summary": {
+            "pt": "Arcabouço osteocartilagíneo profundo da parede torácica anterior que define os limites verticais da base da mama feminina — estendendo-se da 2ª à 6ª costela e da margem esternal à linha axilar média.",
+            "en": "Deep osteocartilaginous framework of the anterior thoracic wall defining the vertical limits of the female breast base—extending from the 2nd to 6th ribs and from the sternal border to the midaxillary line."
+          },
+          "function": {
+            "pt": "Fornece sustentação rígida aos músculos do leito mamário e protege a pleura parietal e o parênquima pulmonar subjacentes durante procedimentos cirúrgicos e biópsias mamárias profundas.",
+            "en": "Provides rigid scaffolding for the muscles of the breast bed and protects the underlying parietal pleura and lung parenchyma during deep breast procedures and biopsies."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Na radioterapia adjuvante da mama esquerda, a proximidade dos arcos costais anteriores com o coração exige técnicas de inspiração profunda sustentada (DIBH) para reduzir a dose cardíaca.",
+              "A inflamação das articulações costocondrais (síndrome de Tietze / costocondrite) é causa frequente de dor torácica que pode simular mastalgia."
+            ],
+            "en": [
+              "During left-sided breast radiotherapy, proximity of the anterior ribs to the heart requires deep inspiration breath-hold (DIBH) techniques to spare cardiac tissue.",
+              "Costochondral junction inflammation (costochondritis / Tietze syndrome) frequently mimics breast pain (mastalgia)."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Entre quais costelas se estende verticalmente a base da mama feminina na parede torácica anterior?",
+            "en": "Between which ribs does the base of the female breast extend vertically on the anterior chest wall?"
+          }
+        },
+        {
+          "id": "sec:breast:intercostals",
+          "system": "muscular",
+          "number": 10,
+          "pin2d": [-0.11, 0.69],
+          "names": {
+            "pt": "Músculos intercostais e Ramos perfurantes",
+            "en": "Intercostal muscles & Perforating branches",
+            "la": "Musculi intercostales"
+          },
+          "summary": {
+            "pt": "Camadas musculares (externo, interno e íntimo) que preenchem os espaços entre os arcos costais, atravessadas pelos ramos cutâneos anteriores e laterais dos nervos intercostais (T2–T6) e pelos vasos perfurantes intercostais e torácicos internos.",
+            "en": "Muscular layers (external, internal, and innermost) filling the intercostal spaces, pierced by anterior and lateral cutaneous branches of the 2nd–6th intercostal nerves and intercostal/internal thoracic perforating vessels."
+          },
+          "function": {
+            "pt": "Estabilizam a parede torácica na ventilação e dão passagem aos feixes neurovasculares que garantem a sensibilidade cutânea da mama (T2–T6) e parte de sua vascularização arterial.",
+            "en": "Stabilize the thoracic wall during respiration and transmit the neurovascular bundles supplying cutaneous breast sensation (T2–T6) and perforating arterial blood flow."
+          },
+          "clinicalBullets": {
+            "pt": [
+              "Bloqueios regionais de nervos intercostais ou do plano peitoral (PECS I/II) reduzem significativamente a dor pós-operatória em cirurgias mamárias.",
+              "O feixe vasculonervoso intercostal corre no sulco costal (borda inferior de cada costela) na ordem Veia–Artéria–Nervo (VAN) de superior para inferior."
+            ],
+            "en": [
+              "Regional intercostal nerve blocks or pectoral nerve blocks (PECS I/II) significantly reduce postoperative pain after breast surgery.",
+              "Each intercostal neurovascular bundle courses in the costal groove along the inferior rib border in Vein–Artery–Nerve (VAN) order from superior to inferior."
+            ]
+          },
+          "guidingQuestion": {
+            "pt": "Quais níveis de nervos intercostais fornecem a inervação sensitiva da pele da mama e em qual borda da costela corre o feixe vasculonervoso?",
+            "en": "Which intercostal nerve levels supply sensory innervation to the breast skin, and along which rib border does the neurovascular bundle run?"
+          }
+        }
+      ]
+    }
+  ]
+}

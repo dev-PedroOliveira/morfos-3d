@@ -203,9 +203,21 @@ test('busca inteligente encontra peças por estruturas de todos os grupos (com e
   );
 
   const treitzResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'flexura duodenojejunal' });
-  assert.equal(treitzResults.length, 1);
-  assert.equal(treitzResults[0].specimen.id, 'pancreas_coronal');
-  assert.ok(treitzResults[0].matchedPins.some((pin) => pin.id === 'sec:pancreas:duodenum-4'));
+  assert.equal(treitzResults.length, 2);
+  assert.ok(
+    treitzResults.some(
+      (result) =>
+        result.specimen.id === 'pancreas_coronal' &&
+        result.matchedPins.some((pin) => pin.id === 'sec:pancreas:duodenum-4'),
+    ),
+  );
+  assert.ok(
+    treitzResults.some(
+      (result) =>
+        result.specimen.id === 'intestines' &&
+        result.matchedPins.some((pin) => pin.id === 'sec:intestines:duodenojejunal'),
+    ),
+  );
 
   const centralTendonResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'centro tendineo' });
   assert.equal(centralTendonResults.length, 1);
@@ -281,6 +293,68 @@ test('busca inteligente encontra peças por estruturas de todos os grupos (com e
   assert.equal(epididymisResults.length, 1);
   assert.equal(epididymisResults[0].specimen.id, 'male_reproductive');
   assert.ok(epididymisResults[0].matchedPins.some((pin) => pin.id === 'sec:malerep:epididymis'));
+
+  const caudateLobeResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'lobo caudado' });
+  assert.equal(caudateLobeResults.length, 1);
+  assert.equal(caudateLobeResults[0].specimen.id, 'liver_biliary');
+  assert.ok(caudateLobeResults[0].matchedPins.some((pin) => pin.id === 'sec:liver:caudate-lobe'));
+
+  const calotResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'trigono cistico' });
+  assert.equal(calotResults.length, 1);
+  assert.equal(calotResults[0].specimen.id, 'liver_biliary');
+  assert.ok(calotResults[0].matchedPins.some((pin) => pin.id === 'sec:liver:cystic-calot'));
+
+  const portalVeinResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'veia porta hepatica' });
+  assert.equal(portalVeinResults.length, 1);
+  assert.equal(portalVeinResults[0].specimen.id, 'liver_biliary');
+  assert.ok(portalVeinResults[0].matchedPins.some((pin) => pin.id === 'sec:liver:portal-vein'));
+
+  const angularIncisureResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'incisura angular' });
+  assert.equal(angularIncisureResults.length, 1);
+  assert.equal(angularIncisureResults[0].specimen.id, 'stomach_coronal');
+  assert.ok(
+    angularIncisureResults[0].matchedPins.some((pin) => pin.id === 'sec:stomach:angular-incisure'),
+  );
+
+  const gastricRugaeResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'pregas gastricas' });
+  assert.equal(gastricRugaeResults.length, 1);
+  assert.equal(gastricRugaeResults[0].specimen.id, 'stomach_coronal');
+  assert.ok(gastricRugaeResults[0].matchedPins.some((pin) => pin.id === 'sec:stomach:body'));
+
+  const lactiferousDuctsResults = searchLabSpecimens(LAB_SPECIMENS, {
+    query: 'ductos lactiferos',
+  });
+  assert.equal(lactiferousDuctsResults.length, 1);
+  assert.equal(lactiferousDuctsResults[0].specimen.id, 'breast_anatomy');
+  assert.ok(
+    lactiferousDuctsResults[0].matchedPins.some(
+      (pin) => pin.id === 'sec:breast:lactiferous-ducts',
+    ),
+  );
+
+  const montgomeryResults = searchLabSpecimens(LAB_SPECIMENS, {
+    query: 'tuberculos de montgomery',
+  });
+  assert.equal(montgomeryResults.length, 1);
+  assert.equal(montgomeryResults[0].specimen.id, 'breast_anatomy');
+  assert.ok(montgomeryResults[0].matchedPins.some((pin) => pin.id === 'sec:breast:areola'));
+
+  const appendixResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'apendice vermiforme' });
+  assert.equal(appendixResults.length, 1);
+  assert.equal(appendixResults[0].specimen.id, 'intestines');
+  assert.ok(appendixResults[0].matchedPins.some((pin) => pin.id === 'sec:intestines:appendix'));
+
+  const taeniaeResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'tenias do colon' });
+  assert.equal(taeniaeResults.length, 1);
+  assert.equal(taeniaeResults[0].specimen.id, 'intestines');
+  assert.ok(taeniaeResults[0].matchedPins.some((pin) => pin.id === 'sec:intestines:taeniae-coli'));
+
+  const pectinateResults = searchLabSpecimens(LAB_SPECIMENS, { query: 'linha pectinea' });
+  assert.equal(pectinateResults.length, 1);
+  assert.equal(pectinateResults[0].specimen.id, 'intestines');
+  assert.ok(
+    pectinateResults[0].matchedPins.some((pin) => pin.id === 'sec:intestines:anal-canal'),
+  );
 });
 
 test('busca inteligente ignora acentos e filtra por região', () => {
@@ -292,17 +366,32 @@ test('busca inteligente ignora acentos e filtra por região', () => {
   assert.equal(neuroOnly[0].specimen.id, 'brain_midsagittal');
 
   const thoraxOnly = searchLabSpecimens(LAB_SPECIMENS, { region: 'thorax_heart' });
-  assert.equal(thoraxOnly.length, 5);
+  assert.equal(thoraxOnly.length, 6);
   assert.deepEqual(
     thoraxOnly.map((r) => r.specimen.id),
-    ['heart_4chamber', 'heart_external', 'airways_lungs', 'diaphragm', 'cardiopulmonary_section'],
+    [
+      'heart_4chamber',
+      'heart_external',
+      'airways_lungs',
+      'diaphragm',
+      'cardiopulmonary_section',
+      'breast_anatomy',
+    ],
   );
 
   const abdomenOnly = searchLabSpecimens(LAB_SPECIMENS, { region: 'abdomen_pelvis' });
-  assert.equal(abdomenOnly.length, 4);
+  assert.equal(abdomenOnly.length, 7);
   assert.deepEqual(
     abdomenOnly.map((r) => r.specimen.id),
-    ['kidney_coronal', 'female_reproductive', 'pancreas_coronal', 'male_reproductive'],
+    [
+      'kidney_coronal',
+      'female_reproductive',
+      'pancreas_coronal',
+      'male_reproductive',
+      'liver_biliary',
+      'stomach_coronal',
+      'intestines',
+    ],
   );
 });
 
