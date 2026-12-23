@@ -73,6 +73,7 @@ import {
   canIdentify,
   ensureDistinctChoices,
   filterQuizCandidates,
+  hideQuizNames,
   isSameQuizAnswer,
   shuffleItems,
 } from './utils/quizLogic';
@@ -86,6 +87,7 @@ import {
 import { isOrganPartInSubsystem } from './utils/organSubsystems';
 
 const INITIAL_SELECTION = { ids: [], activeId: null };
+const EMPTY_CATALOG = {};
 
 function selectionReducer(state, action) {
   if (typeof action === 'string') {
@@ -539,6 +541,14 @@ export function App() {
     }
     return selectedStructure ? [selectedStructure] : [];
   }, [catalogById, cutFocusIds, selectedStructure]);
+  // No quiz, o painel de corte não pode escrever nem listar nomes: seria a resposta
+  const cutPanelTargets = useMemo(
+    () =>
+      quizStatus === 'active'
+        ? hideQuizNames(cutTargetStructures, t.quizIdentifyPill)
+        : cutTargetStructures,
+    [cutTargetStructures, quizStatus, t.quizIdentifyPill],
+  );
   const activeCutLayerOffsets = explodeMode === 'layers' ? layerExplodeOffsets : null;
   const cutFocusBounds = useMemo(() => {
     if (!clipSelectedOnly || cutTargetStructures.length === 0) return null;
@@ -2263,10 +2273,10 @@ export function App() {
           cutState={cutState}
           uiLanguage={uiLanguage}
           anatomyLanguage={anatomyLanguage}
-          catalogById={catalogById}
+          catalogById={quizStatus === 'active' ? EMPTY_CATALOG : catalogById}
           selectedId={selectedId}
           selectedStructure={selectedStructure}
-          cutTargetStructures={cutTargetStructures}
+          cutTargetStructures={cutPanelTargets}
           detachedOffsetsById={detachedOffsetsById}
           layerExplodeOffsets={activeCutLayerOffsets}
           studyDockOpen={studyDockOpen}

@@ -6,7 +6,9 @@ import {
   ensureDistinctChoices,
   filterQuizCandidates,
   getQuizName,
+  hideQuizNames,
   isSameQuizAnswer,
+  maskQuizAnswer,
 } from '../src/utils/quizLogic.js';
 
 const piece = (id, pt, la, extra = {}) => ({
@@ -90,4 +92,28 @@ test('candidatos respeitam sistema, região e fáscias', () => {
   assert.equal(filterQuizCandidates(list, { system: 'skeletal' }).length, 9);
   assert.equal(filterQuizCandidates(list, { system: 'skeletal', showFascia: true }).length, 10);
   assert.equal(filterQuizCandidates(list, { system: 'skeletal', region: 'head' }).length, 1);
+});
+
+test('a dica não mostra o nome, nem sem o lado ou sem o substantivo genérico', () => {
+  const femur = {
+    names: { pt: 'Fêmur Esquerdo', en: 'Left Femur', la: 'Femur sinistrum' },
+  };
+  assert.equal(maskQuizAnswer('Fratura do colo do fêmur é comum.', femur), 'Fratura do colo do *** é comum.');
+  assert.equal(maskQuizAnswer('Femur neck fracture.', femur), '*** neck fracture.');
+  const biceps = { names: { pt: 'Músculo Bíceps Braquial Direito', en: 'Right Biceps brachii', la: null } };
+  assert.equal(maskQuizAnswer('Ruptura do bíceps braquial', biceps), 'Ruptura do ***');
+  // Só palavras inteiras
+  assert.equal(maskQuizAnswer('Linha intrafêmural', femur), 'Linha intrafêmural');
+  assert.equal(maskQuizAnswer(null, femur), '');
+  assert.equal(maskQuizAnswer('Texto', null), 'Texto');
+});
+
+test('alvos do corte perdem o nome e mantêm a posição', () => {
+  const target = { ...others[0], bounds: { min: [0, 0, 0], max: [1, 1, 1] } };
+  const [hidden] = hideQuizNames([target], 'Estrutura destacada');
+  assert.deepEqual(hidden.bounds, target.bounds);
+  for (const language of ['pt', 'en', 'la']) {
+    assert.equal(getQuizName(hidden, language), 'Estrutura destacada');
+  }
+  assert.equal(target.names.pt, 'Fêmur Esquerdo');
 });

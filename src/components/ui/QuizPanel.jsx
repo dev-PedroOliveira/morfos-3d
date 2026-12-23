@@ -12,24 +12,11 @@ import {
 import { useState } from 'react';
 import { getLocalizedText } from '../../i18n/localeHelpers';
 import { translations } from '../../i18n/translations';
-import { getQuizName } from '../../utils/quizLogic';
+import { getQuizName, maskQuizAnswer } from '../../utils/quizLogic';
 
 const QUIZ_SYSTEMS = ['skeletal', 'muscular', 'vascular', 'nervous', 'organs'];
 const QUIZ_REGIONS = ['head', 'trunk', 'upper_limb', 'lower_limb'];
 const QUESTION_COUNTS = [5, 10, 20];
-
-function escapeRegex(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function maskTargetName(text, target) {
-  let masked = text ?? '';
-  const names = [target.names.pt, target.names.en, target.names.la].filter(Boolean);
-  for (const name of names) {
-    masked = masked.replace(new RegExp(escapeRegex(name), 'gi'), '***');
-  }
-  return masked;
-}
 
 export function QuizPanel({
   uiLanguage = 'pt',
@@ -88,7 +75,7 @@ export function QuizPanel({
     richHintParts.length > 0
       ? richHintParts.slice(0, 2).join(' · ')
       : getLocalizedText(target?.summary, uiLanguage);
-  const hintDescription = target ? maskTargetName(rawHintText, target) : '';
+  const hintDescription = maskQuizAnswer(rawHintText, target);
 
   const handleCloseRequest = () => {
     if (hasProgress && status !== 'config') {

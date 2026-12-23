@@ -105,3 +105,37 @@ export function ensureDistinctChoices(choices, target, candidates, anatomyLangua
   const spare = pickDistinct(candidates, choices.length, taken, anatomyLanguage, uiLanguage);
   return kept.map((choice) => choice ?? spare.shift()).filter(Boolean);
 }
+
+const SIDE_WORDS =
+  /(?<!\p{L})(esquerd[oa]s?|direit[oa]s?|left|right|dext(?:er|ra|rum|ri|rae)|sinist(?:er|ra|rum|ri|rae))(?!\p{L})/giu;
+const LEADING_NOUN =
+  /^(m[úu]sculos?|ossos?|art[ée]rias?|veias?|nervos?|tend[ãa]o|musculus|musculi|os|arteria|vena|nervus)\s+/iu;
+const TRAILING_NOUN = /\s+(muscles?|bones?|arter(?:y|ies)|veins?|nerves?)$/iu;
+
+/** Formas do nome que entregam a resposta: inteiro, sem lado e sem o substantivo genérico. */
+function answerForms(target) {
+  const forms = new Set();
+  for (const name of Object.values(target?.names ?? {})) {
+    if (typeof name !== 'string' || !name.trim()) continue;
+    const base = name.replace(/\([^)]*\)/g, ' ').replace(SIDE_WORDS, ' ').replace(/\s+/g, ' ').trim();
+    const core = base.replace(LEADING_NOUN, '').replace(TRAILING_NOUN, '');
+    forms.add(name.trim());
+    for (const form of [base, core]) if (form.length >= 4) forms.add(form);
+  }
+  return [...forms].sort((a, b) => b.length - a.length);
+}
+
+/** Troca o nome da resposta por *** no texto das dicas. */
+export function maskQuizAnswer(text, target) {
+  let masked = text ?? '';
+  for (const form of answerForms(target)) {
+    const escaped = form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    masked = masked.replace(new RegExp(`(?<!\\p{L})${escaped}(?!\\p{L})`, 'giu'), '***');
+  }
+  return masked;
+}
+
+/** Cópias com nome neutro: o painel de corte ainda usa a posição e os limites da peça. */
+export function hideQuizNames(structures, label) {
+  return structures.map((item) => ({ ...item, names: { pt: label, en: label, la: label } }));
+}
