@@ -1,0 +1,2 @@
+# Fonte sempre em LF, também no Windows: há testes que comparam arquivos gerados byte a byte.
+* text=auto eol=lf
