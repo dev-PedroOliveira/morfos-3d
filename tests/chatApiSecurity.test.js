@@ -170,7 +170,8 @@ test('limites rígidos de tokens, histórico e payload total estão calibrados',
   );
   assert.equal(
     isInputPayloadTooLarge({
-      message: 'ok',
+      // Só as 6 últimas mensagens contam (3000), mas a soma com a atual ainda passa do teto
+      message: 'x'.repeat(1501),
       history: Array.from({ length: 10 }, () => ({ role: 'user', text: 'a'.repeat(500) })),
     }),
     true,

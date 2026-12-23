@@ -16,6 +16,7 @@ import { getAnatomyName, getLocalizedText } from '../../i18n/localeHelpers';
 import { translations } from '../../i18n/translations';
 import { buildAiTutorContext } from '../../utils/aiTutorContext';
 import { buildAnatomyLinkIndex } from '../../utils/anatomyLinker';
+import { buildRequestHistory } from '../../utils/tutorHistory';
 import { MarkdownMessage } from './MarkdownMessage';
 
 const GENERAL_LINK_KEY = '__general__';
@@ -407,9 +408,7 @@ export function AiTutorPanel({
       const controller = new AbortController();
       abortControllerRef.current = controller;
 
-      const historySnapshot = messagesRef.current
-        .filter((m) => (m.role === 'user' || m.role === 'assistant') && m.text.trim().length > 0)
-        .map((m) => ({ role: m.role, text: m.text }));
+      const historySnapshot = buildRequestHistory(messagesRef.current);
 
       // No Laboratório, se for a primeira mensagem do usuário respondendo à pergunta orientadora,
       // injeta a pergunta como contexto inicial para o Tutor avaliar a resposta naturalmente.

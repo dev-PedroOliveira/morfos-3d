@@ -186,13 +186,11 @@ export function isInputPayloadTooLarge(body) {
     return true;
   }
 
+  // Mede a mensagem atual inteira e só o trecho do histórico que segue para o modelo.
+  // O resto do histórico é descartado e já está contido pelo limite do corpo bruto acima.
   let totalChars = typeof body.message === 'string' ? body.message.length : 0;
-  if (Array.isArray(body.history)) {
-    for (const item of body.history) {
-      if (typeof item?.text === 'string') {
-        totalChars += item.text.length;
-      }
-    }
+  for (const item of validateHistory(body.history)) {
+    totalChars += item.text.length;
   }
   return totalChars > MAX_TOTAL_INPUT_CHARS;
 }
