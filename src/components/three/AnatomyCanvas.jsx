@@ -12,6 +12,7 @@ import { createClipPlane, updateThreeClipPlane } from '../../utils/cutPlane';
 import { GlbLayerLoader } from './GlbLayerLoader';
 import { findClearCameraPosition, pickTouchedPart } from './idBuffer';
 import { LandmarkClearance } from './LandmarkClearance';
+import { PartClearance } from './PartClearance';
 import { LandmarkPins } from './LandmarkPins';
 import { SectionPieceScene } from './SectionPieceScene';
 import { SelectionOutline } from './SelectionOutline';
@@ -374,6 +375,7 @@ export function AnatomyCanvas({
   activeLandmarkId,
   selectedId,
   selectedIds = [],
+  revealedId = null,
   structurePanelOpen = false,
   isolatedIds = [],
   uiLanguage = 'pt',
@@ -442,8 +444,9 @@ export function AnatomyCanvas({
     ? landmarks.find((lm) => lm.id === activeLandmarkId)
     : undefined;
 
-  // Muda quando algo que pode encobrir um acidente aparece, some ou fica translúcido
-  const clearanceKey = activeLandmark
+  // Muda quando algo que pode encobrir a peça ou o acidente aparece, some ou fica translúcido
+  const revealing = Boolean(activeStructure) && revealedId === selectedId && !isolatedIds.length;
+  const clearanceKey = activeLandmark || revealing
     ? JSON.stringify([layers, hiddenIds, isolatedIds, showFascia, activeOrganSubsystem])
     : '';
   const [ghostIds, setGhostIds] = useState(EMPTY_IDS);
@@ -629,7 +632,7 @@ export function AnatomyCanvas({
                   clipPlane={cutState?.enabled ? clipPlane : null}
                   clipSelectedOnly={clipSelectedOnly}
                   clipTargetIds={clipTargetIds}
-                  ghostIds={activeLandmark ? ghostIds : EMPTY_IDS}
+                  ghostIds={activeLandmark || revealing ? ghostIds : EMPTY_IDS}
                   isTouchPick={isTouchPick}
                   naturalSelectionColor={Boolean(activeLandmark)}
                   onSelect={(id, options) => onSelect(id, options)}
@@ -664,6 +667,14 @@ export function AnatomyCanvas({
             {activeLandmark && (
               <LandmarkClearance
                 landmark={activeLandmark}
+                partId={selectedId}
+                sceneKey={clearanceKey}
+                onChange={handleGhostsChange}
+              />
+            )}
+
+            {revealing && !activeLandmark && (
+              <PartClearance
                 partId={selectedId}
                 sceneKey={clearanceKey}
                 onChange={handleGhostsChange}

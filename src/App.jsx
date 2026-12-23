@@ -7,6 +7,7 @@ import { lazyPanel } from './components/ui/lazyPanel';
 import { MobileBottomDock } from './components/ui/MobileBottomDock';
 import { StudyDock } from './components/ui/StudyDock';
 import { StructureDetailsPanel } from './components/ui/StructureDetailsPanel';
+import { StageNotice } from './components/ui/StageNotice';
 import { StudyActions } from './components/ui/StudyActions';
 import { TopBar } from './components/ui/TopBar';
 
@@ -70,6 +71,7 @@ import {
   toCanonicalPinCoords,
 } from './utils/labCalibration';
 import { isOrganPartInSubsystem } from './utils/organSubsystems';
+import { planReveal, setLayerVisible } from './utils/structureReveal';
 
 const AiTutorPanel = lazyPanel(() => import('./components/ui/AiTutorPanel'), 'AiTutorPanel', { nameKey: 'aiTutorButton' });
 const InfoModal = lazyPanel(() => import('./components/ui/InfoModal'), 'InfoModal', { nameKey: 'infoModalTitle' });
@@ -83,6 +85,7 @@ const QuizPanel = lazyPanel(() => import('./components/ui/QuizPanel'), 'QuizPane
 
 const INITIAL_SELECTION = { ids: [], activeId: null };
 const EMPTY_CATALOG = {};
+const UNDO_NOTICE_MS = 10000;
 
 function selectionReducer(state, action) {
   if (typeof action === 'string') {
@@ -241,6 +244,10 @@ export function App() {
   const [showFascia, setShowFascia] = useState(false);
   const [glbCatalogMap, setGlbCatalogMap] = useState({});
   const [noticeText, setNoticeText] = useState(null);
+  // Aviso de mudança na montagem do palco, com volta: { text, undo }
+  const [undoNotice, setUndoNotice] = useState(null);
+  // Peça escolhida pela busca: o que estiver na frente dela fica quase transparente
+  const [revealedId, setRevealedId] = useState(null);
   const [quizStatus, setQuizStatus] = useState('idle');
   const [quizMinimized, setQuizMinimized] = useState(false);
   const [quizInsets, setQuizInsets] = useState(NO_INSETS);
@@ -321,6 +328,12 @@ export function App() {
     const timer = setTimeout(() => setNoticeText(null), 4500);
     return () => clearTimeout(timer);
   }, [noticeText]);
+
+  useEffect(() => {
+    if (!undoNotice) return;
+    const timer = setTimeout(() => setUndoNotice(null), UNDO_NOTICE_MS);
+    return () => clearTimeout(timer);
+  }, [undoNotice]);
 
   const handleCatalogDiscovered = useCallback((system, structures) => {
     setGlbCatalogMap((prev) => ({ ...prev, [system]: structures }));
@@ -754,41 +767,103 @@ export function App() {
     [anyGlbLoaded, availableGlbs, explodeMode, organsOnlyView, t],
   );
 
-  const focusOnStructure = useCallback((structure) => {
-    setActivatedSystems((prev) =>
-      prev[structure.system] ? prev : { ...prev, [structure.system]: true },
-    );
-    if (
-      (structure.system === 'muscular' ||
-        structure.system === 'organs' ||
-        structure.system === 'nervous') &&
-      isFasciaOrBursa(structure.id)
-    ) {
-      setShowFascia(true);
-    }
-    if (
-      structure.system === 'organs' &&
-      activeOrganSubsystem !== 'all' &&
-      !isOrganPartInSubsystem(structure.id, activeOrganSubsystem)
-    ) {
-      setActiveOrganSubsystem('all');
-    }
-    setLayers((prev) =>
-      Object.fromEntries(
-        Object.entries(prev).map(([system, state]) => [
-          system,
-          { ...state, visible: system === structure.system },
-        ]),
-      ),
-    );
-    setActiveSection(SYSTEM_SECTION[structure.system]);
-    setSelectedId(structure.id);
-    markSelectionSource('user');
-    openStructureDock();
-    setActiveLandmarkId(null);
-    setIsolatedId((prev) => (prev ? structure.id : null));
-    focusCamera(structure);
-  }, [activeOrganSubsystem, focusCamera, markSelectionSource, openStructureDock]);
+  // Deslocamento atual da peça no palco (separada ou em vista explodida)
+  const getStageOffset = useCallback(
+    (structure) => {
+      const detachedOffset = detachedOffsetsById[structure.id];
+      if (explodeMode === 'layers') {
+        const baseLayerX = layerExplodeOffsets?.[structure.system] ?? 0;
+        return detachedOffset
+          ? [baseLayerX + detachedOffset[0], detachedOffset[1], detachedOffset[2]]
+          : [baseLayerX, 0, 0];
+      }
+      if (detachedOffset) return detachedOffset;
+      if (explodeSystem === structure.system && explodeMode === 'all') {
+        return (structure.explodeOffset ?? [0, 0, 0]).map((value) => value * explodeIntensity);
+      }
+      return [0, 0, 0];
+    },
+    [detachedOffsetsById, explodeIntensity, explodeMode, explodeSystem, layerExplodeOffsets],
+  );
+
+  // Mostra a estrutura somando ao que a pessoa montou; o que mudar é avisado e pode ser desfeito
+  const focusOnStructure = useCallback(
+    (structure, landmark = null) => {
+      const { id, system } = structure;
+      const plan = planReveal(structure, {
+        layers,
+        hiddenIds,
+        showFascia,
+        organSubsystem: activeOrganSubsystem,
+      });
+
+      setActivatedSystems((prev) => (prev[system] ? prev : { ...prev, [system]: true }));
+      if (plan.fascia) setShowFascia(true);
+      if (plan.organSubsystem) setActiveOrganSubsystem('all');
+      if (plan.hidden) setHiddenIds((prev) => prev.filter((hiddenId) => hiddenId !== id));
+      if (plan.layer) {
+        setLayers((prev) => setLayerVisible(prev, system, true));
+        setActiveSection(visibleSystems.length === 0 ? SYSTEM_SECTION[system] : null);
+      }
+
+      const name = getAnatomyName(structure, anatomyLanguage);
+      const layerName = t.viewSections[SYSTEM_SECTION[system]];
+      const changes = [
+        plan.layer && t.revealLayerOn(layerName),
+        plan.hidden && t.revealUnhidden(name),
+        plan.fascia && t.revealFasciaOn,
+        plan.organSubsystem && t.revealAllOrgans,
+      ].filter(Boolean);
+      setNoticeText(null);
+      setUndoNotice(
+        changes.length === 0
+          ? null
+          : {
+              text: changes.join(' '),
+              undo: () => {
+                if (plan.layer) {
+                  setLayers((prev) => setLayerVisible(prev, system, false));
+                  setActiveSection(activeSection);
+                }
+                if (plan.hidden) {
+                  setHiddenIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+                }
+                if (plan.fascia) setShowFascia(false);
+                if (plan.organSubsystem) setActiveOrganSubsystem(activeOrganSubsystem);
+                setSelectedId({ type: 'remove', id });
+                setActiveLandmarkId(null);
+              },
+            },
+      );
+
+      setSelectedId(id);
+      setRevealedId(id);
+      markSelectionSource('user');
+      openStructureDock();
+      setIsolatedId((prev) => (prev ? id : null));
+      setActiveLandmarkId(landmark?.id ?? null);
+      if (landmark) {
+        setShowLandmarks(true);
+        focusCamera(structure, (item) => getLandmarkCamera(landmark, getStageOffset(item)));
+      } else {
+        focusCamera(structure);
+      }
+    },
+    [
+      activeOrganSubsystem,
+      activeSection,
+      anatomyLanguage,
+      focusCamera,
+      getStageOffset,
+      hiddenIds,
+      layers,
+      markSelectionSource,
+      openStructureDock,
+      showFascia,
+      t,
+      visibleSystems.length,
+    ],
+  );
 
   const handleSelectOrganSubsystem = useCallback(
     (subsystemId) => {
@@ -964,33 +1039,12 @@ export function App() {
     (landmark) => {
       setShowLandmarks(true);
       setActiveLandmarkId((prev) => (prev === landmark.id ? null : landmark.id));
-      let offset = [0, 0, 0];
-      if (selectedStructure) {
-        const detachedOffset = detachedOffsetsById[selectedStructure.id];
-        if (explodeMode === 'layers') {
-          const baseLayerX = layerExplodeOffsets?.[selectedStructure.system] ?? 0;
-          offset = detachedOffset
-            ? [baseLayerX + detachedOffset[0], detachedOffset[1], detachedOffset[2]]
-            : [baseLayerX, 0, 0];
-        } else if (detachedOffset) {
-          offset = detachedOffset;
-        } else if (explodeSystem === selectedStructure.system && explodeMode === 'all') {
-          const [ox, oy, oz] = selectedStructure.explodeOffset ?? [0, 0, 0];
-          offset = [ox * explodeIntensity, oy * explodeIntensity, oz * explodeIntensity];
-        }
-      }
+      const offset = selectedStructure ? getStageOffset(selectedStructure) : [0, 0, 0];
       const cam = getLandmarkCamera(landmark, offset);
       cameraSeq.current += 1;
       setCameraCommand({ id: cameraSeq.current, ...cam });
     },
-    [
-      detachedOffsetsById,
-      explodeIntensity,
-      explodeMode,
-      explodeSystem,
-      layerExplodeOffsets,
-      selectedStructure,
-    ],
+    [getStageOffset, selectedStructure],
   );
 
   // IA → 3D: foca acidente anatômico (seleciona a estrutura dona se necessário) sem apagar a conversa
@@ -2196,12 +2250,17 @@ export function App() {
         />
       )}
 
-      {noticeText && appMode === 'whole_body' && (
-        <div className="pointer-events-none fixed inset-x-0 top-28 z-30 flex justify-center px-4">
-          <div className="rounded-xl border border-amber-400/30 bg-zinc-900/96 px-3.5 py-2 text-center text-xs text-amber-200 shadow-2xl">
-            {noticeText}
-          </div>
-        </div>
+      {appMode === 'whole_body' && (
+        <StageNotice
+          text={noticeText}
+          undoNotice={undoNotice}
+          onUndo={() => {
+            undoNotice.undo();
+            setUndoNotice(null);
+          }}
+          lowered={Boolean(layers.organs?.visible)}
+          t={t}
+        />
       )}
 
       {isLabCatalogView && (
@@ -2225,6 +2284,7 @@ export function App() {
           activeLandmarkId={activeLandmarkId}
           selectedId={selectedId}
           selectedIds={selectedIds}
+          revealedId={revealedId}
           structurePanelOpen={studyDockOpen}
           isolatedIds={isolatedIds}
           uiLanguage={uiLanguage}
