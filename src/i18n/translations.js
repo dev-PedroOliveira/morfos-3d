@@ -349,6 +349,15 @@ export const translations = {
     labExpandAllGroups: 'Abrir todos',
     labCollapseAllGroups: 'Fechar todos',
     labAskTutorPoint: 'Perguntar ao Tutor IA sobre este ponto',
+    canvasLabelAtlas: 'Modelo 3D do corpo humano. Camadas visíveis: {layers}',
+    canvasLabelEmpty: 'Modelo 3D do corpo humano. Nenhuma camada visível',
+    canvasLabelLab: 'Peça 3D do Laboratório: {piece}',
+    canvasDescription:
+      'Arraste para girar, use a roda ou o gesto de pinça para aproximar e clique em uma estrutura para selecioná-la.',
+    stageLoading: 'Carregando: {layers}',
+    stageLoadError: 'Não foi possível carregar: {layer}.',
+    stageRetry: 'Tentar de novo',
+    stageRetrying: 'Tentando…',
   },
   en: {
     appTitle: 'Morfos 3D',
@@ -697,5 +706,14 @@ export const translations = {
     labExpandAllGroups: 'Expand all',
     labCollapseAllGroups: 'Collapse all',
     labAskTutorPoint: 'Ask AI Tutor about this structure',
+    canvasLabelAtlas: '3D model of the human body. Visible layers: {layers}',
+    canvasLabelEmpty: '3D model of the human body. No visible layers',
+    canvasLabelLab: 'Laboratory 3D specimen: {piece}',
+    canvasDescription:
+      'Drag to rotate, scroll or pinch to zoom, and click a structure to select it.',
+    stageLoading: 'Loading: {layers}',
+    stageLoadError: 'Could not load: {layer}.',
+    stageRetry: 'Try again',
+    stageRetrying: 'Trying…',
   },
 };

@@ -237,5 +237,7 @@ export function getLandmarkCamera(landmark, offset = [0, 0, 0]) {
   return {
     target: [lx, targetY, lz],
     position,
+    // Com o ponto em mãos, o palco pode procurar um ângulo sem nada na frente
+    focus: { type: 'landmark', id: landmark.id, point: [lx, ly, lz] },
   };
 }

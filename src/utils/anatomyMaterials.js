@@ -341,25 +341,53 @@ export function setMaterialClipActive(mat, active) {
   }
 }
 
-export function createHighlightedAnatomyClone(baseMat, tone = 'selected') {
-  const emissiveColors = {
-    selected: '#d97706',
-    target: '#d97706',
-    correct: '#16a34a',
-    wrong: '#dc2626',
-  };
+// Peça clara recebe um tom profundo e peça escura um tom claro: o preenchimento sempre se afasta
+// da cor original, em vez de só esquentá-la.
+const HIGHLIGHT_FILLS = {
+  selected: { onLight: '#c2410c', onDark: '#ffa70f' },
+  target: { onLight: '#c2410c', onDark: '#ffa70f' },
+  correct: { onLight: '#15803d', onDark: '#4ade80' },
+  wrong: { onLight: '#b91c1c', onDark: '#fca5a5' },
+};
+const LIGHT_BASE_LUMINANCE = 0.3;
+export const GHOST_OPACITY = 0.14;
+
+function relativeLuminance({ r, g, b }) {
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+export function isLightMaterial(mat) {
+  return relativeLuminance(mat.color) > LIGHT_BASE_LUMINANCE;
+}
+
+/**
+ * Clone dedicado de uma peça em destaque.
+ * - `selected`, `target`, `correct`, `wrong`: cor de destaque
+ * - `isolated`: cor natural e opaca
+ * - `ghost`: cor natural quase transparente, para não encobrir o que está atrás
+ * `isLight` pode vir da peça inteira, para músculo e tendão receberem a mesma cor.
+ */
+export function createHighlightedAnatomyClone(
+  baseMat,
+  tone = 'selected',
+  isLight = isLightMaterial(baseMat),
+) {
   const highlighted = baseMat.clone();
-  if (tone === 'isolated') {
+  const isNatural = tone === 'isolated' || tone === 'ghost';
+  highlighted.userData.toneOpacity = tone === 'ghost' ? GHOST_OPACITY : 1;
+  if (isNatural) {
     highlighted.emissive.set('#000000');
     highlighted.emissiveIntensity = 0;
   } else {
-    const emissiveIntensity = tone === 'target' ? 0.65 : 0.44;
-    highlighted.emissive.set(emissiveColors[tone] ?? emissiveColors.selected);
-    highlighted.emissiveIntensity = emissiveIntensity;
+    const fill = HIGHLIGHT_FILLS[tone] ?? HIGHLIGHT_FILLS.selected;
+    highlighted.color.set(isLight ? fill.onLight : fill.onDark);
+    highlighted.emissive.set(isLight ? fill.onLight : fill.onDark);
+    highlighted.emissiveIntensity = isLight ? 0.12 : 0.3;
   }
-  highlighted.transparent = false;
-  highlighted.opacity = 1;
-  highlighted.depthWrite = true;
+  const opacity = highlighted.userData.toneOpacity;
+  highlighted.transparent = opacity < 1;
+  highlighted.opacity = opacity;
+  highlighted.depthWrite = opacity >= 1;
   highlighted.side = baseMat.side;
   highlighted.clippingPlanes = baseMat.clippingPlanes;
   return highlighted;
