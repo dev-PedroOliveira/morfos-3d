@@ -91,6 +91,12 @@ test('sem certeza do lado, não há link', () => {
   assert.deepEqual(links('O fêmur esquerdo e direito', LEFT), []);
   assert.deepEqual(links('The left and right femur', LEFT), []);
   assert.deepEqual(links('No lado direito, o fêmur sustenta o peso.', LEFT), []);
+  assert.deepEqual(links('O fêmur sustenta o peso no lado direito.', LEFT), []);
+  // Uma comparação na frase seguinte não apaga o lado do contexto
+  assert.deepEqual(
+    links('O rádio é lateral. Compare com o escafoide direito.', LEFT).map((l) => l[1]),
+    ['Radius.l', RIGHT],
+  );
   // Lado do coração não é lado do corpo
   assert.deepEqual(links('O fêmur', 'Left ventricle'), []);
   assert.deepEqual(links('O ventrículo', LEFT), []);

@@ -631,12 +631,20 @@ function findWrittenSides(text, tokens, start, end) {
   return { sides, direct, consumedEnd };
 }
 
+/** O lado aparece antes do nome ou na mesma frase? Uma frase seguinte não muda o lado desta. */
+function mentionsSideUpToSentenceEnd(text, tokens, end, side) {
+  const from = tokens[end - 1].end;
+  const stop = /[.!?]\s+\p{Lu}/u.exec(text.slice(from));
+  const limit = stop ? from + stop.index : text.length;
+  return tokens.some((token) => token.start < limit && sideOfToken(token) === side);
+}
+
 /**
  * Decide o destino do trecho tokens[start, end).
  * undefined: o trecho não é um termo conhecido (tente um menor).
  * { entry: null }: é um nome anatômico, mas sem destino seguro; o trecho todo fica sem link.
  */
-function resolveSpan(text, tokens, start, end, index, lineSides) {
+function resolveSpan(text, tokens, start, end, index) {
   const { termMap, variantMap, ambiguousTerms, contextSide } = index;
   const span = tokens.slice(start, end);
   const term = span.map((t) => t.norm).join(' ');
@@ -723,7 +731,7 @@ function resolveSpan(text, tokens, start, end, index, lineSides) {
   // Sem lado junto do nome: usa o do contexto, desde que o texto não fale do outro lado
   if (base.needsExplicitSide || !contextSide) return none;
   const opposite = contextSide === 'left' ? 'right' : 'left';
-  if (lineSides.has(opposite)) return none;
+  if (mentionsSideUpToSentenceEnd(text, tokens, end, opposite)) return none;
   return { entry: base[contextSide] ?? null, end };
 }
 
@@ -740,7 +748,6 @@ export function linkAnatomyEntities(text, index, { before = '', after = '' } = {
   const textStart = before.length;
   const textEnd = textStart + text.length;
   const tokens = tokenizeWithOffsets(line);
-  const lineSides = new Set(tokens.map(sideOfToken).filter(Boolean));
   const segments = [];
   let cursor = textStart;
   let i = 0;
@@ -758,7 +765,7 @@ export function linkAnatomyEntities(text, index, { before = '', after = '' } = {
 
     let result;
     for (let len = reach; len >= 1 && !result; len -= 1) {
-      result = resolveSpan(line, tokens, i, i + len, index, lineSides);
+      result = resolveSpan(line, tokens, i, i + len, index);
     }
 
     if (!result) {
