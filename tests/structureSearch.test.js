@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { LAB_SPECIMENS } from '../src/data/labSpecimens.js';
 import { buildStructureIndex } from '../src/utils/structureIndex.js';
 import {
   SEARCH_ALIASES,
@@ -127,6 +128,48 @@ test('todo sinônimo aponta para peça que existe no modelo e chega nela', () =>
       const found = bases(term);
       assert.ok(targets.includes(found[0]), `${term} → ${found[0]}`);
     }
+  }
+});
+
+const labIndex = buildSearchIndex(catalog, undefined, LAB_SPECIMENS);
+
+test('acha os pins do Laboratório, inclusive com erro de digitação e com o nome da peça', () => {
+  const expected = {
+    'calice menor': 'sec:kidney:minor-calyx',
+    'calise menor': 'sec:kidney:minor-calyx',
+    carina: 'sec:airways:carina',
+    'ampola vater': 'sec:pancreas:major-papilla',
+    'trígono de Calot': 'sec:liver:cystic-calot',
+    'ducto cistico figado': 'sec:liver:cystic-calot',
+    'ductos lactiferos': 'sec:breast:lactiferous-ducts',
+    'linha pectinea': 'sec:intestines:anal-canal',
+    'fornice vaginal': 'sec:femrep:vaginal-fornix',
+  };
+  for (const [query, id] of Object.entries(expected)) {
+    const [first] = searchStructures(labIndex, query).results;
+    assert.equal(first?.pin?.id, id, query);
+    assert.ok(first.specimen.pins.includes(first.pin), query);
+  }
+});
+
+test('acha as peças do Laboratório sem passá-las à frente do Corpo Inteiro', () => {
+  const [mama] = searchStructures(labIndex, 'mama').results;
+  assert.equal(mama.specimen.id, 'breast_anatomy');
+  assert.equal(mama.pin, null);
+
+  for (const [query, id] of [['estômago', 'stomach_coronal'], ['fígado', 'liver_biliary'], ['rim', 'kidney_coronal']]) {
+    const { results } = searchStructures(labIndex, query);
+    assert.equal(results[0].specimen, null, query);
+    assert.ok(results.some(({ specimen, pin }) => specimen?.id === id && !pin), query);
+  }
+});
+
+test('incluir o Laboratório não muda o primeiro resultado do Corpo Inteiro', () => {
+  for (const query of Object.keys(CASES)) {
+    const [before] = search(query).results;
+    const [after] = searchStructures(labIndex, query).results;
+    assert.equal(after.item, before.item, query);
+    assert.equal(after.specimen, null, query);
   }
 });
 

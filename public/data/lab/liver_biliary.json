@@ -180,7 +180,7 @@
     {
       "id": "biliary_tree",
       "title": {
-        "pt": "Vesícula Biliar, Vias Biliares e Trígono de Callot",
+        "pt": "Vesícula Biliar, Vias Biliares e Trígono de Calot",
         "en": "Gallbladder, Biliary Ducts & Calot Triangle",
         "la": "Vesica Biliaris et Ductus Biliares"
       },
@@ -290,12 +290,12 @@
           "number": 9,
           "pin2d": [0.01, 0.715],
           "names": {
-            "pt": "Ducto cístico e Trígono cístico (de Callot)",
+            "pt": "Ducto cístico e Trígono cístico (de Calot)",
             "en": "Cystic duct & Cystohepatic (Calot) triangle",
             "la": "Ductus cysticus et Trigonum cystohepaticum"
           },
           "summary": {
-            "pt": "Conduto de ~3–4 cm com prega espiral interna (válvula de Heister) que une o colo da vesícula ao ducto hepático comum; forma a borda inferior do trígono hepatocístico (de Callot), delimitado ainda pelo ducto hepático comum (medial) e pela borda inferior do fígado (superior).",
+            "pt": "Conduto de ~3–4 cm com prega espiral interna (válvula de Heister) que une o colo da vesícula ao ducto hepático comum; forma a borda inferior do trígono hepatocístico (de Calot), delimitado ainda pelo ducto hepático comum (medial) e pela borda inferior do fígado (superior).",
             "en": "Duct (~3–4 cm) containing spiral mucosal folds (valve of Heister) joining the gallbladder neck to the common hepatic duct; forms the inferior border of the hepatocystic (Calot) triangle, alongside the common hepatic duct (medial) and inferior liver edge (superior)."
           },
           "function": {
@@ -304,7 +304,7 @@
           },
           "clinicalBullets": {
             "pt": [
-              "O trígono hepatocístico (de Callot) contém a artéria cística (geralmente ramo da artéria hepática direita) e o linfonodo cístico — a obtenção da 'visão crítica de segurança' de Strasberg previne lesão iatrogênica da via biliar principal.",
+              "O trígono hepatocístico (de Calot) contém a artéria cística (geralmente ramo da artéria hepática direita) e o linfonodo cístico — a obtenção da 'visão crítica de segurança' de Strasberg previne lesão iatrogênica da via biliar principal.",
               "Variações anatômicas da inserção do ducto cístico (inserção baixa, espiral posterior ou no ducto hepático direito) são frequentes e exigem identificação cuidadosa."
             ],
             "en": [
@@ -313,7 +313,7 @@
             ]
           },
           "guidingQuestion": {
-            "pt": "Quais são os três limites do trígono hepatocístico (de Callot) e qual artéria crítica corre em seu interior?",
+            "pt": "Quais são os três limites do trígono hepatocístico (de Calot) e qual artéria crítica corre em seu interior?",
             "en": "What are the three boundaries of the hepatocystic (Calot) triangle, and which critical artery courses within it?"
           }
         },
@@ -361,7 +361,7 @@
             "la": "Nodus cysticus"
           },
           "summary": {
-            "pt": "Linfonodo sentinela constante alojado no ângulo entre o colo da vesícula biliar e o ducto cístico, no interior do trígono hepatocístico (de Callot), imediatamente superficial à artéria cística.",
+            "pt": "Linfonodo sentinela constante alojado no ângulo entre o colo da vesícula biliar e o ducto cístico, no interior do trígono hepatocístico (de Calot), imediatamente superficial à artéria cística.",
             "en": "Constant sentinel lymph node nestled in the angle between the gallbladder neck and cystic duct within the hepatocystic (Calot) triangle, directly overlying the cystic artery."
           },
           "function": {

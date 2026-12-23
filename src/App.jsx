@@ -457,7 +457,10 @@ export function App() {
     loadLabGuide(activeLabSpecimen.id, activeLabSpecimen).then((loaded) => {
       if (cancelled) return;
       setLabGuide(loaded);
-      setLabActiveGroupId(loaded?.groups?.[0]?.id ?? null);
+      // Um pin aberto pela busca já escolheu o grupo dele
+      setLabActiveGroupId((prev) =>
+        loaded?.groups?.some((group) => group.id === prev) ? prev : (loaded?.groups?.[0]?.id ?? null),
+      );
     });
     return () => {
       cancelled = true;
@@ -797,6 +800,11 @@ export function App() {
   const focusOnStructure = useCallback(
     (structure, landmark = null) => {
       const { id, system } = structure;
+      if (appMode === 'lab') {
+        setAppMode('whole_body');
+        setActiveLabSpecimenId(null);
+        setTutorOpen(false);
+      }
       const plan = planReveal(structure, {
         layers,
         hiddenIds,
@@ -865,6 +873,7 @@ export function App() {
       activeOrganSubsystem,
       activeSection,
       anatomyLanguage,
+      appMode,
       focusCamera,
       getStageOffset,
       hiddenIds,
@@ -2186,6 +2195,7 @@ export function App() {
     if (!specimen) return;
     setAppMode('lab');
     setActiveLabSpecimenId(specimen.id);
+    setLabActiveGroupId(null);
     setCutState(INITIAL_CUT_STATE);
     setCutPanelOpen(false);
     setStudyDockOpen(false);
@@ -2218,12 +2228,27 @@ export function App() {
       markSelectionSource('user');
 
       const cam = getLabPinCamera(pin);
-      if (cam && activeLabSpecimen) {
+      if (cam) {
         cameraSeq.current += 1;
         setCameraCommand({ id: cameraSeq.current, ...cam });
       }
     },
-    [activeLabSpecimen, markSelectionSource],
+    [markSelectionSource],
+  );
+
+  // Resultado da busca no Laboratório: abre a peça e, se houver, seleciona o pin
+  const handleSelectLabResult = useCallback(
+    (specimen, pin) => {
+      if (quizStatus !== 'idle') handleCloseQuiz();
+      const isOpen = activeLabSpecimen?.id === specimen.id;
+      if (!isOpen) {
+        setTutorOpen(false);
+        setLayersPanelOpen(false);
+      }
+      if (!isOpen || !pin) handleOpenLabSpecimen(specimen.id);
+      if (pin) handleSelectLabPin(pin);
+    },
+    [activeLabSpecimen?.id, handleCloseQuiz, handleOpenLabSpecimen, handleSelectLabPin, quizStatus],
   );
 
   const handleCloseLabSelection = useCallback(() => {
@@ -2272,6 +2297,7 @@ export function App() {
           onChangeAnatomyLanguage={setAnatomyLanguage}
           onToggleLatinSubtitle={toggleLatinSubtitle}
           onSelectStructure={focusOnStructure}
+          onSelectLabResult={handleSelectLabResult}
           onOpenInfo={() => setInfoOpen(true)}
         />
       )}

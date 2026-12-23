@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { LAB_SPECIMENS } from '../../data/labSpecimens';
 import { getAnatomyName } from '../../i18n/localeHelpers';
 import { translations } from '../../i18n/translations';
 import { ORGAN_SUBSYSTEMS } from '../../utils/organSubsystems';
@@ -58,6 +59,7 @@ export function TopBar({
   onChangeAnatomyLanguage,
   onToggleLatinSubtitle,
   onSelectStructure,
+  onSelectLabResult,
   onOpenInfo,
 }) {
   const t = translations[uiLanguage] ?? translations.pt;
@@ -75,7 +77,7 @@ export function TopBar({
   const hasQuery = query.trim().length > 0;
   // O índice só é montado quando alguém começa a buscar
   const searchIndex = useMemo(
-    () => (hasQuery ? buildSearchIndex(catalog) : null),
+    () => (hasQuery ? buildSearchIndex(catalog, undefined, LAB_SPECIMENS) : null),
     [catalog, hasQuery],
   );
   const { results, total, suggestion } = useMemo(
@@ -162,8 +164,9 @@ export function TopBar({
     }
   };
 
-  const handlePick = ({ item, landmark }) => {
-    onSelectStructure(item, landmark);
+  const handlePick = ({ item, landmark, specimen, pin }) => {
+    if (specimen) onSelectLabResult(specimen, pin);
+    else onSelectStructure(item, landmark);
     setQuery('');
     setMobileSearchOpen(false);
     setFocused(false);
@@ -172,6 +175,8 @@ export function TopBar({
 
   const isWholeBody = appMode === 'whole_body';
   const showWholeBodyControls = isWholeBody && !quizActive;
+  // A busca alcança o corpo inteiro e o Laboratório, então aparece nos dois modos
+  const showSearch = !quizActive;
 
   const modeSwitcher = onChangeAppMode ? (
     <div
@@ -212,7 +217,7 @@ export function TopBar({
     <div className="hidden md:block" aria-hidden="true" />
   );
 
-  const searchBox = showWholeBodyControls ? (
+  const searchBox = showSearch ? (
     <div className="pointer-events-auto relative min-w-0 flex-1 md:w-full">
       <div className="flex h-9 items-center gap-2 rounded-full border border-white/12 bg-zinc-900/95 px-3 shadow-lg transition focus-within:border-white/30 focus-within:bg-zinc-900">
         <Search className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
@@ -276,16 +281,25 @@ export function TopBar({
               <p className="mt-1 text-[11px] text-zinc-500">{t.searchEmptyHint}</p>
             </div>
           ) : (
-            results.map(({ item, landmark }, index) => {
+            results.map(({ item, landmark, specimen, pin }, index) => {
               const primaryName = getAnatomyName(item, anatomyLanguage);
               const showSubLatin =
                 showLatinSubtitle &&
                 anatomyLanguage !== 'la' &&
                 item.names?.la &&
                 item.names.la !== primaryName;
+              const detail = landmark
+                ? t.searchLandmarkHint(getAnatomyName(landmark, anatomyLanguage))
+                : pin
+                  ? [getAnatomyName(specimen.title, anatomyLanguage), pin.number && `#${pin.number}`]
+                      .filter(Boolean)
+                      .join(' · ')
+                  : specimen
+                    ? t.labStructuresCount(specimen.pins?.length ?? 0)
+                    : null;
               return (
                 <button
-                  key={`${item.system}:${item.id}`}
+                  key={`${specimen ? 'lab' : item.system}:${item.id}`}
                   id={`search-option-${index}`}
                   ref={index === highlightedIndex ? activeOptionRef : null}
                   type="button"
@@ -302,17 +316,22 @@ export function TopBar({
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span
-                      className={`h-2 w-2 shrink-0 rounded-full ${SYSTEM_DOT_COLOR[item.system]}`}
-                    />
+                    {specimen ? (
+                      <Microscope
+                        aria-hidden="true"
+                        className="-mx-[3px] h-3.5 w-3.5 shrink-0 text-amber-300"
+                      />
+                    ) : (
+                      <span
+                        className={`h-2 w-2 shrink-0 rounded-full ${SYSTEM_DOT_COLOR[item.system]}`}
+                      />
+                    )}
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium text-zinc-100">
                         {primaryName}
                       </p>
-                      {landmark && (
-                        <p className="truncate text-[11px] text-zinc-400">
-                          {t.searchLandmarkHint(getAnatomyName(landmark, anatomyLanguage))}
-                        </p>
+                      {detail && (
+                        <p className="truncate text-[11px] text-zinc-400">{detail}</p>
                       )}
                       {showSubLatin && (
                         <p className="truncate text-[11px] italic text-zinc-400">
@@ -322,7 +341,7 @@ export function TopBar({
                     </div>
                   </div>
                   <span className="shrink-0 rounded-md bg-white/6 px-2 py-0.5 text-[10px] text-zinc-300">
-                    {t.systems[item.system]}
+                    {specimen ? t.modeLab : t.systems[item.system]}
                   </span>
                 </button>
               );
@@ -346,7 +365,7 @@ export function TopBar({
 
         {/* Direita: lupa mobile + seletor minimalista de idioma (somente texto) + info */}
         <div className="pointer-events-auto relative flex shrink-0 items-center justify-end gap-1 sm:gap-1.5">
-          {showWholeBodyControls && (
+          {showSearch && (
             <button
               type="button"
               onClick={() => {
@@ -518,8 +537,8 @@ export function TopBar({
         </div>
       </div>
 
-      {/* Busca sob demanda no celular/tablet (apenas Corpo Inteiro fora do quiz ativo) */}
-      {showWholeBodyControls && mobileSearchOpen && <div className="md:hidden">{searchBox}</div>}
+      {/* Busca sob demanda no celular/tablet (fora do quiz ativo) */}
+      {showSearch && mobileSearchOpen && <div className="md:hidden">{searchBox}</div>}
 
       {/* Linha 2: Multi-seleção direta de sistemas + popover compacto de Opacidade (md+ apenas; no celular fica no MobileBottomDock) */}
       {showWholeBodyControls && (

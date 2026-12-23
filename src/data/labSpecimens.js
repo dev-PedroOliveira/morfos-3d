@@ -3010,7 +3010,7 @@ export const LAB_SPECIMENS = [
       la: 'Hepar, Vesica Biliaris et Viae Biliares',
     },
     subtitle: {
-      pt: 'Face visceral e diafragmática, lobos caudado e quadrado, hilo hepático, tríade portal, vesícula e trígono de Callot.',
+      pt: 'Face visceral e diafragmática, lobos caudado e quadrado, hilo hepático, tríade portal, vesícula e trígono de Calot.',
       en: 'Visceral and diaphragmatic surfaces, caudate and quadrate lobes, porta hepatis, portal triad, gallbladder, and Calot triangle.',
       la: 'Facies visceralis, porta hepatis, vesica biliaris, ductus choledochus et vena portae.',
     },
@@ -3167,7 +3167,7 @@ export const LAB_SPECIMENS = [
         number: 9,
         pin2d: [0.01, 0.715],
         names: {
-          pt: 'Ducto cístico e Trígono cístico (de Callot)',
+          pt: 'Ducto cístico e Trígono cístico (de Calot)',
           en: 'Cystic duct & Cystohepatic (Calot) triangle',
           la: 'Ductus cysticus et Trigonum cystohepaticum',
         },

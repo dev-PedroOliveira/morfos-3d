@@ -286,6 +286,20 @@ export function LabViewer({
     return new Set(groups[0]?.id ? [groups[0].id] : []);
   }, [expandedState, specimen.id, groups]);
 
+  // Seleção vinda de fora do roteiro (busca do topo ou pin 3D): abre o grupo do pin.
+  // Ao entrar na peça já com um pin, abre só o grupo dele.
+  const [revealed, setRevealed] = useState({ specimenId: null, id: null });
+  if (revealed.specimenId !== specimen.id || revealed.id !== selectedId) {
+    setRevealed({ specimenId: specimen.id, id: selectedId });
+    const groupId = specimen.pins?.find((pin) => pin.id === selectedId)?.groupId;
+    if (groupId) {
+      const kept = revealed.specimenId === specimen.id ? expandedGroups : [];
+      setExpandedState({ specimenId: specimen.id, ids: new Set([...kept, groupId]) });
+      // No celular, roteiro e ficha ocupam o mesmo lugar no rodapé
+      if (window.innerWidth < 1024) setDrawerCollapsed(true);
+    }
+  }
+
   const allItems = useMemo(() => groups.flatMap((g) => g.items ?? []), [groups]);
   const title = getSpecimenTitle(specimen, uiLanguage);
   const typeLabel = getSpecimenType(specimen, uiLanguage);
@@ -414,7 +428,7 @@ export function LabViewer({
     <>
       {/* Painel esquerdo retrátil: Roteiro da peça */}
       {isCollapsed ? (
-        <div className="pointer-events-auto fixed left-3 top-[4.5rem] z-30 flex flex-wrap items-center gap-1.5 sm:left-4">
+        <div className="pointer-events-auto fixed left-3 top-[4.5rem] z-20 flex flex-wrap items-center gap-1.5 sm:left-4">
           <button
             type="button"
             onClick={onBackToCatalog}

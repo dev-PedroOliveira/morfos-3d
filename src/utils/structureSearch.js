@@ -215,8 +215,15 @@ for (const { terms, targets } of SEARCH_ALIASES) {
   });
 }
 
-/** Prepara o catálogo uma vez; a consulta depois só compara palavras. */
-export function buildSearchIndex(catalog, landmarksByBone = BONE_LANDMARKS_BY_BASE_NAME) {
+/**
+ * Prepara o catálogo uma vez; a consulta depois só compara palavras.
+ * `labSpecimens` acrescenta as peças do Laboratório e os pins de cada uma.
+ */
+export function buildSearchIndex(
+  catalog,
+  landmarksByBone = BONE_LANDMARKS_BY_BASE_NAME,
+  labSpecimens = [],
+) {
   const vocabulary = new Map();
   const learn = (text) => {
     for (const word of (text ?? '').split(/[^\p{L}\p{N}]+/u)) {
@@ -261,6 +268,36 @@ export function buildSearchIndex(catalog, landmarksByBone = BONE_LANDMARKS_BY_BA
         landmark,
         loose: new Set([...loose, ...nameTokens.flat()]),
         fields: landmarkNames.flatMap(nameFields),
+      });
+    }
+  }
+
+  for (const specimen of labSpecimens) {
+    const titles = Object.values(specimen.title ?? {}).filter(Boolean);
+    titles.forEach(learn);
+    entries.push({
+      item: { id: specimen.id, system: null, names: specimen.title },
+      specimen,
+      loose: new Set(),
+      isSecondary: false,
+      position: entries.length,
+      fields: titles.flatMap(nameFields),
+    });
+
+    // O nome da peça ajuda a achar o pin ("ducto cístico fígado"), mas sozinho não o traz
+    const context = [...titles, ...Object.values(specimen.subtitle ?? {})].filter(Boolean);
+    const loose = new Set(context.flatMap(tokenize));
+    for (const pin of specimen.pins ?? []) {
+      const pinNames = Object.values(pin.names ?? {}).filter(Boolean);
+      pinNames.forEach(learn);
+      entries.push({
+        item: pin,
+        specimen,
+        pin,
+        loose,
+        isSecondary: false,
+        position: entries.length,
+        fields: pinNames.flatMap(nameFields),
       });
     }
   }
@@ -333,7 +370,7 @@ function rank(index, tokens) {
     else if (entry.isSecondary && !query.wantsSecondary) score -= 50;
     const current = bestByItem.get(entry.item);
     if (!current || score > current.score) {
-      bestByItem.set(entry.item, { item: entry.item, landmark: entry.landmark, score, position: entry.position });
+      bestByItem.set(entry.item, { ...entry, score });
     }
   }
   return [...bestByItem.values()].sort((a, b) => b.score - a.score || a.position - b.position);
@@ -403,7 +440,8 @@ function correct(index, tokens) {
 }
 
 /**
- * @returns {{results: Array<{item: object, landmark: object|null}>, total: number, suggestion: string|null}}
+ * @returns {{results: Array<{item: object, landmark: object|null, specimen: object|null, pin: object|null}>, total: number, suggestion: string|null}}
+ * `specimen` só vem em resultado do Laboratório; com `pin` nulo, é a própria peça.
  * `suggestion` vem preenchida quando os resultados são do termo corrigido.
  */
 export function searchStructures(index, text, limit = SEARCH_RESULT_LIMIT) {
@@ -419,7 +457,9 @@ export function searchStructures(index, text, limit = SEARCH_RESULT_LIMIT) {
     }
   }
   return {
-    results: ranked.slice(0, limit).map(({ item, landmark }) => ({ item, landmark })),
+    results: ranked
+      .slice(0, limit)
+      .map(({ item, landmark = null, specimen = null, pin = null }) => ({ item, landmark, specimen, pin })),
     total: ranked.length,
     suggestion,
   };
