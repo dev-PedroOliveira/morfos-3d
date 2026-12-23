@@ -54,3 +54,37 @@ export function chooseClearView(measures) {
   });
   return best;
 }
+
+// Acima desta fração encoberta a peça não se distingue; o alvo é ficar bem abaixo dela
+const PART_COVERED_SHARE = 0.4;
+const PART_CLEAR_SHARE = 0.1;
+const MAX_PEEL_PASSES = 12;
+
+/**
+ * Descobre, camada a camada, as peças na frente de `partId`. `silhouette` marca os pixels da peça
+ * sozinha; `drawWithout(peças)` devolve o id visível em cada pixel sem as peças já retiradas.
+ */
+export function peelBlockers(silhouette, drawWithout, partId) {
+  const pixels = [];
+  silhouette.forEach((value, i) => {
+    if (value) pixels.push(i);
+  });
+  const blocking = new Set();
+  if (pixels.length === 0) return [];
+
+  for (let pass = 0; pass < MAX_PEEL_PASSES; pass++) {
+    const visible = drawWithout(blocking);
+    const front = new Set();
+    let covered = 0;
+    for (const i of pixels) {
+      const id = visible[i];
+      if (id === null || id === partId) continue;
+      covered += 1;
+      front.add(id);
+    }
+    const share = covered / pixels.length;
+    if (share < (pass === 0 ? PART_COVERED_SHARE : PART_CLEAR_SHARE)) break;
+    for (const id of front) blocking.add(id);
+  }
+  return [...blocking].sort();
+}

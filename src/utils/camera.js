@@ -241,3 +241,20 @@ export function getLandmarkCamera(landmark, offset = [0, 0, 0]) {
     focus: { type: 'landmark', id: landmark.id, point: [lx, ly, lz] },
   };
 }
+
+/** Câmera de um pin do Laboratório: a própria, quando definida, ou uma vista frontal do ponto. */
+export function getLabPinCamera(pin) {
+  if (Array.isArray(pin.camera?.position) && Array.isArray(pin.camera?.target)) {
+    return { target: pin.camera.target, position: pin.camera.position };
+  }
+  const point =
+    pin.position ??
+    (Array.isArray(pin.pin) && pin.pin.length === 3
+      ? pin.pin
+      : Array.isArray(pin.pin2d)
+        ? [pin.pin2d[0], pin.pin2d[1], 0.08]
+        : null);
+  if (!Array.isArray(point)) return null;
+  const [x, y, z] = point;
+  return { target: [x, y, z], position: [x, y + 0.03, z + 1.05] };
+}

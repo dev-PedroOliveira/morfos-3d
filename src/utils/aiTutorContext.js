@@ -100,6 +100,8 @@ export function buildAiTutorContext(structure, uiLanguage = 'pt', extras = {}) {
     latinName: cleanText(structure.names?.la),
     system: cleanText(structure.system),
     region: cleanText(structure.region),
+    // 'group': descrição e função falam do grupo, e o tutor não pode atribuí-las à peça
+    summaryScope: structure.summaryScope === 'group' ? 'group' : '',
     summary: cleanText(getLocalizedText(structure.summary, proseLang)),
     functionText: cleanText(getLocalizedText(structure.functionText, proseLang)),
     proximalInsertion: cleanText(getLocalizedText(structure.proximalInsertion, proseLang)),

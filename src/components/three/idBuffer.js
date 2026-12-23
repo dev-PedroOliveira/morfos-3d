@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { SOLID_PICK_OPACITY } from '../../utils/pickTarget';
 import { chooseTouchTarget, TOUCH_RADIUS_PX } from '../../utils/touchPick';
-import { chooseClearView, getCandidateDirections } from '../../utils/clearView';
+import { chooseClearView, getCandidateDirections, peelBlockers } from '../../utils/clearView';
 import { getAnatomyLayers } from './anatomyLayers';
 
 /**
@@ -15,6 +15,8 @@ const TILE_COLUMNS = 16;
 const LANDMARK_RADIUS = 0.013;
 const LANDMARK_CLEARANCE = 0.012;
 const PULL_BACK = 0.3;
+// Largura, em px, do desenho que mede o quanto uma peça inteira está encoberta
+const PART_VIEW_WIDTH = 320;
 // Abaixo disto a peça já é translúcida o bastante para se ver através dela
 const BLOCKING_OPACITY = 0.35;
 // Fração encoberta a partir da qual vale esmaecer, e a parte mínima de cada peça nela
@@ -296,6 +298,28 @@ export function findBlockingParts(gl, { point, partId, position }) {
     }
   }
   return [...blocking].sort();
+}
+
+/**
+ * Peças que encobrem a peça inteira vista desta câmera. Devolve `null` enquanto ela não está
+ * na cena e lista vazia quando já dá para distingui-la.
+ */
+export function findPartBlockers(gl, { partId, camera }) {
+  const width = PART_VIEW_WIDTH;
+  const height = Math.max(1, Math.round(width / (camera.aspect || 1)));
+  const draw = () => gl.render(scene, camera);
+
+  const alone = fillScene((id) => id === partId);
+  if (alone.length === 1) return null;
+  const silhouette = readIds(gl, width, height, draw);
+
+  return peelBlockers(silhouette, (blocking) => {
+    const parts = fillScene(
+      (id, mesh) => id === partId || (!blocking.has(id) && isBlocking(id, mesh)),
+    );
+    const ids = readIds(gl, width, height, draw);
+    return Array.from(ids, (index) => (index ? parts[index].id : null));
+  }, partId);
 }
 
 /** Posição de câmera, à mesma distância da pedida, com o acidente o mais livre possível. */
