@@ -71,7 +71,7 @@ import {
   toCanonicalPinCoords,
 } from './utils/labCalibration';
 import { isOrganPartInSubsystem } from './utils/organSubsystems';
-import { planReveal, setLayerVisible } from './utils/structureReveal';
+import { getUserHiddenIds, planReveal, setLayerVisible } from './utils/structureReveal';
 
 const AiTutorPanel = lazyPanel(() => import('./components/ui/AiTutorPanel'), 'AiTutorPanel', { nameKey: 'aiTutorButton' });
 const InfoModal = lazyPanel(() => import('./components/ui/InfoModal'), 'InfoModal', { nameKey: 'infoModalTitle' });
@@ -93,6 +93,9 @@ function selectionReducer(state, action) {
   }
   if (action === null || action === undefined) {
     return INITIAL_SELECTION;
+  }
+  if (action.type === 'restore') {
+    return action.selection;
   }
   if (action.type === 'toggle') {
     const id = action.id;
@@ -618,12 +621,13 @@ export function App() {
         .filter((item) => item.structure),
     [catalogById, quizReview],
   );
+  // Inclui peças de camadas desligadas; as que o próprio corte esconde ficam de fora
   const hiddenStructures = useMemo(
     () =>
-      hiddenIds
-        .map((id) => catalogById[id])
+      getUserHiddenIds(hiddenIds, getCutPresetById(cutState.presetId)?.hiddenIds)
+        .map((id) => allCatalogById[id])
         .filter(Boolean),
-    [catalogById, hiddenIds],
+    [allCatalogById, cutState.presetId, hiddenIds],
   );
   const quizAvailableCounts = useMemo(() => {
     const counts = Object.fromEntries(QUIZ_SYSTEMS.map((system) => [system, 0]));
@@ -745,6 +749,7 @@ export function App() {
       setActiveLandmarkId(null);
       setIsolatedId(null);
       setHiddenIds([]);
+      setUndoNotice(null);
       setExplodeMode('none');
       setDetachedOffsetsById({});
       setExplodeSystem(null);
@@ -1333,6 +1338,7 @@ export function App() {
       setActiveLandmarkId(null);
       setIsolatedId(null);
       setHiddenIds([]);
+      setUndoNotice(null);
       setExplodeMode('none');
       setDetachedOffsetsById({});
       setExplodeSystem(null);
@@ -1598,29 +1604,48 @@ export function App() {
   }, []);
 
   const handleHideSelected = useCallback(() => {
-    if (activeTargetIds.length === 0) return;
-    const hideSet = new Set(activeTargetIds);
-    setHiddenIds((prev) => {
-      const next = [...prev];
-      for (const id of activeTargetIds) {
-        if (!next.includes(id)) next.push(id);
-      }
-      return next;
-    });
-    setDetachedOffsetsById((prev) => {
-      let changed = false;
-      const next = { ...prev };
-      for (const id of hideSet) {
-        if (next[id]) {
-          delete next[id];
-          changed = true;
-        }
-      }
-      return changed ? next : prev;
-    });
+    const targetIds = activeTargetIds.filter((id) => !hiddenIds.includes(id));
+    if (targetIds.length === 0) return;
+    const offsets = Object.fromEntries(
+      targetIds.filter((id) => detachedOffsetsById[id]).map((id) => [id, detachedOffsetsById[id]]),
+    );
+    setHiddenIds((prev) => [...prev, ...targetIds]);
+    setDetachedOffsetsById((prev) =>
+      Object.fromEntries(Object.entries(prev).filter(([id]) => !targetIds.includes(id))),
+    );
     setSelectedId(null);
     setActiveLandmarkId(null);
-  }, [activeTargetIds]);
+    setNoticeText(null);
+    setUndoNotice({
+      text:
+        targetIds.length === 1
+          ? t.partHidden(getAnatomyName(allCatalogById[targetIds[0]], anatomyLanguage))
+          : t.partsHidden(targetIds.length),
+      hiddenCount: targetIds.length,
+      undo: () => {
+        setHiddenIds((prev) => prev.filter((id) => !targetIds.includes(id)));
+        setDetachedOffsetsById((prev) => ({ ...prev, ...offsets }));
+        setSelectedId({ type: 'restore', selection: selectionState });
+      },
+    });
+  }, [
+    activeTargetIds,
+    allCatalogById,
+    anatomyLanguage,
+    detachedOffsetsById,
+    hiddenIds,
+    selectionState,
+    t,
+  ]);
+
+  const handleShowAllHidden = useCallback(() => {
+    const restored = hiddenStructures.map((item) => item.id);
+    setHiddenIds((prev) => prev.filter((id) => !restored.includes(id)));
+    setUndoNotice({
+      text: t.allPartsShown,
+      undo: () => setHiddenIds((prev) => [...new Set([...prev, ...restored])]),
+    });
+  }, [hiddenStructures, t]);
 
   const handleRestoreHidden = useCallback(
     (id) => {
@@ -1829,6 +1854,7 @@ export function App() {
     if (cutState.enabled) {
       setCutState(INITIAL_CUT_STATE);
       setHiddenIds([]);
+      setUndoNotice(null);
       setCutPanelOpen(false);
       return;
     }
@@ -1911,6 +1937,7 @@ export function App() {
   const handleDisableCut = useCallback(() => {
     setCutState(INITIAL_CUT_STATE);
     setHiddenIds([]);
+    setUndoNotice(null);
     setCutPanelOpen(false);
   }, []);
 
@@ -1937,6 +1964,7 @@ export function App() {
     setActiveLandmarkId(null);
     setIsolatedId(null);
     setHiddenIds(preset.hiddenIds ?? []);
+    setUndoNotice(null);
     setExplodeMode('none');
     setDetachedOffsetsById({});
     setExplodeSystem(null);
@@ -2148,6 +2176,7 @@ export function App() {
     setActiveLandmarkId(null);
     setIsolatedId(null);
     setHiddenIds([]);
+    setUndoNotice(null);
     setExplodeMode('none');
     setDetachedOffsetsById({});
     setExplodeSystem(null);
@@ -2254,6 +2283,8 @@ export function App() {
         <StageNotice
           text={noticeText}
           undoNotice={undoNotice}
+          hiddenCount={quizStatus === 'idle' ? hiddenStructures.length : 0}
+          onShowAllHidden={handleShowAllHidden}
           onUndo={() => {
             undoNotice.undo();
             setUndoNotice(null);

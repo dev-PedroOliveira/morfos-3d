@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { peelBlockers } from '../src/utils/clearView.js';
-import { planReveal, setLayerVisible } from '../src/utils/structureReveal.js';
+import { getUserHiddenIds, planReveal, setLayerVisible } from '../src/utils/structureReveal.js';
 
 const layers = {
   skeletal: { visible: true, opacity: 0.6 },
@@ -50,4 +50,9 @@ test('covering parts are found layer by layer', () => {
 test('a part already easy to see keeps its surroundings untouched', () => {
   const stacks = [['bone', 'target'], ['target'], ['target'], ['target']];
   assert.deepEqual(peelBlockers([1, 1, 1, 1], draw(stacks), 'target'), []);
+});
+
+test('parts hidden by a cut preset are not offered as hidden by the person', () => {
+  assert.deepEqual(getUserHiddenIds(['Vomer', 'Femur.l'], ['Vomer']), ['Femur.l']);
+  assert.deepEqual(getUserHiddenIds(['Femur.l']), ['Femur.l']);
 });

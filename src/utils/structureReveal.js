@@ -25,3 +25,8 @@ export function setLayerVisible(layers, system, visible) {
   }
   return { ...layers, [system]: { ...layers[system], visible } };
 }
+
+/** Peças que a pessoa ocultou, sem as que a predefinição de corte esconde por conta própria. */
+export function getUserHiddenIds(hiddenIds, presetHiddenIds = []) {
+  return hiddenIds.filter((id) => !presetHiddenIds.includes(id));
+}

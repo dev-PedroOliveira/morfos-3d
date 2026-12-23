@@ -4,6 +4,8 @@ import { getAnatomyLayers } from './anatomyLayers';
 import { findPartBlockers } from './idBuffer';
 
 const SETTLE_MS = 160;
+// O fim amortecido do voo da câmera já conta como parada
+const STILL_DELTA = 2e-3;
 
 /**
  * Com uma peça escolhida na busca, informa quais outras a encobrem do ângulo atual, para que
@@ -34,7 +36,7 @@ export function PartClearance({ partId, sceneKey, onChange }) {
     for (const layer of getAnatomyLayers().values()) if (layer.isActive()) activeLayers += 1;
     const view = [...camera.position.toArray(), ...camera.quaternion.toArray(), activeLayers];
     const last = lastViewRef.current;
-    if (last && view.every((value, i) => Math.abs(value - last[i]) < 1e-4)) return;
+    if (last && view.every((value, i) => Math.abs(value - last[i]) < STILL_DELTA)) return;
     lastViewRef.current = view;
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
