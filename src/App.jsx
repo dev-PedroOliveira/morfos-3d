@@ -71,6 +71,7 @@ import {
   toCanonicalPinCoords,
 } from './utils/labCalibration';
 import { isOrganPartInSubsystem } from './utils/organSubsystems';
+import { getSelectionAnnouncement } from './utils/selectionAnnouncement';
 import { getUserHiddenIds, planReveal, setLayerVisible } from './utils/structureReveal';
 
 const AiTutorPanel = lazyPanel(() => import('./components/ui/AiTutorPanel'), 'AiTutorPanel', { nameKey: 'aiTutorButton' });
@@ -2278,6 +2279,17 @@ export function App() {
           onOpenInfo={() => setInfoOpen(true)}
         />
       )}
+
+      <p aria-live="polite" aria-atomic="true" className="sr-only">
+        {getSelectionAnnouncement({
+          structure: baseSelectedStructure,
+          landmark: activeLandmarks.find((item) => item.id === activeLandmarkId),
+          selectedCount: selectedStructures.length,
+          quizActive: quizStatus === 'active',
+          anatomyLanguage,
+          t,
+        })}
+      </p>
 
       {appMode === 'whole_body' && (
         <StageNotice
