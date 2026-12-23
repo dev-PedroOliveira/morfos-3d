@@ -153,3 +153,29 @@ export function getQuizViewportInsets(rect, viewportWidth, viewportHeight) {
   }
   return { ...NO_INSETS, left: Math.max(0, Math.round(rect.right)) };
 }
+
+function getQuizSide(structure) {
+  const suffix = /\.([lr])$/.exec(structure.id)?.[1];
+  if (suffix) return suffix === 'l' ? 'left' : 'right';
+  const x = structure.focusTarget?.[0] ?? 0;
+  if (Math.abs(x) < 0.02) return 'middle';
+  return x > 0 ? 'left' : 'right';
+}
+
+/**
+ * Peças visíveis para percorrer no Localizar, de cima para baixo. Leva só a posição:
+ * com o nome na lista, bastaria procurar o que a pergunta mostra.
+ */
+export function buildQuizPickerOptions(structures, { region = null, side = null } = {}) {
+  return structures
+    .filter((item) => item.focusTarget && (!region || item.region === region))
+    .map((item) => ({
+      id: item.id,
+      region: item.region,
+      side: getQuizSide(item),
+      heightCm: Math.round(item.focusTarget[1] * 100),
+      x: item.focusTarget[0],
+    }))
+    .filter((item) => !side || item.side === side)
+    .sort((a, b) => b.heightCm - a.heightCm || a.x - b.x || (a.id < b.id ? -1 : 1));
+}

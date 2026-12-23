@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { translations } from '../src/i18n/translations.js';
 import {
   buildQuizChoices,
+  buildQuizPickerOptions,
   canIdentify,
   ensureDistinctChoices,
   filterQuizCandidates,
@@ -130,4 +132,37 @@ test('insets seguem a borda que o painel cobre', () => {
     ...none,
     left: 360,
   });
+});
+
+test('a lista do Localizar percorre as peças sem levar o nome', () => {
+  const structures = [
+    { ...others[0], focusTarget: [0.1, 0.7, 0] },
+    piece('tibia.r', 'Tíbia Direita', 'Tibia dextra', { focusTarget: [-0.1, 0.3, 0] }),
+    piece('skull', 'Crânio', 'Cranium', { region: 'head', focusTarget: [0, 1.6, 0] }),
+    piece('sem-posicao', 'Outra', 'Alia'),
+  ];
+  const options = buildQuizPickerOptions(structures);
+  assert.deepEqual(
+    options.map(({ id, side, heightCm }) => [id, side, heightCm]),
+    [
+      ['skull', 'middle', 160],
+      ['femur.l', 'left', 70],
+      ['tibia.r', 'right', 30],
+    ],
+  );
+  assert.deepEqual(
+    buildQuizPickerOptions(structures, { region: 'lower_limb', side: 'right' }).map((o) => o.id),
+    ['tibia.r'],
+  );
+  for (const t of Object.values(translations)) {
+    for (const [i, option] of options.entries()) {
+      assert.equal('names' in option, false);
+      const label = t
+        .quizPickerOption(i + 1, t.regions[option.region], t.quizPickerSides[option.side], option.heightCm)
+        .toLowerCase();
+      for (const name of Object.values(structures[i].names)) {
+        assert.equal(label.includes(name.toLowerCase()), false, label);
+      }
+    }
+  }
 });

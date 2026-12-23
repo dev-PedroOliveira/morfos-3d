@@ -250,6 +250,7 @@ export function App() {
   const [quizStatus, setQuizStatus] = useState('idle');
   const [quizMinimized, setQuizMinimized] = useState(false);
   const [quizInsets, setQuizInsets] = useState(NO_INSETS);
+  const [quizBrowseId, setQuizBrowseId] = useState(null);
   const [quizConfig, setQuizConfig] = useState({
     system: 'skeletal',
     region: null,
@@ -648,6 +649,17 @@ export function App() {
       }),
     [allCatalog, quizConfig.region, quizConfig.system, showFascia],
   );
+  // As mesmas peças que o clique alcança no Localizar
+  const quizPickerStructures = useMemo(() => {
+    if (quizStatus !== 'active' || quizConfig.mode !== 'find') return [];
+    const hidden = new Set(hiddenIds);
+    return activeCatalog.filter(
+      (item) =>
+        !hidden.has(item.id) &&
+        (showFascia || !isFasciaOrBursa(item.id)) &&
+        (item.system !== 'organs' || isOrganPartInSubsystem(item.id, activeOrganSubsystem)),
+    );
+  }, [activeCatalog, activeOrganSubsystem, hiddenIds, quizConfig.mode, quizStatus, showFascia]);
   const quizVisibleChoices = useMemo(
     () =>
       ensureDistinctChoices(quizChoices, queuedTarget, quizCandidates, anatomyLanguage, uiLanguage),
@@ -907,6 +919,14 @@ export function App() {
       quizTarget,
       uiLanguage,
     ],
+  );
+
+  const handleQuizBrowse = useCallback(
+    (id) => {
+      setQuizBrowseId(id);
+      if (id && catalogById[id]) focusCamera(catalogById[id], getQuizHintCamera);
+    },
+    [catalogById, focusCamera],
   );
 
   const handleFocusSelectedStructure = useCallback(
@@ -2220,8 +2240,8 @@ export function App() {
         availableGlbs={availableGlbs}
         catalogById={catalogById}
         cameraCommand={cameraCommand}
-        quizHighlightId={quizHighlightId}
-        quizHighlightTone={quizHighlightTone}
+        quizHighlightId={quizHighlightId ?? quizBrowseId}
+        quizHighlightTone={quizHighlightId ? quizHighlightTone : 'target'}
         hiddenIds={hiddenIds}
         explodeMode={explodeMode}
         explodeSystem={explodeSystem}
@@ -2532,6 +2552,9 @@ export function App() {
             onExpand={() => setQuizMinimized(false)}
             onReview={handleReviewStructure}
             onInsetsChange={setQuizInsets}
+            pickerStructures={quizPickerStructures}
+            onBrowse={handleQuizBrowse}
+            onPick={handleCanvasSelect}
           />
         </Suspense>
       )}

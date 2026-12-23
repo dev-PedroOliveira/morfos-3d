@@ -2,6 +2,7 @@ import {
   ArrowRight,
   BookOpen,
   ChevronDown,
+  Keyboard,
   Lightbulb,
   Minus,
   RotateCcw,
@@ -9,10 +10,11 @@ import {
   Trophy,
   X,
 } from 'lucide-react';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getLocalizedText } from '../../i18n/localeHelpers';
 import { translations } from '../../i18n/translations';
 import { getQuizName, getQuizViewportInsets, maskQuizAnswer, NO_INSETS } from '../../utils/quizLogic';
+import { QuizPicker } from './QuizPicker';
 
 const QUIZ_SYSTEMS = ['skeletal', 'muscular', 'vascular', 'nervous', 'organs'];
 const QUIZ_REGIONS = ['head', 'trunk', 'upper_limb', 'lower_limb'];
@@ -56,11 +58,19 @@ export function QuizPanel({
   onExpand,
   onReview,
   onInsetsChange,
+  pickerStructures = [],
+  onBrowse,
+  onPick,
   embedded = false,
 }) {
   const t = translations[uiLanguage] ?? translations.pt;
   const [confirmClose, setConfirmClose] = useState(false);
   const panelRef = useRef(null);
+  const headingRef = useRef(null);
+  const nextRef = useRef(null);
+  const pillRef = useRef(null);
+  const pickerListRef = useRef(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const isPill = minimized && status === 'active';
   const targetName = getQuizName(target, anatomyLanguage, uiLanguage);
   const requestedCountAvailable = Math.min(config.questionCount, availableCount);
@@ -126,6 +136,20 @@ export function QuizPanel({
     };
   }, [embedded, isPill, onInsetsChange]);
 
+  // Cada etapa troca os botões da tela: sem isto, o foco do teclado se perde
+  useEffect(() => {
+    if (embedded) return;
+    const focused = document.activeElement;
+    const isFree = !focused || focused === document.body;
+    const element = answered
+      ? nextRef.current
+      : isPill
+        ? pillRef.current
+        : (pickerListRef.current ?? headingRef.current);
+    if ((answered || isPill) && !isFree && !panelRef.current?.contains(focused)) return;
+    element?.focus({ preventScroll: true });
+  }, [answered, embedded, isPill, pickerOpen, round, status]);
+
   const handleCloseRequest = () => {
     if (hasProgress && status !== 'config') {
       setConfirmClose(true);
@@ -141,6 +165,7 @@ export function QuizPanel({
         {liveRegion}
         <div className="pointer-events-none fixed right-3 top-16 z-30 flex max-w-[calc(100vw-1.5rem)] flex-col items-end gap-1.5 sm:right-4 sm:max-w-sm">
           <button
+            ref={pillRef}
             type="button"
             onClick={onExpand}
             className="pointer-events-auto flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-zinc-900/96 px-3 py-2 text-xs text-zinc-100 shadow-2xl shadow-black/55 transition hover:border-white/30"
@@ -166,6 +191,7 @@ export function QuizPanel({
                 </p>
                 {answered && (
                   <button
+                    ref={nextRef}
                     type="button"
                     onClick={onNext}
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-neutral-200"
@@ -197,7 +223,11 @@ export function QuizPanel({
     >
       <div className="flex items-center justify-between gap-3 border-b border-white/8 px-3.5 py-1.5 md:py-2.5">
         <div className="flex min-w-0 items-baseline gap-2 md:block">
-          <h2 className="text-xs font-semibold tracking-wide text-zinc-100">
+          <h2
+            ref={status === 'active' ? undefined : headingRef}
+            tabIndex={-1}
+            className="text-xs font-semibold tracking-wide text-zinc-100 outline-none"
+          >
             {status === 'config' ? t.quizConfigHeader : t.quizTitle}
           </h2>
           {status === 'active' && (
@@ -412,22 +442,26 @@ export function QuizPanel({
 
       {status === 'active' && target && (
         <div className="p-3 md:p-4">
-          {/* O retorno ocupa o lugar do enunciado: aparece sempre no topo e quase não aumenta o painel */}
-          {feedback ? (
-            <div className={`rounded-xl border px-3 py-1.5 text-xs md:py-2 md:text-sm ${feedbackTone}`}>
-              {feedbackText}
-            </div>
-          ) : (
-            <p className="text-xs text-zinc-400">
-              {config.mode === 'find' ? t.quizFind : t.quizIdentify}
-            </p>
-          )}
+          <div ref={headingRef} tabIndex={-1} className="outline-none">
+            {/* O retorno ocupa o lugar do enunciado: aparece sempre no topo e quase não aumenta o painel */}
+            {feedback ? (
+              <div className={`rounded-xl border px-3 py-1.5 text-xs md:py-2 md:text-sm ${feedbackTone}`}>
+                {feedbackText}
+              </div>
+            ) : (
+              <p className="text-xs text-zinc-400">
+                {config.mode === 'find' ? t.quizFind : t.quizIdentify}
+              </p>
+            )}
 
-          {config.mode === 'find' ? (
-            <h2 className="mt-1 text-base font-semibold leading-snug text-white md:text-xl">
-              {targetName}
-            </h2>
-          ) : (
+            {config.mode === 'find' && (
+              <h2 className="mt-1 text-base font-semibold leading-snug text-white md:text-xl">
+                {targetName}
+              </h2>
+            )}
+          </div>
+
+          {config.mode === 'identify' && (
             <div className="mt-2 grid grid-cols-2 gap-1.5 md:grid-cols-1 md:gap-2">
               {choices.map((choice) => (
                 <button
@@ -455,9 +489,35 @@ export function QuizPanel({
             </div>
           )}
 
-          <p className="mt-2 text-right text-[10px] text-zinc-400 md:mt-3">
-            {t.quizQuestionPoints(questionPoints)}
-          </p>
+          {config.mode === 'find' && pickerOpen && (
+            <QuizPicker
+              uiLanguage={uiLanguage}
+              structures={pickerStructures}
+              initialRegion={config.region}
+              question={`${t.quizFind} ${targetName}`}
+              disabled={answered}
+              listRef={pickerListRef}
+              onBrowse={onBrowse}
+              onPick={onPick}
+            />
+          )}
+
+          <div className="mt-2 flex items-center justify-between gap-2 md:mt-3">
+            {config.mode === 'find' && (
+              <button
+                type="button"
+                aria-expanded={pickerOpen}
+                onClick={() => setPickerOpen((open) => !open)}
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-lg text-[11px] text-zinc-300 underline-offset-2 transition hover:text-white hover:underline"
+              >
+                <Keyboard className="h-3.5 w-3.5" />
+                {t.quizPickerToggle}
+              </button>
+            )}
+            <p className="ml-auto text-[10px] text-zinc-400">
+              {t.quizQuestionPoints(questionPoints)}
+            </p>
+          </div>
           <div className="mt-1 flex items-center gap-1.5">
             {[t.quizHint1, t.quizHint2].map((label, index) => (
               <button
@@ -473,6 +533,8 @@ export function QuizPanel({
             ))}
             {answered ? (
               <button
+                key="next"
+                ref={nextRef}
                 type="button"
                 onClick={onNext}
                 className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-white px-3 text-xs font-semibold text-zinc-950 transition hover:bg-neutral-200"
@@ -482,6 +544,7 @@ export function QuizPanel({
               </button>
             ) : (
               <button
+                key="skip"
                 type="button"
                 onClick={onSkip}
                 className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-white/10 px-2.5 text-xs text-zinc-300 transition hover:border-white/25 hover:bg-white/8"
