@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { isModelPublished } from '../utils/modelAvailability';
 
 export const SYSTEM_GLB_PATHS = {
   skeletal: '/models/skeleton.glb',
@@ -10,6 +11,7 @@ export const SYSTEM_GLB_PATHS = {
 
 /**
  * Detecta automaticamente quais arquivos .glb existem em public/models/.
+ * Só a resposta do servidor de que o arquivo não existe conta como falta.
  * Verifica o content-type para não confundir o fallback HTML do Vite com um arquivo 3D.
  */
 export function useAvailableGlbSystems() {
@@ -27,15 +29,8 @@ export function useAvailableGlbSystems() {
 
     Promise.all(
       entries.map(async ([system, url]) => {
-        try {
-          const res = await fetch(url, { method: 'HEAD' });
-          const contentType = res.headers.get('content-type') ?? '';
-          const exists = res.ok && !contentType.includes('text/html');
-          return [system, exists];
-        } catch {
-          // Sem internet: vale o que já está guardado no aparelho
-          return [system, Boolean(await window.caches?.match(url))];
-        }
+        const res = await fetch(url, { method: 'HEAD' }).catch(() => null);
+        return [system, isModelPublished(res)];
       }),
     ).then((results) => {
       if (!active) return;
