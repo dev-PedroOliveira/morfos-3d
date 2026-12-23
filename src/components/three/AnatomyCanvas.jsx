@@ -1,11 +1,13 @@
 import { Environment, Html, Lightformer, OrbitControls } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { SYSTEM_GLB_PATHS } from '../../hooks/useAvailableGlbSystems';
 import { useTrackpadOrbitControls } from '../../hooks/useTrackpadOrbitControls';
 import { getAnatomyName } from '../../i18n/localeHelpers';
+import { translations } from '../../i18n/translations';
 import { DEFAULT_CAMERA_POS, DEFAULT_CAMERA_TARGET } from '../../utils/camera';
+import { describeCanvas } from '../../utils/canvasDescription';
 import { createClipPlane, updateThreeClipPlane } from '../../utils/cutPlane';
 import { GlbLayerLoader } from './GlbLayerLoader';
 import { LandmarkPins } from './LandmarkPins';
@@ -296,6 +298,23 @@ function WebGLContextMonitor({ isAtlasMode, onContextLost, onContextRestored }) 
   return null;
 }
 
+// O nome vai no próprio <canvas>: no contêiner, role="img" esconderia os botões dos pins
+function CanvasAccessibility({ label, descriptionId, covered }) {
+  const gl = useThree((state) => state.gl);
+
+  useEffect(() => {
+    const canvas = gl.domElement;
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', label);
+    canvas.setAttribute('aria-describedby', descriptionId);
+    // Com o catálogo do Laboratório aberto por cima, o palco não tem o que anunciar
+    canvas.removeAttribute('aria-hidden');
+    if (covered) canvas.setAttribute('aria-hidden', 'true');
+  }, [covered, descriptionId, gl, label]);
+
+  return null;
+}
+
 export function AnatomyCanvas({
   appMode = 'whole_body',
   theme = 'dark',
@@ -366,6 +385,10 @@ export function AnatomyCanvas({
   const handleContextRestored = useCallback(() => {
     setContextLost(false);
   }, []);
+
+  const descriptionId = useId();
+  const t = translations[uiLanguage] ?? translations.pt;
+  const canvasLabel = describeCanvas({ t, uiLanguage, layers, sectionPiece: activeSectionPiece });
 
   const activeStructure = selectedId ? catalogById[selectedId] : undefined;
   const activeLandmark = activeLandmarkId
@@ -562,6 +585,12 @@ export function AnatomyCanvas({
           </>
         )}
 
+        <CanvasAccessibility
+          label={canvasLabel}
+          descriptionId={descriptionId}
+          covered={appMode !== 'whole_body' && !activeSectionPiece}
+        />
+
         <WebGLContextMonitor
           isAtlasMode={isAtlasMode}
           onContextLost={handleContextLost}
@@ -570,6 +599,10 @@ export function AnatomyCanvas({
 
         <CameraRig command={cameraCommand} />
       </Canvas>
+
+      <p id={descriptionId} className="sr-only">
+        {t.canvasDescription}
+      </p>
 
       {contextLost && (
         <div
