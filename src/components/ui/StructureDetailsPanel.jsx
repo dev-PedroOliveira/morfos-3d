@@ -91,7 +91,7 @@ export function StructureDetailsPanel({
   const groupText =
     typeof structure.group === 'string' && t.organSubsystems?.[structure.group]
       ? t.organSubsystems[structure.group]
-      : typeof rawGroupText === 'string' && /^[a-z0-9]+_[a-z0-9_]+$/i.test(rawGroupText.trim())
+      : typeof rawGroupText === 'string' && /^[a-z0-9_]+$/.test(rawGroupText.trim())
         ? ''
         : rawGroupText;
 

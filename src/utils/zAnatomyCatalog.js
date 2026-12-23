@@ -169,365 +169,396 @@ const EXACT_BONE_TRANSLATIONS = {
   Coccyx: { pt: 'Cóccix', la: 'Os coccygis', region: 'trunk', group: 'spine' },
 };
 
+// Textos do grupo inteiro: cada frase precisa valer para todos os membros ou nomear a quem se refere.
 const GROUP_DESCRIPTIONS = {
   ear: {
     summary: {
-      pt: 'Ossículo da orelha média localizado na cavidade timpânica do osso temporal.',
-      en: 'Auditory ossicle located within the tympanic cavity of the temporal bone.',
+      pt: 'Os ossículos da orelha média (martelo, bigorna e estribo) ficam na cavidade timpânica, dentro do osso temporal.',
+      en: 'The auditory ossicles (malleus, incus, and stapes) lie in the tympanic cavity, within the temporal bone.',
     },
     functionText: {
-      pt: 'Transmite e amplifica as vibrações sonoras da membrana timpânica até a janela oval da orelha interna.',
-      en: 'Transmits and amplifies sound vibrations from the eardrum to the oval window of the inner ear.',
+      pt: 'Em conjunto, transmitem as vibrações da membrana timpânica à janela oval da orelha interna.',
+      en: 'Together, they transmit vibrations from the tympanic membrane to the oval window of the inner ear.',
     },
   },
   skull: {
     summary: {
-      pt: 'Estrutura óssea ou cartilaginosa integrante do crânio e do esqueleto facial.',
-      en: 'Bony or cartilaginous structure forming part of the neurocranium or facial skeleton.',
+      pt: 'Este grupo reúne os ossos do crânio e da face, as cavidades aéreas de alguns deles e as cartilagens do nariz.',
+      en: 'This group includes the bones of the cranium and face, the air spaces within some of them, and the nasal cartilages.',
     },
     functionText: {
-      pt: 'Protege o encéfalo e órgãos sensoriais, estrutura as cavidades nasal e orbital e apoia a mastigação.',
-      en: 'Protects the brain and sensory organs, shapes nasal and orbital cavities, and supports mastication.',
+      pt: 'Em conjunto, formam o arcabouço da cabeça, que protege o encéfalo e delimita as órbitas e as cavidades nasal e oral.',
+      en: 'Together, they form the framework of the head, which protects the brain and bounds the orbits and the nasal and oral cavities.',
     },
   },
   larynx: {
     summary: {
-      pt: 'Estrutura osteocartilaginosa da região anterior do pescoço ligada à laringe e à língua.',
-      en: 'Osteocartilaginous structure in the anterior neck supporting the larynx and tongue.',
+      pt: 'Este grupo reúne o osso hioide e as cartilagens da laringe, na região anterior do pescoço.',
+      en: 'This group includes the hyoid bone and the laryngeal cartilages, in the anterior neck.',
     },
     functionText: {
-      pt: 'Mantém a via aérea aberta, participa da fonação (produção da voz) e auxilia na deglutição.',
-      en: 'Keeps the airway patent, enables vocalization, and assists during swallowing.',
+      pt: 'Em conjunto, dão suporte à laringe e à língua e participam da respiração, da fala e da deglutição.',
+      en: 'Together, they support the larynx and tongue and take part in breathing, speech, and swallowing.',
     },
   },
   teeth: {
     summary: {
-      pt: 'Elemento dentário inserido no processo alveolar da maxila ou da mandíbula.',
-      en: 'Tooth anchored within the alveolar socket of the maxilla or mandible.',
+      pt: 'Os dentes ficam implantados nos alvéolos da maxila e da mandíbula.',
+      en: 'The teeth are set in the alveolar sockets of the maxilla and mandible.',
     },
     functionText: {
-      pt: 'Realiza o corte, rasgamento ou trituração dos alimentos durante a mastigação.',
-      en: 'Cuts, tears, or grinds food during mastication.',
+      pt: 'Em conjunto, cortam, rasgam e trituram os alimentos; cada tipo de dente tem um papel predominante.',
+      en: 'Together, they cut, tear, and grind food; each type of tooth has a predominant role.',
     },
   },
   spine: {
     summary: {
-      pt: 'Segmento ósseo da coluna vertebral articulado por discos intervertebrais e processos articulares.',
-      en: 'Bony segment of the vertebral column articulated via intervertebral discs and facet joints.',
+      pt: 'Este grupo reúne as vértebras cervicais, torácicas e lombares, o sacro e o cóccix.',
+      en: 'This group includes the cervical, thoracic, and lumbar vertebrae, the sacrum, and the coccyx.',
     },
     functionText: {
-      pt: 'Sustenta a carga axial do corpo, permite mobilidade do tronco/pescoço e protege a medula espinal.',
-      en: 'Bears axial body weight, enables trunk and neck mobility, and shields the spinal cord.',
+      pt: 'Em conjunto, formam a coluna vertebral, eixo de sustentação do tronco e da cabeça, que abriga a medula espinal em parte de sua extensão.',
+      en: 'Together, they form the vertebral column, the supporting axis of the trunk and head, which houses the spinal cord along part of its length.',
     },
   },
   thorax: {
     summary: {
-      pt: 'Componente ósseo ou cartilaginoso da caixa torácica anterior ou lateral.',
-      en: 'Bony or cartilaginous component of the thoracic cage.',
+      pt: 'Este grupo reúne as costelas, as cartilagens costais e as partes do esterno.',
+      en: 'This group includes the ribs, the costal cartilages, and the parts of the sternum.',
     },
     functionText: {
-      pt: 'Protege coração, pulmões e grandes vasos, além de permitir a expansão torácica na respiração.',
-      en: 'Protects the heart, lungs, and great vessels while enabling chest expansion during breathing.',
+      pt: 'Com as vértebras torácicas, formam a caixa torácica, que protege órgãos do tórax e participa dos movimentos da respiração.',
+      en: 'With the thoracic vertebrae, they form the thoracic cage, which protects thoracic organs and takes part in breathing movements.',
     },
   },
   shoulder: {
     summary: {
-      pt: 'Osso do cíngulo do membro superior (cintura escapular).',
-      en: 'Bone of the pectoral (shoulder) girdle.',
+      pt: 'Este grupo reúne a clavícula e a escápula, ossos do cíngulo do membro superior.',
+      en: 'This group includes the clavicle and scapula, the bones of the pectoral girdle.',
     },
     functionText: {
-      pt: 'Conecta o membro superior ao tronco e serve de âncora para os músculos do ombro e dorso.',
-      en: 'Connects the upper limb to the trunk and anchors shoulder and back muscles.',
+      pt: 'Em conjunto, ligam o membro superior ao tronco e dão fixação a músculos do ombro.',
+      en: 'Together, they connect the upper limb to the trunk and give attachment to shoulder muscles.',
     },
   },
   arm: {
     summary: {
-      pt: 'Osso longo do braço situado entre o ombro e o cotovelo.',
-      en: 'Long bone of the arm spanning between the shoulder and elbow.',
+      pt: 'O úmero é o osso do braço e se estende do ombro ao cotovelo.',
+      en: 'The humerus is the bone of the arm and extends from the shoulder to the elbow.',
     },
     functionText: {
-      pt: 'Conecta a cintura escapular ao antebraço e atua como alavanca para os movimentos do membro superior.',
-      en: 'Connects the pectoral girdle to the forearm and acts as a lever for upper limb movements.',
+      pt: 'Articula-se com a escápula, o rádio e a ulna e participa dos movimentos do ombro e do cotovelo.',
+      en: 'It articulates with the scapula, radius, and ulna and takes part in shoulder and elbow movements.',
     },
   },
   forearm: {
     summary: {
-      pt: 'Osso longo do antebraço situado entre o cotovelo e o punho.',
-      en: 'Long bone of the forearm spanning between the elbow and wrist.',
+      pt: 'Este grupo reúne o rádio e a ulna, ossos longos do antebraço.',
+      en: 'This group includes the radius and ulna, the long bones of the forearm.',
     },
     functionText: {
-      pt: 'Atua na pronação, supinação e transmissão de forças entre a mão e o cotovelo.',
-      en: 'Supports pronation, supination, and force transmission between the hand and elbow.',
+      pt: 'Em conjunto, participam dos movimentos do cotovelo e da pronação e supinação do antebraço.',
+      en: 'Together, they take part in elbow movements and in pronation and supination of the forearm.',
     },
   },
   upper_limb: {
     summary: {
-      pt: 'Osso longo do membro superior entre o ombro, cotovelo e punho.',
-      en: 'Long bone of the upper limb spanning the shoulder, elbow, and wrist.',
+      pt: 'Este grupo reúne ossos do membro superior.',
+      en: 'This group includes bones of the upper limb.',
     },
     functionText: {
-      pt: 'Atua como alavanca mecânica para posicionamento da mão e realização de movimentos finos e de força.',
-      en: 'Acts as a lever for positioning the hand and performing both power and fine movements.',
+      pt: 'Em conjunto, sustentam o membro superior e permitem posicionar a mão.',
+      en: 'Together, they support the upper limb and allow the hand to be positioned.',
     },
   },
   hand: {
     summary: {
-      pt: 'Osso do carpo, metacarpo ou falange integrante do esqueleto da mão.',
-      en: 'Carpal, metacarpal, or phalangeal bone forming the skeletal framework of the hand.',
+      pt: 'Este grupo reúne os ossos do carpo, os metacarpais e as falanges da mão.',
+      en: 'This group includes the carpal bones, the metacarpals, and the phalanges of the hand.',
     },
     functionText: {
-      pt: 'Garante mobilidade, preensão de precisão e força para segurar e manipular objetos.',
-      en: 'Provides dexterity, precision grip, and power grasp for manipulating objects.',
+      pt: 'Em conjunto, formam o esqueleto do punho e da mão, usado na preensão e na manipulação de objetos.',
+      en: 'Together, they form the skeleton of the wrist and hand, used to grip and manipulate objects.',
     },
   },
   pelvis: {
     summary: {
-      pt: 'Osso plano e irregular formado pela fusão do ílio, ísquio e púbis no cíngulo pélvico.',
-      en: 'Large irregular bone formed by fusion of the ilium, ischium, and pubis in the pelvic girdle.',
+      pt: 'O osso do quadril é formado pela fusão do ílio, do ísquio e do púbis.',
+      en: 'The hip bone is formed by the fusion of the ilium, ischium, and pubis.',
     },
     functionText: {
-      pt: 'Transmite o peso do tronco aos membros inferiores e protege órgãos pélvicos.',
-      en: 'Transfers trunk weight to the lower limbs and protects pelvic organs.',
+      pt: 'Os dois ossos do quadril, com o sacro e o cóccix, formam a pelve óssea, que transmite o peso do tronco aos membros inferiores e protege órgãos pélvicos.',
+      en: 'The two hip bones, with the sacrum and coccyx, form the bony pelvis, which transfers trunk weight to the lower limbs and protects pelvic organs.',
     },
   },
   lower_limb: {
     summary: {
-      pt: 'Osso principal de sustentação e alavanca do membro inferior.',
-      en: 'Major weight-bearing and lever bone of the lower limb.',
+      pt: 'Este grupo reúne os ossos da coxa, do joelho e da perna: fêmur, patela, tíbia e fíbula.',
+      en: 'This group includes the bones of the thigh, knee, and leg: femur, patella, tibia, and fibula.',
     },
     functionText: {
-      pt: 'Suporta o peso corporal em pé e possibilita locomoção, corrida e salto.',
-      en: 'Supports upright body weight and enables walking, running, and jumping.',
+      pt: 'Em conjunto, participam da sustentação do corpo e da locomoção, com papéis diferentes: fêmur e tíbia recebem a maior parte da carga.',
+      en: 'Together, they take part in body support and locomotion, with different roles: the femur and tibia bear most of the load.',
     },
   },
   foot: {
     summary: {
-      pt: 'Osso do tarso, metatarso ou falange integrante dos arcos plantares do pé.',
-      en: 'Tarsal, metatarsal, or phalangeal bone forming the arches and toes of the foot.',
+      pt: 'Este grupo reúne os ossos do tarso, os metatarsais, as falanges e os ossos sesamoides do pé.',
+      en: 'This group includes the tarsal bones, the metatarsals, the phalanges, and the sesamoid bones of the foot.',
     },
     functionText: {
-      pt: 'Absorve impactos, mantém o equilíbrio corporal e impulsiona a marcha.',
-      en: 'Absorbs shock, maintains balance, and propels the body forward during gait.',
+      pt: 'Em conjunto, formam o esqueleto do pé, que apoia o corpo no solo e participa da marcha.',
+      en: 'Together, they form the skeleton of the foot, which supports the body on the ground and takes part in gait.',
     },
   },
   muscle: {
     summary: {
-      pt: 'Músculo esquelético estriado inserido por tendões ou aponeuroses para gerar força e movimento.',
-      en: 'Striated skeletal muscle attaching via tendons or aponeuroses to produce force and movement.',
+      pt: 'Este grupo reúne músculos esqueléticos e partes deles, como cabeças e ventres.',
+      en: 'This group includes skeletal muscles and parts of them, such as heads and bellies.',
     },
     functionText: {
-      pt: 'Contrai-se para movimentar articulações, manter a postura corporal e estabilizar segmentos ósseos.',
-      en: 'Contracts to move joints, maintain posture, and stabilize skeletal segments.',
+      pt: 'Conforme o músculo, a contração move articulações, a pele da face, os olhos, a língua ou a laringe, estabiliza segmentos do corpo ou controla aberturas.',
+      en: 'Depending on the muscle, contraction moves joints, facial skin, the eyes, the tongue, or the larynx, stabilizes body segments, or controls openings.',
+    },
+  },
+  tendon: {
+    summary: {
+      pt: 'Este grupo reúne tendões, feitos de tecido conjuntivo denso e ligados a músculos.',
+      en: 'This group includes tendons, made of dense connective tissue and joined to muscles.',
+    },
+    functionText: {
+      pt: 'Os tendões não se contraem: transmitem a força gerada pelos músculos.',
+      en: 'Tendons do not contract: they transmit the force generated by muscles.',
+    },
+  },
+  tendon_sheath: {
+    summary: {
+      pt: 'Este grupo reúne as bainhas que envolvem tendões, sobretudo no punho, na mão, no tornozelo e no pé.',
+      en: 'This group includes the sheaths that surround tendons, mainly at the wrist, hand, ankle, and foot.',
+    },
+    functionText: {
+      pt: 'Em conjunto, mantêm os tendões no trajeto ou facilitam seu deslizamento.',
+      en: 'Together, they keep tendons on course or help them glide.',
+    },
+  },
+  orbit_support: {
+    summary: {
+      pt: 'Este grupo reúne estruturas de tecido conjuntivo ou cartilagem ligadas às pálpebras e aos músculos do bulbo do olho.',
+      en: 'This group includes connective tissue or cartilage structures related to the eyelids and the extraocular muscles.',
+    },
+    functionText: {
+      pt: 'Em conjunto, dão forma às pálpebras e servem de fixação ou guia para músculos que movem o olho.',
+      en: 'Together, they shape the eyelids and serve as attachment or guide for muscles that move the eye.',
     },
   },
   fascia: {
     summary: {
-      pt: 'Lâmina ou bainha de tecido conjuntivo fibroso (fáscia, septo, retináculo ou aponeurose) que envolve grupos musculares.',
-      en: 'Fibrous connective tissue sheet (fascia, septum, retinaculum, or aponeurosis) enclosing muscle compartments.',
+      pt: 'Este grupo reúne estruturas de tecido conjuntivo fibroso: fáscias, septos, retináculos, aponeuroses, ligamentos e arcos.',
+      en: 'This group includes fibrous connective tissue structures: fasciae, septa, retinacula, aponeuroses, ligaments, and arches.',
     },
     functionText: {
-      pt: 'Compartimenta músculos, reduz atrito durante a contração e ancora tendões e vasos.',
-      en: 'Compartmentalizes muscles, reduces friction during contraction, and anchors tendons and vessels.',
+      pt: 'Conforme a estrutura, envolvem ou separam músculos, mantêm tendões no lugar ou servem de fixação.',
+      en: 'Depending on the structure, they enclose or separate muscles, hold tendons in place, or serve as attachment.',
     },
   },
   bursa: {
     summary: {
-      pt: 'Bolsa sinovial preenchida por líquido localizada entre tendões, músculos e proeminências ósseas.',
-      en: 'Fluid-filled synovial sac positioned between tendons, muscles, and bony prominences.',
+      pt: 'As bolsas sinoviais são pequenos sacos com uma fina camada de líquido, situados em pontos de atrito entre tendões, músculos, pele e ossos.',
+      en: 'Synovial bursae are small sacs with a thin film of fluid, located at points of friction between tendons, muscles, skin, and bones.',
     },
     functionText: {
-      pt: 'Amortece impactos e facilita o deslizamento suave dos tendões sobre os ossos.',
-      en: 'Cushions impact and reduces friction as tendons glide over bones.',
+      pt: 'Em conjunto, reduzem o atrito entre as estruturas vizinhas durante o movimento.',
+      en: 'Together, they reduce friction between neighboring structures during movement.',
     },
   },
   artery: {
     summary: {
-      pt: 'Vaso sanguíneo arterial de parede elástica e muscular pertencente ao sistema cardiovascular.',
-      en: 'Muscular, elastic arterial blood vessel of the cardiovascular system.',
+      pt: 'Este grupo reúne artérias, seus ramos, arcos e anastomoses.',
+      en: 'This group includes arteries and their branches, arches, and anastomoses.',
     },
     functionText: {
-      pt: 'Conduz sangue oxigenado (ou pulmonar) do coração para irrigar tecidos e órgãos.',
-      en: 'Carries blood away from the heart to perfuse tissues and organs.',
+      pt: 'As artérias conduzem o sangue que sai do coração. As da circulação sistêmica levam sangue oxigenado aos tecidos; as pulmonares levam sangue pobre em oxigênio aos pulmões.',
+      en: 'Arteries carry blood leaving the heart. Systemic arteries take oxygenated blood to the tissues; pulmonary arteries take oxygen-poor blood to the lungs.',
     },
   },
   vein: {
     summary: {
-      pt: 'Vaso sanguíneo venoso equipado com válvulas que auxiliam o retorno sanguíneo.',
-      en: 'Venous blood vessel equipped with valves aiding unidirectional return.',
+      pt: 'Este grupo reúne veias, seios venosos e redes venosas. Nem todos têm válvulas.',
+      en: 'This group includes veins, venous sinuses, and venous networks. Not all of them have valves.',
     },
     functionText: {
-      pt: 'Retorna o sangue dos tecidos periféricos e órgãos de volta ao coração.',
-      en: 'Returns blood from peripheral tissues and organs back toward the heart.',
+      pt: 'Em conjunto, conduzem o sangue de volta ao coração; o do sistema porta passa antes pelo fígado.',
+      en: 'Together, they carry blood back to the heart; blood in the portal system passes through the liver first.',
     },
   },
   heart_chamber: {
     summary: {
-      pt: 'Câmara cardíaca responsável por receber ou ejetar sangue na circulação pulmonar e sistêmica.',
-      en: 'Cardiac chamber responsible for receiving or ejecting blood in the pulmonary and systemic circulations.',
+      pt: 'Câmara cardíaca: o coração tem quatro, dois átrios e dois ventrículos.',
+      en: 'The heart has four chambers: two atria and two ventricles.',
     },
     functionText: {
-      pt: 'Os átrios recebem o retorno venoso e os ventrículos bombeiam o sangue sob pressão para as artérias.',
-      en: 'Atria receive venous return and ventricles pump blood under pressure into the great arteries.',
+      pt: 'Os átrios recebem o sangue que chega ao coração; os ventrículos o bombeiam para as artérias.',
+      en: 'The atria receive blood arriving at the heart; the ventricles pump it into the arteries.',
     },
   },
   heart_valve: {
     summary: {
-      pt: 'Cúspide ou válvula cardíaca que integra o aparelho valvar atrioventricular ou semilunar.',
-      en: 'Cardiac valve cusp or semilunar leaflet forming part of the atrioventricular or semilunar valve apparatus.',
+      pt: 'Este grupo reúne as válvulas (cúspides) que compõem as valvas do coração.',
+      en: 'This group includes the leaflets (cusps) that make up the heart valves.',
     },
     functionText: {
-      pt: 'Garante o fluxo unidirecional do sangue através das câmaras cardíacas e impede o refluxo.',
-      en: 'Ensures unidirectional blood flow across the cardiac chambers and prevents regurgitation.',
+      pt: 'Em conjunto, abrem e fecham a cada batimento e dificultam o refluxo do sangue.',
+      en: 'Together, they open and close with each heartbeat and help prevent backflow of blood.',
     },
   },
   papillary_muscle: {
     summary: {
-      pt: 'Projeção muscular cônica do miocárdio ventricular conectada às cúspides valvares pelas cordas tendíneas.',
-      en: 'Conical muscular projection of the ventricular myocardium anchored to valve cusps via chordae tendineae.',
+      pt: 'Projeção muscular cônica da parede de um ventrículo, ligada a uma valva atrioventricular pelas cordas tendíneas.',
+      en: 'The papillary muscles are projections of the ventricular wall connected to the atrioventricular valves by the chordae tendineae.',
     },
     functionText: {
-      pt: 'Contrai-se durante a sístole ventricular para tensionar as cordas tendíneas e impedir o prolapso valvar.',
-      en: 'Contracts during ventricular systole to tense the chordae tendineae and prevent valve prolapse.',
+      pt: 'Contraem-se com os ventrículos e tensionam as cordas tendíneas, o que ajuda a evitar o prolapso das valvas.',
+      en: 'They contract with the ventricles and tense the chordae tendineae, helping to prevent valve prolapse.',
     },
   },
   heart_vessel: {
     summary: {
-      pt: 'Estrutura do sistema cardiovascular responsável pelo bombeamento e distribuição do sangue.',
-      en: 'Cardiovascular structure responsible for pumping and distributing blood.',
+      pt: 'Este grupo reúne estruturas do sistema cardiovascular.',
+      en: 'This group includes structures of the cardiovascular system.',
     },
     functionText: {
-      pt: 'Mantém a circulação sanguínea contínua entre os pulmões e todo o organismo.',
-      en: 'Sustains continuous blood circulation between the lungs and the entire body.',
+      pt: 'Em conjunto, o coração e os vasos mantêm o sangue em circulação.',
+      en: 'Together, the heart and vessels keep blood circulating.',
     },
   },
   organ: {
     summary: {
-      pt: 'Órgão visceral responsável por funções metabólicas, respiratórias, digestórias ou excretoras.',
-      en: 'Visceral organ performing vital metabolic, respiratory, digestive, or excretory functions.',
+      pt: 'Este grupo reúne órgãos internos de diferentes sistemas.',
+      en: 'This group includes internal organs from different systems.',
     },
     functionText: {
-      pt: 'Atua na homeostase e manutenção das funções vitais do organismo.',
-      en: 'Maintains systemic homeostasis and vital physiological functions.',
+      pt: 'A função varia conforme o órgão.',
+      en: 'Function varies by organ.',
     },
   },
   organ_digestive: {
     summary: {
-      pt: 'Estrutura do sistema digestório (trato gastrointestinal, glândulas anexas ou peritônio).',
-      en: 'Digestive system structure (gastrointestinal tract, accessory glands, or peritoneal fold).',
+      pt: 'Este grupo reúne partes do tubo digestório, órgãos e glândulas anexos e pregas do peritônio.',
+      en: 'This group includes parts of the digestive tract, accessory organs and glands, and peritoneal folds.',
     },
     functionText: {
-      pt: 'Participa da mastigação, deglutição, digestão química/mecânica, absorção de nutrientes e metabolismo.',
-      en: 'Participates in mastication, swallowing, chemical and mechanical digestion, nutrient absorption, and metabolism.',
+      pt: 'Em conjunto, o sistema digestório recebe, transporta e digere os alimentos, absorve nutrientes e elimina resíduos. Cada estrutura participa de parte desse processo.',
+      en: 'Together, the digestive system receives, transports, and digests food, absorbs nutrients, and eliminates waste. Each structure takes part in some of this process.',
     },
   },
   organ_respiratory: {
     summary: {
-      pt: 'Estrutura do sistema respiratório (vias aéreas condutoras, lobos pulmonares ou pleura).',
-      en: 'Respiratory system structure (conducting airways, pulmonary lobes, or pleura).',
+      pt: 'Este grupo reúne vias aéreas, cartilagens da laringe, lobos dos pulmões e pleura.',
+      en: 'This group includes airways, laryngeal cartilages, lobes of the lungs, and pleura.',
     },
     functionText: {
-      pt: 'Conduz o ar atmosférico e promove as trocas gasosas (oxigenação sanguínea e eliminação de CO₂).',
-      en: 'Conducts inhaled air and supports pulmonary gas exchange (blood oxygenation and CO₂ elimination).',
+      pt: 'Em conjunto, o sistema respiratório conduz o ar e permite as trocas gasosas, que ocorrem nos pulmões.',
+      en: 'Together, the respiratory system conducts air and allows gas exchange, which takes place in the lungs.',
     },
   },
   organ_urinary: {
     summary: {
-      pt: 'Estrutura do sistema urinário responsável pela filtração renal, condução ou armazenamento da urina.',
-      en: 'Urinary system structure involved in renal filtration, urine transport, or storage.',
+      pt: 'Este grupo reúne os rins e as vias urinárias: pelve renal, ureteres, bexiga e uretra.',
+      en: 'This group includes the kidneys and the urinary tract: renal pelvis, ureters, bladder, and urethra.',
     },
     functionText: {
-      pt: 'Filtra metabólitos do sangue e regula o equilíbrio hidroeletrolítico e ácido-base do organismo.',
-      en: 'Filters metabolic waste from blood and regulates fluid, electrolyte, and acid-base balance.',
+      pt: 'Os rins filtram o sangue e produzem a urina; as vias urinárias a conduzem, armazenam e eliminam.',
+      en: 'The kidneys filter blood and produce urine; the urinary tract conveys, stores, and eliminates it.',
     },
   },
   organ_endocrine: {
     summary: {
-      pt: 'Glândula endócrina produtora e secretora de hormônios diretamente na corrente sanguínea.',
-      en: 'Endocrine gland synthesizing and secreting hormones directly into the bloodstream.',
+      pt: 'Este grupo reúne glândulas endócrinas e suas partes.',
+      en: 'This group includes endocrine glands and their parts.',
     },
     functionText: {
-      pt: 'Regula o metabolismo, crescimento, resposta ao estresse, equilíbrio hormonal e homeostase sistêmica.',
-      en: 'Regulates metabolism, growth, stress response, hormonal signaling, and systemic homeostasis.',
+      pt: 'Em conjunto, liberam hormônios no sangue, que regulam funções como metabolismo, crescimento e resposta ao estresse.',
+      en: 'Together, they release hormones into the blood, which regulate functions such as metabolism, growth, and the stress response.',
     },
   },
   organ_reproductive: {
     summary: {
-      pt: 'Estrutura do sistema genital/reprodutor envolvida na gametogênese, condução ou secreção.',
-      en: 'Reproductive system structure involved in gametogenesis, gamete transport, or glandular secretion.',
+      pt: 'Este grupo reúne órgãos, glândulas e ductos do sistema genital masculino.',
+      en: 'This group includes organs, glands, and ducts of the male genital system.',
     },
     functionText: {
-      pt: 'Atua na produção de gametas, secreção de hormônios sexuais e funções reprodutivas.',
-      en: 'Supports gamete production, sex hormone secretion, and reproductive physiology.',
+      pt: 'Em conjunto, produzem, amadurecem e conduzem os espermatozoides e participam da ejaculação e da ereção.',
+      en: 'Together, they produce, mature, and transport sperm and take part in ejaculation and erection.',
     },
   },
   organ_lymphoid: {
     summary: {
-      pt: 'Órgão ou linfonodo do sistema linfoide responsável pela vigilância e resposta imunológica.',
-      en: 'Lymphoid organ or lymph node supporting immune surveillance and lymphatic filtration.',
+      pt: 'Este grupo reúne linfonodos, tonsila palatina, timo e baço.',
+      en: 'This group includes lymph nodes, the palatine tonsil, the thymus, and the spleen.',
     },
     functionText: {
-      pt: 'Filtra a linfa ou o sangue, matura linfócitos e coordena a defesa imune contra patógenos.',
-      en: 'Filters lymph or blood, matures lymphocytes, and coordinates immune defense against pathogens.',
+      pt: 'Em conjunto, participam da defesa imunológica: linfonodos filtram a linfa, o baço filtra o sangue e o timo participa da maturação de linfócitos T.',
+      en: 'Together, they take part in immune defense: lymph nodes filter lymph, the spleen filters blood, and the thymus supports T lymphocyte maturation.',
     },
   },
   brain: {
     summary: {
-      pt: 'Estrutura do sistema nervoso central (córtex cerebral, núcleos da base, diencéfalo, tronco encefálico ou cerebelo).',
-      en: 'Central nervous system structure (cerebral cortex, basal ganglia, diencephalon, brainstem, or cerebellum).',
+      pt: 'Este grupo reúne partes do encéfalo: cérebro, diencéfalo, tronco encefálico e cerebelo.',
+      en: 'This group includes parts of the brain: cerebrum, diencephalon, brainstem, and cerebellum.',
     },
     functionText: {
-      pt: 'Integra informações sensoriais, comanda a motricidade voluntária, equilíbrio, cognição, memória e funções autonômicas.',
-      en: 'Integrates sensory input and coordinates motor control, balance, cognition, memory, and autonomic regulation.',
+      pt: 'Em conjunto, o encéfalo processa informações sensoriais e participa do movimento, da cognição, da memória e do controle de funções vitais. A função varia conforme a região.',
+      en: 'Together, the brain processes sensory information and takes part in movement, cognition, memory, and control of vital functions. Function varies by region.',
     },
   },
   nerve: {
     summary: {
-      pt: 'Feixe neural periférico, raiz de nervo craniano ou cadeia ganglionar autonômica.',
-      en: 'Peripheral nerve bundle, cranial nerve root, or autonomic ganglion chain.',
+      pt: 'Este grupo reúne nervos, raízes, plexos e gânglios, além do quiasma e do trato óptico.',
+      en: 'This group includes nerves, roots, plexuses, and ganglia, as well as the optic chiasm and optic tract.',
     },
     functionText: {
-      pt: 'Conduz impulsos elétricos motores, sensitivos ou autonômicos entre o sistema nervoso central e os órgãos-alvo.',
-      en: 'Transmits motor, sensory, or autonomic impulses between the central nervous system and target tissues.',
+      pt: 'Em conjunto, conduzem impulsos entre o sistema nervoso central e o restante do corpo. Podem ter fibras motoras, sensitivas ou autonômicas.',
+      en: 'Together, they conduct impulses between the central nervous system and the rest of the body. They may carry motor, sensory, or autonomic fibers.',
     },
   },
   ventricle: {
     summary: {
-      pt: 'Cavidade encefálica ou estrutura produtora/condutora de líquido cerebrospinal (líquor).',
-      en: 'Cerebral ventricular cavity or choroid structure producing and circulating cerebrospinal fluid (CSF).',
+      pt: 'Este grupo reúne os ventrículos encefálicos, o aqueduto do mesencéfalo e o plexo corióideo.',
+      en: 'This group includes the cerebral ventricles, the aqueduct of the midbrain, and the choroid plexus.',
     },
     functionText: {
-      pt: 'Produz e circula o líquor para proteção mecânica, amortecimento e homeostase química do encéfalo.',
-      en: 'Produces and circulates CSF for mechanical cushioning and biochemical homeostasis of the brain.',
+      pt: 'O plexo corióideo produz a maior parte do líquido cerebrospinal, que circula pelos ventrículos e pelo aqueduto.',
+      en: 'The choroid plexus produces most of the cerebrospinal fluid, which circulates through the ventricles and aqueduct.',
     },
   },
   sense_organ: {
     summary: {
-      pt: 'Estrutura especializada dos órgãos dos sentidos (aparelho auditivo/vestibular ou aparelho lacrimal/ocular).',
-      en: 'Specialized sensory apparatus structure (auditory/vestibular inner ear or lacrimal/ocular system).',
+      pt: 'Este grupo reúne partes da orelha, do bulbo do olho e do aparelho lacrimal.',
+      en: 'This group includes parts of the ear, the eyeball, and the lacrimal apparatus.',
     },
     functionText: {
-      pt: 'Capta estímulos sensoriais especiais (audição, equilíbrio) ou protege e lubrifica o bulbo ocular.',
-      en: 'Transduces special sensory stimuli (hearing, balance) or lubricates and protects the eyeball.',
+      pt: 'Em conjunto, participam da visão, da audição e do equilíbrio ou dão suporte e proteção a esses órgãos.',
+      en: 'Together, they take part in vision, hearing, and balance, or support and protect these organs.',
     },
   },
   meninges: {
     summary: {
-      pt: 'Membrana conjuntiva meníngea (dura-máter, foice cerebral ou tentório cerebelar) que reveste e compartimenta o SNC.',
-      en: 'Dural meningeal fold or sheath surrounding and compartmentalizing the central nervous system.',
+      pt: 'Este grupo reúne partes da dura-máter: a foice do cérebro, o tentório do cerebelo e a dura-máter espinal.',
+      en: 'This group includes parts of the dura mater: the falx cerebri, the tentorium cerebelli, and the spinal dura mater.',
     },
     functionText: {
-      pt: 'Sustenta e protege mecanicamente o encéfalo e a medula espinal dentro do crânio e canal vertebral.',
-      en: 'Mechanically stabilizes and protects the brain and spinal cord within the cranial vault and spinal canal.',
+      pt: 'Em conjunto, ajudam a proteger e sustentar o encéfalo e a medula espinal.',
+      en: 'Together, they help protect and support the brain and spinal cord.',
     },
   },
   spinal_cord: {
     summary: {
-      pt: 'Estrutura da medula espinal (substância cinzenta, cornos, núcleos ou tratos ascendentes e descendentes).',
-      en: 'Spinal cord structure (gray matter horns, nuclei, or ascending and descending white matter tracts).',
+      pt: 'Este grupo reúne partes da medula espinal: canal central, substância cinzenta, núcleos, fascículos e tratos.',
+      en: 'This group includes parts of the spinal cord: central canal, gray matter, nuclei, fasciculi, and tracts.',
     },
     functionText: {
-      pt: 'Conduz vias motoras e sensitivas entre o encéfalo e o corpo e coordena arcos reflexos espinais.',
-      en: 'Relays motor and sensory pathways between the brain and body and coordinates spinal reflex arcs.',
+      pt: 'Em conjunto, a medula espinal conduz informações entre o encéfalo e o corpo e participa de reflexos.',
+      en: 'Together, the spinal cord carries information between the brain and body and takes part in reflexes.',
     },
   },
 };
@@ -802,6 +833,17 @@ const COMMON_VESSEL_MAP = {
   'Inferior vena cava': { pt: 'Veia Cava Inferior', la: 'Vena cava inferior' },
 };
 
+// O modelo muscular também traz tendões, bainhas, fáscias e bolsas, que não são músculos.
+function getMuscularGroup(name) {
+  if (/^tensor fasciae latae/i.test(name)) return 'muscle';
+  if (/bursa/i.test(name)) return 'bursa';
+  if (/sheath/i.test(name)) return 'tendon_sheath';
+  if (/^(superior|inferior) tarsus$|^common tendinous ring$|^trochlea of/i.test(name)) return 'orbit_support';
+  if (/fascia|septum|retinaculum|aponeurosis|arch|ligament|^linea alba$|^iliotibial tract$/i.test(name)) return 'fascia';
+  if (/tendon/i.test(name)) return 'tendon';
+  return 'muscle';
+}
+
 function translateNonSkeletalStructure(baseName, system) {
   const cleanBase =
     baseName.startsWith('(') && baseName.endsWith(')')
@@ -813,9 +855,7 @@ function translateNonSkeletalStructure(baseName, system) {
     const withoutSuffix = cleanBase.replace(/\s+muscles?$/i, '').trim();
     const commonMatch = COMMON_MUSCLE_MAP[withoutSuffix] ?? COMMON_MUSCLE_MAP[cleanBase];
 
-    const isBursa = /bursa/i.test(cleanBase);
-    const isFascia = /fascia|septum|retinaculum|aponeurosis|arch|ligament/i.test(cleanBase);
-    const group = isBursa ? 'bursa' : isFascia ? 'fascia' : 'muscle';
+    const group = getMuscularGroup(cleanBase);
 
     if (commonMatch) {
       return { pt: MUSCLE_NAMES_PT[cleanBase] ?? commonMatch.pt, en: cleanBase, la: commonMatch.la, region, group };
@@ -1044,7 +1084,7 @@ function translateNonSkeletalStructure(baseName, system) {
 
 export function isFasciaOrBursa(name) {
   const n = name ?? '';
-  if (/^septum pellucidum|^septum of/i.test(n)) return false;
+  if (/^septum pellucidum|^septum of|^tensor fasciae latae/i.test(n)) return false;
   return /fascia|retinaculum|septum|aponeurosis|bursa|iliopectineal arch|transverse metatarsal ligament|^pleura$|^greater omentum$|^lesser omentum$|^mesocolon$|^meso-appendix$|^falx cerebri$|^tentorium cerebelli|^spinal dura$/i.test(
     n,
   );
@@ -1124,9 +1164,9 @@ export function resolveDynamicAnatomyEntry(meshName, system = 'skeletal') {
   const ptName = `${ptBase}${sidePt}`;
   const enName = `${sideEn}${pattern?.en ?? baseName}`;
   const laName = laBase ? `${laBase}${sideLa}` : null;
-  const group = pattern?.group ?? (system === 'skeletal' ? 'skull' : 'muscle');
+  const group = pattern?.group ?? null;
   const region = pattern?.region ?? 'trunk';
-  const desc = GROUP_DESCRIPTIONS[group] ?? GROUP_DESCRIPTIONS.skull;
+  const desc = GROUP_DESCRIPTIONS[group] ?? null;
 
   return {
     id: meshName,
@@ -1138,8 +1178,8 @@ export function resolveDynamicAnatomyEntry(meshName, system = 'skeletal') {
       en: enName,
       la: laName,
     },
-    summary: desc.summary,
-    functionText: desc.functionText,
+    summary: desc?.summary ?? null,
+    functionText: desc?.functionText ?? null,
     // O texto descreve o grupo, não a peça: quem o exibe precisa dizer isso.
     summaryScope: 'group',
     connections: [],
