@@ -225,6 +225,7 @@ export function sanitizeContext(contextBody, uiLanguage = 'pt', anatomyLanguage 
     latinName: cleanText(contextBody?.latinName, 140),
     system: cleanText(contextBody?.system, 80),
     region: cleanText(contextBody?.region, 80),
+    summaryScope: contextBody?.summaryScope === 'group' ? 'group' : '',
     summary: cleanText(contextBody?.summary, 400),
     functionText: cleanText(contextBody?.functionText, 400),
     proximalInsertion: cleanText(contextBody?.proximalInsertion, 250),
@@ -337,11 +338,23 @@ export function buildContextBlock(context) {
   if (context.region) {
     lines.push(`${isEn ? 'Region' : 'Região'}: ${context.region}`);
   }
+  const isGroupText = context.summaryScope === 'group';
+  if (isGroupText && (context.summary || context.functionText)) {
+    lines.push(
+      isEn
+        ? 'The group summary and group function below describe the whole group, not this structure. Do not attribute them to it.'
+        : 'A descrição e a função do grupo abaixo valem para o grupo inteiro, não para esta estrutura. Não as atribua a ela.',
+    );
+  }
   if (context.summary) {
-    lines.push(`${isEn ? 'Summary' : 'Descrição'}: ${context.summary}`);
+    const groupLabel = isEn ? 'Group summary' : 'Descrição do grupo';
+    const ownLabel = isEn ? 'Summary' : 'Descrição';
+    lines.push(`${isGroupText ? groupLabel : ownLabel}: ${context.summary}`);
   }
   if (context.functionText) {
-    lines.push(`${isEn ? 'Main function' : 'Função principal'}: ${context.functionText}`);
+    const groupLabel = isEn ? 'Group function' : 'Função do grupo';
+    const ownLabel = isEn ? 'Main function' : 'Função principal';
+    lines.push(`${isGroupText ? groupLabel : ownLabel}: ${context.functionText}`);
   }
   if (context.proximalInsertion) {
     lines.push(

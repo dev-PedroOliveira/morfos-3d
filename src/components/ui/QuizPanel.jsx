@@ -88,7 +88,10 @@ export function QuizPanel({
     richHintParts.length > 0
       ? richHintParts.slice(0, 2).join(' · ')
       : getLocalizedText(target?.summary, uiLanguage);
-  const hintDescription = maskQuizAnswer(rawHintText, target);
+  const isGroupHint = richHintParts.length === 0 && target?.summaryScope === 'group';
+  const maskedHint = maskQuizAnswer(rawHintText, target);
+  const hintDescription =
+    isGroupHint && maskedHint ? `${t.detailAboutGroup}: ${maskedHint}` : maskedHint;
 
   const feedbackText =
     feedback === 'correct'
