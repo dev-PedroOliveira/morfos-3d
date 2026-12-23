@@ -688,32 +688,6 @@ function translatePatternBone(baseName) {
   return null;
 }
 
-function inferRegionFromName(name) {
-  const n = name.toLowerCase();
-  if (
-    /capitis|cervical|colli|temporal|masseter|mandib|maxil|fac|nasal|orbit|auricul|tongue|gloss|pharyn|laryn|hyoid|ocular|orbicularis|zygomatic|frontalis|occipital|platysma|sternocleidomastoid|carotid|jugular/.test(
-      n,
-    )
-  ) {
-    return 'head';
-  }
-  if (
-    /brach|antebrach|deltoid|wrist|hand|palm|carpal|metacarp|pollic|digiti manus|finger of hand|scapula|clavic|subclav|biceps brach|triceps brach|pronator|supinator|ulnar|radial|axillary/.test(
-      n,
-    )
-  ) {
-    return 'upper_limb';
-  }
-  if (
-    /femor|crural|poplite|ankle|foot|plantar|tars|metatars|calcane|talus|patell|tibial|fibular|perone|glute|quadriceps|rectus femoris|vastus|sartorius|gracilis|adductor|gastrocnemius|soleus|saphenous|halluc/.test(
-      n,
-    )
-  ) {
-    return 'lower_limb';
-  }
-  return 'trunk';
-}
-
 const COMMON_MUSCLE_MAP = {
   Diaphragm: { pt: 'Diafragma', la: 'Diaphragma' },
   'Pectoralis major': { pt: 'Músculo Peitoral Maior', la: 'Musculus pectoralis major' },
@@ -850,7 +824,6 @@ function translateNonSkeletalStructure(baseName, system) {
     baseName.startsWith('(') && baseName.endsWith(')')
       ? baseName.slice(1, -1).trim()
       : baseName.trim();
-  const region = inferRegionFromName(cleanBase);
 
   if (system === 'muscular') {
     const withoutSuffix = cleanBase.replace(/\s+muscles?$/i, '').trim();
@@ -863,6 +836,9 @@ function translateNonSkeletalStructure(baseName, system) {
 
     // Sem tradução, mantém o nome em inglês em vez de misturar idiomas
     const pt = MUSCLE_NAMES_PT[cleanBase] ?? commonMatch?.pt ?? cleanBase;
+
+    // Região só da tabela: sem entrada, fica indefinida em vez de cair em "tronco"
+    const region = MUSCLE_LATIN[cleanBase]?.region ?? null;
 
     return { pt, en: cleanBase, la, region, group };
   }
@@ -885,7 +861,7 @@ function translateNonSkeletalStructure(baseName, system) {
 
     const exactVessel = COMMON_VESSEL_MAP[cleanBase];
     if (exactVessel) {
-      return { pt: exactVessel.pt, en: cleanBase, la: exactVessel.la, region, group };
+      return { pt: exactVessel.pt, en: cleanBase, la: exactVessel.la, region: null, group };
     }
 
     let pt = cleanBase
@@ -933,7 +909,7 @@ function translateNonSkeletalStructure(baseName, system) {
       pt = `Veia ${pt.replace(/\s+vein$/i, '').trim()}`;
     }
 
-    return { pt, en: cleanBase, la: null, region, group };
+    return { pt, en: cleanBase, la: null, region: null, group };
   }
 
   if (system === 'nervous') {
@@ -948,8 +924,6 @@ function translateNonSkeletalStructure(baseName, system) {
         group: neuroEntry.group,
       };
     }
-
-    const regionNeuro = /spinal|sympathetic/i.test(cleanNeuro) ? 'trunk' : 'head';
 
     const groupNeuro = /nerve|gangli|root/i.test(cleanNeuro)
       ? 'nerve'
@@ -1032,7 +1006,7 @@ function translateNonSkeletalStructure(baseName, system) {
       pt = `${headWord} ${mods.trim()}${paren ?? ''}`;
     }
 
-    return { pt, en: cleanNeuro, la: null, region: regionNeuro, group: groupNeuro };
+    return { pt, en: cleanNeuro, la: null, region: null, group: groupNeuro };
   }
 
   // Sistema visceral / órgãos e sistema linfoide
@@ -1062,7 +1036,7 @@ function translateNonSkeletalStructure(baseName, system) {
     .replace(/\bleft\b/gi, 'Esquerdo')
     .replace(/\bright\b/gi, 'Direito');
 
-  return { pt: ptOrgan, en: cleanBase, la: null, region, group: 'organ' };
+  return { pt: ptOrgan, en: cleanBase, la: null, region: null, group: 'organ' };
 }
 
 export function isFasciaOrBursa(name) {
@@ -1148,7 +1122,7 @@ export function resolveDynamicAnatomyEntry(meshName, system = 'skeletal') {
   const enName = `${sideEn}${pattern?.en ?? baseName}`;
   const laName = laBase ? `${laBase}${sideLa}` : null;
   const group = pattern?.group ?? null;
-  const region = pattern?.region ?? 'trunk';
+  const region = pattern?.region ?? null;
   const desc = GROUP_DESCRIPTIONS[group] ?? null;
 
   return {
