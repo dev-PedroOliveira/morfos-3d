@@ -5,7 +5,8 @@
  */
 
 const MIN_TERM_LENGTH = 4;
-const MAX_NGRAM_WORDS = 6;
+// Cobre os nomes mais longos do catálogo: um nome cortado viraria link para outra estrutura.
+const MAX_NGRAM_WORDS = 10;
 
 const AMBIGUOUS_SINGLE_TERMS = new Set([
   // PT
@@ -238,6 +239,31 @@ const CATEGORY_PREFIX_TO_SYSTEM = {
   gland: 'organs',
 };
 
+const FUNCTION_WORDS = new Set(
+  (
+    'a o as os um uma e ou de do da dos das em no na nos nas ao aos pelo pela pelos pelas com por para ' +
+    'entre sobre sob que se como quando ate desde seu sua seus suas este esta esse essa ' +
+    'the an and or of in on at to by with from for between over under as is are its this that than'
+  ).split(' '),
+);
+
+// Palavras que podem ficar entre a estrutura e o lado: "do lado esquerdo", "à direita", "on the left"
+const SIDE_CONNECTORS = new Set(['a', 'do', 'no', 'lado', 'on', 'of', 'the']);
+const SIDE_CONJUNCTIONS = new Set(['e', 'ou', 'and', 'or']);
+
+// Adjetivos que, colados a um nome, indicam outra estrutura ("artéria braquial" ≠ "artéria braquial profunda")
+const QUALIFIERS = new Set(
+  (
+    'profundo profunda superficial anterior posterior lateral medial superior inferior ' +
+    'interno interna externo externa intermedio intermedia medio media maior menor longo longa ' +
+    'curto curta comum proprio propria acessorio acessoria recorrente circunflexo circunflexa ' +
+    'maximo minimo deep profunda internal external intermediate middle greater lesser major minor ' +
+    'long short common proper accessory recurrent circumflex'
+  ).split(' '),
+);
+// "medial ao fêmur", "lateral to the tibia": posição, não parte do nome
+const POSITION_WORDS = new Set(['a', 'ao', 'aos', 'as', 'to']);
+
 const EXTRA_STRUCTURE_ALIASES = [
   {
     system: 'skeletal',
@@ -271,6 +297,22 @@ export function detectStructureSide(structure) {
     if (tokens.some((tok) => SIDE_TOKENS_LEFT.has(tok))) return 'left';
     if (tokens.some((tok) => SIDE_TOKENS_RIGHT.has(tok))) return 'right';
   }
+  return null;
+}
+
+function getBodySide(structure) {
+  const suffix = /[._]([lr])$/i.exec(String(structure?.id ?? ''))?.[1]?.toLowerCase();
+  return suffix ? (suffix === 'l' ? 'left' : 'right') : null;
+}
+
+function stripIdSide(id) {
+  return String(id).replace(/[._][lr]$/i, '');
+}
+
+function sideOfToken(token) {
+  if (!token) return null;
+  if (SIDE_TOKENS_LEFT.has(token.norm)) return 'left';
+  if (SIDE_TOKENS_RIGHT.has(token.norm)) return 'right';
   return null;
 }
 
@@ -347,24 +389,11 @@ export function buildAnatomyLinkIndex({
   let maxWords = 1;
 
   const selectedId = selectedStructure?.id ?? null;
-  const selectedSide = detectStructureSide(selectedStructure);
-
-  // Termos da própria estrutura selecionada não devem virar link de estrutura
-  const selfExcludedTerms = new Set();
-  if (selectedStructure?.names) {
-    for (const raw of [
-      selectedStructure.names.pt,
-      selectedStructure.names.en,
-      selectedStructure.names.la,
-    ]) {
-      const norm = normalizeAnatomyText(raw);
-      if (norm) {
-        selfExcludedTerms.add(norm);
-        const base = stripSideTokens(norm);
-        if (base) selfExcludedTerms.add(base);
-      }
-    }
-  }
+  // Só o sufixo do id (.l/.r) é lado do corpo; "Ventrículo Esquerdo" é parte do nome.
+  const contextSide = getBodySide(selectedStructure);
+  // termo sem lado -> Map(estrutura-base -> { system, left, right, midline, ... })
+  const variantMap = new Map();
+  const ambiguousTerms = new Set();
 
   const registerTerm = (normalized, entry, { allowOverride = false } = {}) => {
     const existing = termMap.get(normalized);
@@ -408,6 +437,13 @@ export function buildAnatomyLinkIndex({
 
   // 2. Modo Laboratório: itens do roteiro canônico (ou fallback para specimen.pins)
   if (labSpecimen) {
+    // No Laboratório, a peça ou pin em foco não vira link para outro pin de mesmo nome
+    const labSelfTerms = new Set(
+      [selectedStructure?.names?.pt, selectedStructure?.names?.en, selectedStructure?.names?.la]
+        .map(normalizeAnatomyText)
+        .flatMap((norm) => [norm, stripSideTokens(norm)])
+        .filter(Boolean),
+    );
     const pins =
       Array.isArray(labGuideItems) && labGuideItems.length > 0
         ? labGuideItems
@@ -429,77 +465,104 @@ export function buildAnatomyLinkIndex({
       for (const raw of [pin.names?.pt, pin.names?.en, pin.names?.la]) {
         const norm = normalizeAnatomyText(raw);
         if (!isTermValid(norm)) continue;
-        if (selfExcludedTerms.has(norm)) continue;
+        if (labSelfTerms.has(norm)) continue;
         registerTerm(norm, entry);
       }
     }
     return { termMap, maxWords };
   }
 
-  // 3. Modo Atlas: estruturas do catálogo 3D (com lateralidade inteligente)
+  // 3. Modo Atlas: estruturas do catálogo 3D
+  const registerVariant = (term, baseKey, data, entry, slot) => {
+    if (!isTermValid(term)) return;
+    const wordCount = term.split(' ').length;
+    if (wordCount > maxWords) maxWords = wordCount;
+    let bases = variantMap.get(term);
+    if (!bases) {
+      bases = new Map();
+      variantMap.set(term, bases);
+    }
+    const base = bases.get(baseKey) ?? { ...data };
+    // Um nome completo vale mais que a forma abreviada da mesma estrutura
+    base.abbreviated = Boolean(base.abbreviated && data.abbreviated);
+    if (entry && !base[slot]) base[slot] = entry;
+    bases.set(baseKey, base);
+  };
+
   if (Array.isArray(catalog)) {
     for (const structure of catalog) {
-      if (!structure?.id || structure.id === selectedId || !structure.names) continue;
+      if (!structure?.id || !structure.names) continue;
 
-      const itemSide = detectStructureSide(structure);
-      const sideMatchesSelected = Boolean(selectedSide && itemSide && itemSide === selectedSide);
-      const label = getDisplayLabel(structure.names, displayLanguage);
-
-      const exactEntry = {
+      const { system } = structure;
+      const bodySide = getBodySide(structure);
+      const side = bodySide ?? detectStructureSide(structure);
+      const slot = side ?? 'midline';
+      const entry = {
         kind: 'structure',
         id: structure.id,
-        label,
+        label: getDisplayLabel(structure.names, displayLanguage),
         structure,
+        side,
         priority: 15,
       };
-
-      const baseEntry = {
-        kind: 'structure',
-        id: structure.id,
-        label,
-        structure,
-        // Prefere o mesmo lado da estrutura selecionada ao resolver termos sem lateralidade
-        priority: sideMatchesSelected ? 12 : itemSide === 'right' ? 10 : 9,
-      };
+      const baseKey = `${system}:${
+        side ? stripSideTokens(normalizeAnatomyText(stripIdSide(structure.id))) : structure.id
+      }`;
+      // Lado que faz parte do nome ("Átrio Esquerdo") só vale se estiver escrito no texto
+      const data = { system, needsExplicitSide: Boolean(side && !bodySide), abbreviated: false };
+      const shortData = { ...data, abbreviated: true };
 
       for (const raw of [structure.names.pt, structure.names.en, structure.names.la]) {
         const norm = normalizeAnatomyText(raw);
-        if (isTermValid(norm) && !selfExcludedTerms.has(norm)) {
-          registerTerm(norm, exactEntry);
+        if (!norm) continue;
+        if (isTermValid(norm)) {
+          const existing = termMap.get(norm);
+          if (existing?.kind === 'structure' && existing.id !== structure.id) {
+            ambiguousTerms.add(norm);
+          }
+          registerTerm(norm, entry);
         }
 
         const base = stripSideTokens(norm);
-        if (base && base !== norm && isTermValid(base) && !selfExcludedTerms.has(base)) {
-          registerTerm(base, baseEntry);
-        }
+        registerVariant(base, baseKey, data, entry, slot);
+
+        // "cabeça longa do músculo bíceps braquial" -> "cabeça longa do bíceps braquial"
+        const compact = base.replace(/\b(d[aeo]s?) musculos? /g, '$1 ');
+        if (compact !== base) registerVariant(compact, baseKey, data, entry, slot);
 
         // Nome específico sem prefixo genérico (ex.: "musculo piriforme" -> "piriforme")
-        const withoutPrefix = stripGenericPrefix(base || norm);
-        if (
-          withoutPrefix &&
-          withoutPrefix.length >= 5 &&
-          isTermValid(withoutPrefix) &&
-          !selfExcludedTerms.has(withoutPrefix)
-        ) {
-          registerTerm(withoutPrefix, baseEntry);
+        const withoutPrefix = stripGenericPrefix(base);
+        if (withoutPrefix.length >= 5) {
+          registerVariant(withoutPrefix, baseKey, shortData, entry, slot);
+        }
+
+        // Músculo que o modelo só tem em partes (bíceps, tríceps, trapézio...): o nome inteiro
+        // fica reservado sem link, para não abrir outra estrutura nem uma parte ao acaso.
+        if (system === 'muscular') {
+          const whole =
+            base.match(/ d[aeo]s? musculos? (.+)$/)?.[1] ??
+            base.match(/(?:head|part|belly) of (.+?)(?: muscle)?$/)?.[1];
+          if (whole) {
+            for (const term of [whole, `musculo ${whole}`, `${whole} muscle`]) {
+              registerVariant(term, `whole:${whole}`, { system, whole: true });
+            }
+          }
         }
       }
 
       // Sinônimos anatômicos consagrados (ex.: "osso ilíaco" / "ílio" -> Osso do Quadril)
       const combinedNames = `${structure.names.pt || ''} ${structure.names.en || ''} ${structure.names.la || ''}`;
       for (const aliasDef of EXTRA_STRUCTURE_ALIASES) {
-        if (structure.system === aliasDef.system && aliasDef.match.test(combinedNames)) {
+        if (system === aliasDef.system && aliasDef.match.test(combinedNames)) {
           for (const alias of aliasDef.aliases) {
-            if (isTermValid(alias) && !selfExcludedTerms.has(alias)) {
-              registerTerm(alias, baseEntry);
-            }
+            registerVariant(alias, baseKey, data, entry, slot);
           }
         }
       }
     }
   }
 
-  return { termMap, maxWords };
+  return { termMap, maxWords, variantMap, ambiguousTerms, contextSide };
 }
 
 /**
@@ -523,93 +586,199 @@ function tokenizeWithOffsets(text) {
   return tokens;
 }
 
+const ADJACENT_GAP = /^[\s-]+$/;
+const SIDE_GAP = /^[\s(/-]+$/;
+
+/** Lados escritos junto da estrutura: "escafoide esquerdo", "left femur", "fêmur (direito e esquerdo)". */
+function findWrittenSides(text, tokens, start, end) {
+  const joined = (a, b) =>
+    Boolean(tokens[a] && tokens[b]) && SIDE_GAP.test(text.slice(tokens[a].end, tokens[b].start));
+  const sides = new Set();
+  let consumedEnd = end;
+  let direct = false;
+
+  const collect = (from, step) => {
+    let k = from;
+    sides.add(sideOfToken(tokens[k]));
+    // "direito e esquerdo", "direito/esquerdo"
+    const next = k + step;
+    const link = (a, b) => (step > 0 ? joined(a, b) : joined(b, a));
+    if (!link(k, next)) return;
+    if (sideOfToken(tokens[next])) sides.add(sideOfToken(tokens[next]));
+    else if (
+      SIDE_CONJUNCTIONS.has(tokens[next].norm) &&
+      link(next, next + step) &&
+      sideOfToken(tokens[next + step])
+    ) {
+      sides.add(sideOfToken(tokens[next + step]));
+    }
+  };
+
+  if (joined(start - 1, start) && sideOfToken(tokens[start - 1])) {
+    direct = true;
+    collect(start - 1, -1);
+  }
+
+  let k = end;
+  while (k < end + 4 && joined(k - 1, k) && SIDE_CONNECTORS.has(tokens[k].norm)) k += 1;
+  if (joined(k - 1, k) && sideOfToken(tokens[k])) {
+    if (k === end) {
+      direct = true;
+      if (ADJACENT_GAP.test(text.slice(tokens[k - 1].end, tokens[k].start))) consumedEnd = k + 1;
+    }
+    collect(k, 1);
+  }
+  return { sides, direct, consumedEnd };
+}
+
+/**
+ * Decide o destino do trecho tokens[start, end).
+ * undefined: o trecho não é um termo conhecido (tente um menor).
+ * { entry: null }: é um nome anatômico, mas sem destino seguro; o trecho todo fica sem link.
+ */
+function resolveSpan(text, tokens, start, end, index, lineSides) {
+  const { termMap, variantMap, ambiguousTerms, contextSide } = index;
+  const span = tokens.slice(start, end);
+  const term = span.map((t) => t.norm).join(' ');
+  if (span.length === 1 && AMBIGUOUS_SINGLE_TERMS.has(term)) return undefined;
+
+  const direct = termMap.get(term);
+  if (direct?.kind === 'labPin') return { entry: direct, end };
+
+  // O lado pode já estar dentro do trecho ("fêmur direito"): lê a partir do nome, para ver "e esquerdo"
+  const nameStart = span.length > 1 && sideOfToken(span[0]) ? start + 1 : start;
+  const nameEnd = end - nameStart > 1 && sideOfToken(tokens[end - 1]) ? end - 1 : end;
+  const written = findWrittenSides(text, tokens, nameStart, nameEnd);
+  if (direct?.kind === 'landmark') {
+    const ownerSide = getBodySide(direct.ownerStructure);
+    const conflict = ownerSide && [...written.sides].some((side) => side !== ownerSide);
+    return { entry: conflict ? null : direct, end };
+  }
+
+  const bases = span.some(sideOfToken) ? null : variantMap?.get(term);
+  if (!direct && !bases) return undefined;
+
+  const isAdjacent = (a, b) =>
+    Boolean(tokens[a] && tokens[b]) && ADJACENT_GAP.test(text.slice(tokens[a].end, tokens[b].start));
+  const previous = isAdjacent(start - 1, start) ? tokens[start - 1].norm : null;
+  const next = isAdjacent(end - 1, end) ? tokens[end].norm : null;
+  const afterNext = isAdjacent(end, end + 1) ? tokens[end + 1].norm : null;
+
+  // Prefixo de categoria restringe o sistema ("osso ilíaco" nunca abre o Músculo Ilíaco).
+  // Antes do termo, "os" é o artigo em português, não o latim para osso.
+  const requiredSystem =
+    CATEGORY_PREFIX_TO_SYSTEM[span[0].norm] ??
+    (previous && previous !== 'os' ? CATEGORY_PREFIX_TO_SYSTEM[previous] : null) ??
+    null;
+
+  // O termo é só um pedaço de um nome maior que o catálogo não tem
+  const isFragment =
+    (QUALIFIERS.has(next) && !POSITION_WORDS.has(afterNext)) || QUALIFIERS.has(previous);
+
+  if (direct) {
+    if (requiredSystem && direct.structure.system !== requiredSystem) return undefined;
+    const unsafe =
+      isFragment ||
+      ambiguousTerms?.has(term) ||
+      (direct.side && [...written.sides].some((side) => side !== direct.side));
+    if (unsafe) return { entry: null, end };
+    // Sem lado no nome (estrutura mediana): segue para a checagem de homônimos abaixo
+    if (direct.side) return { entry: direct, end };
+  }
+  if (!bases) return undefined;
+
+  let candidates = [...bases.values()];
+  if (requiredSystem) candidates = candidates.filter((base) => base.system === requiredSystem);
+  if (candidates.length === 0) return undefined;
+  const real = candidates.filter((base) => !base.whole);
+  candidates = candidates.filter(
+    (base) => !base.whole || !real.some((other) => other.system === base.system),
+  );
+
+  const none = { entry: null, end: written.consumedEnd };
+  if (isFragment || candidates.length !== 1 || candidates[0].whole) return none;
+  const [base] = candidates;
+
+  if (base.abbreviated) {
+    // "braquial" sozinho é o músculo; em "fáscia braquial" ou "frontal lobe" é adjetivo de outra coisa
+    const previousIsPartOfName =
+      previous &&
+      !FUNCTION_WORDS.has(previous) &&
+      !CATEGORY_PREFIX_TO_SYSTEM[previous] &&
+      !sideOfToken(tokens[start - 1]);
+    const nextIsNoun =
+      next && AMBIGUOUS_SINGLE_TERMS.has(next) && !FUNCTION_WORDS.has(next) &&
+      CATEGORY_PREFIX_TO_SYSTEM[next] !== base.system;
+    if (previousIsPartOfName || nextIsNoun) return none;
+  }
+
+  if (base.midline) {
+    return written.direct ? none : { entry: base.midline, end };
+  }
+  if (written.sides.size > 1) return none;
+  if (written.sides.size === 1) {
+    const [side] = written.sides;
+    return { entry: base[side] ?? null, end: written.consumedEnd };
+  }
+  // Sem lado junto do nome: usa o do contexto, desde que o texto não fale do outro lado
+  if (base.needsExplicitSide || !contextSide) return none;
+  const opposite = contextSide === 'left' ? 'right' : 'left';
+  if (lineSides.has(opposite)) return none;
+  return { entry: base[contextSide] ?? null, end };
+}
+
 /**
  * Divide um texto plano em segmentos [{ type: 'text', value } | { type: 'entity', value, entry }].
+ * `before` e `after` são o resto da linha: sem eles, "**escafoide** esquerdo" perderia o lado.
  */
-export function linkAnatomyEntities(text, index) {
-  if (!text || !index || !index.termMap || index.termMap.size === 0) {
+export function linkAnatomyEntities(text, index, { before = '', after = '' } = {}) {
+  if (!text || !index?.termMap || (index.termMap.size === 0 && !index.variantMap?.size)) {
     return [{ type: 'text', value: text }];
   }
 
-  const tokens = tokenizeWithOffsets(text);
-  if (tokens.length === 0) {
-    return [{ type: 'text', value: text }];
-  }
-
-  const { termMap, maxWords } = index;
+  const line = `${before}${text}${after}`;
+  const textStart = before.length;
+  const textEnd = textStart + text.length;
+  const tokens = tokenizeWithOffsets(line);
+  const lineSides = new Set(tokens.map(sideOfToken).filter(Boolean));
   const segments = [];
-  let cursor = 0;
+  let cursor = textStart;
   let i = 0;
 
-  while (i < tokens.length) {
-    const maxLen = Math.min(maxWords, tokens.length - i);
-    let matchedEntry = null;
-    let matchedLen = 0;
-
-    for (let len = maxLen; len >= 1; len -= 1) {
-      // Garante que palavras do n-gram não atravessem pontuação forte (.,;:!?()\n)
-      if (len > 1) {
-        let crossesPunctuation = false;
-        for (let k = i; k < i + len - 1; k += 1) {
-          const between = text.slice(tokens[k].end, tokens[k + 1].start);
-          if (!/^[\s-]+$/.test(between)) {
-            crossesPunctuation = true;
-            break;
-          }
-        }
-        if (crossesPunctuation) continue;
-      }
-
-      const candidate = tokens
-        .slice(i, i + len)
-        .map((t) => t.norm)
-        .join(' ');
-      if (len === 1 && AMBIGUOUS_SINGLE_TERMS.has(candidate)) {
-        continue;
-      }
-      const entry = termMap.get(candidate);
-      if (entry) {
-        // Restrição obrigatória por prefixo de categoria (ex.: "osso ilíaco" nunca pode linkar para Músculo Ilíaco)
-        if (entry.kind === 'structure' && entry.structure?.system) {
-          const ownPrefixSystem = CATEGORY_PREFIX_TO_SYSTEM[tokens[i].norm] ?? null;
-          let prevPrefixSystem = null;
-          if (!ownPrefixSystem && i > 0) {
-            const gapBefore = text.slice(tokens[i - 1].end, tokens[i].start);
-            if (/^[\s-]+$/.test(gapBefore)) {
-              prevPrefixSystem = CATEGORY_PREFIX_TO_SYSTEM[tokens[i - 1].norm] ?? null;
-            }
-          }
-          const requiredSystem = ownPrefixSystem ?? prevPrefixSystem;
-          if (requiredSystem && entry.structure.system !== requiredSystem) {
-            continue;
-          }
-        }
-        matchedEntry = entry;
-        matchedLen = len;
-        break;
-      }
+  while (i < tokens.length && tokens[i].start < textEnd) {
+    // Palavras do termo não podem atravessar pontuação
+    let reach = 1;
+    while (
+      reach < index.maxWords &&
+      i + reach < tokens.length &&
+      ADJACENT_GAP.test(line.slice(tokens[i + reach - 1].end, tokens[i + reach].start))
+    ) {
+      reach += 1;
     }
 
-    if (matchedEntry) {
-      const start = tokens[i].start;
-      const end = tokens[i + matchedLen - 1].end;
-      if (start > cursor) {
-        segments.push({ type: 'text', value: text.slice(cursor, start) });
-      }
-      segments.push({
-        type: 'entity',
-        value: text.slice(start, end),
-        entry: matchedEntry,
-      });
-      cursor = end;
-      i += matchedLen;
-    } else {
+    let result;
+    for (let len = reach; len >= 1 && !result; len -= 1) {
+      result = resolveSpan(line, tokens, i, i + len, index, lineSides);
+    }
+
+    if (!result) {
       i += 1;
+      continue;
     }
+
+    const { start } = tokens[i];
+    if (result.entry && start >= textStart) {
+      // Se o nome continua em outro trecho formatado, o link fica na parte deste
+      const end = Math.min(tokens[result.end - 1].end, textEnd);
+      if (start > cursor) segments.push({ type: 'text', value: line.slice(cursor, start) });
+      segments.push({ type: 'entity', value: line.slice(start, end), entry: result.entry });
+      cursor = end;
+    }
+    i = result.end;
   }
 
-  if (cursor < text.length) {
-    segments.push({ type: 'text', value: text.slice(cursor) });
+  if (cursor < textEnd) {
+    segments.push({ type: 'text', value: line.slice(cursor, textEnd) });
   }
 
   return segments;
