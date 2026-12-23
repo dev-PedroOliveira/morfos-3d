@@ -428,7 +428,7 @@ export function LabViewer({
     <>
       {/* Painel esquerdo retrátil: Roteiro da peça */}
       {isCollapsed ? (
-        <div className="pointer-events-auto fixed left-3 top-[4.5rem] z-20 flex flex-wrap items-center gap-1.5 sm:left-4">
+        <div className="pointer-events-auto fixed left-3 top-[4.5rem] z-20 flex flex-wrap items-center gap-1.5 max-md:peer-data-[search-open=true]/topbar:invisible sm:left-4">
           <button
             type="button"
             onClick={onBackToCatalog}

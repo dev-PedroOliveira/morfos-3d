@@ -229,7 +229,7 @@ export function TopBar({
             setFocused(true);
             setLangMenuOpen(false);
           }}
-          onBlur={() => setTimeout(() => setFocused(false), 160)}
+          onBlur={() => setFocused(false)}
           onChange={(e) => {
             setQuery(e.target.value);
             setActiveIndex(0);
@@ -355,7 +355,10 @@ export function TopBar({
   );
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-col gap-1.5 px-3 pb-1 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-4 sm:pt-2.5">
+    <header
+      data-search-open={showSearch && mobileSearchOpen}
+      className="peer/topbar pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-col gap-1.5 px-3 pb-1 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-4 sm:pt-2.5"
+    >
       {/* Linha 1: Alternância Corpo Inteiro / Laboratório + Busca (desktop) + Idioma + Info */}
       <div className="flex flex-nowrap items-center justify-between gap-1.5 md:grid md:grid-cols-[max-content_minmax(0,26rem)_max-content] md:items-center md:justify-between md:gap-2 lg:grid-cols-[1fr_minmax(0,26rem)_1fr]">
         <div className="flex min-w-0 items-center justify-start">{modeSwitcher}</div>

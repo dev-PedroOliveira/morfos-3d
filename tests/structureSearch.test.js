@@ -173,6 +173,19 @@ test('incluir o Laboratório não muda o primeiro resultado do Corpo Inteiro', (
   }
 });
 
+test('palavra de categoria sozinha abre em peça da categoria', () => {
+  for (const [query, system] of [['musculo', 'muscular'], ['músculos', 'muscular'], ['arteria', 'vascular']]) {
+    const [first] = searchStructures(labIndex, query).results;
+    assert.equal(first.item.system, system, query);
+    assert.equal(first.specimen, null, query);
+  }
+});
+
+test('trecho entre parênteses não conta como começo do nome', () => {
+  assert.equal(searchStructures(labIndex, 'utero').results[0].pin?.id, 'sec:femrep:uterine-fundus');
+  assert.equal(baseId(searchStructures(labIndex, 'ciatico').results[0].item.id), 'Sciatic nerve');
+});
+
 test('distância de edição conta letras trocadas como um erro', () => {
   assert.equal(editDistance('femru', 'femur'), 1);
   assert.equal(editDistance('rim', 'rim'), 0);

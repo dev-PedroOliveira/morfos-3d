@@ -193,10 +193,10 @@ function nameFields(name) {
     variants.add(name.replace(/\([^)]*\)/g, ' '));
     inside.forEach((part) => variants.add(part));
   }
+  // `partial`: o trecho entre parênteses é complemento, não o começo do nome
   return [...variants]
-    .map(tokenize)
-    .filter((tokens) => tokens.length > 0)
-    .map(makeField);
+    .map((variant) => ({ ...makeField(tokenize(variant)), partial: inside.includes(variant) }))
+    .filter((field) => field.tokens.length > 0);
 }
 
 const baseIdOf = (id) => id.replace(/\.[lr]$/, '');
@@ -345,8 +345,9 @@ function scoreField(field, entry, query) {
   let score;
   if (field.core.length === query.core.length && query.core.every((token, i) => token === field.core[i])) {
     score = TIER.exact;
-  } else if (startsWithTokens(field.core, query.core)) score = TIER.start;
-  else score = lowest === 3 ? TIER.word : lowest === 2 ? TIER.prefix : TIER.infix;
+  } else if (!query.onlyGeneric && !field.partial && startsWithTokens(field.core, query.core)) {
+    score = TIER.start;
+  } else score = lowest === 3 ? TIER.word : lowest === 2 ? TIER.prefix : TIER.infix;
 
   score -= Math.min(Math.max(field.core.length - query.core.length, 0), 8);
   if (field.alias) score -= field.order * 0.1;
@@ -357,6 +358,8 @@ function rank(index, tokens) {
   const query = {
     tokens,
     core: coreOf(tokens),
+    // "musculo" sozinho pede a categoria, não nomes que começam assim ("Musculofrênica")
+    onlyGeneric: tokens.every((token) => GENERIC.has(token)),
     onlyLoose: tokens.every((token) => LOOSE_WORDS.has(token)),
     wantsSecondary: tokens.some((token) => SECONDARY.has(token)),
   };
