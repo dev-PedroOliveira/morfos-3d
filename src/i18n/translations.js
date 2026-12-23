@@ -358,6 +358,19 @@ export const translations = {
     stageLoadError: 'Não foi possível carregar: {layer}.',
     stageRetry: 'Tentar de novo',
     stageRetrying: 'Tentando…',
+    failureLoadTitle: (name) => `Não foi possível abrir: ${name}`,
+    failureLoadMessage:
+      'Confira a conexão e tente de novo. Se o app acabou de ser atualizado, recarregue a página para usar a versão nova.',
+    failurePanelTitle: (name) => `${name}: algo deu errado`,
+    failurePanelMessage: 'O resto do app continua funcionando. Tente de novo ou recarregue a página.',
+    failureAppTitle: 'O app encontrou um erro',
+    failureAppMessage: 'Tente de novo. Se continuar assim, recarregue a página.',
+    failureReload: 'Recarregar página',
+    failureClose: 'Fechar aviso',
+    failureStage: 'Modelo 3D',
+    webglMissingTitle: 'Este navegador não consegue mostrar o modelo 3D',
+    webglMissingMessage:
+      'O Morfos 3D precisa do WebGL 2, que está desligado ou indisponível aqui. Ative a aceleração de hardware nas configurações do navegador, atualize-o ou abra o app em outro navegador ou aparelho.',
   },
   en: {
     appTitle: 'Morfos 3D',
@@ -715,5 +728,18 @@ export const translations = {
     stageLoadError: 'Could not load: {layer}.',
     stageRetry: 'Try again',
     stageRetrying: 'Trying…',
+    failureLoadTitle: (name) => `Could not open: ${name}`,
+    failureLoadMessage:
+      'Check your connection and try again. If the app was just updated, reload the page to use the new version.',
+    failurePanelTitle: (name) => `${name}: something went wrong`,
+    failurePanelMessage: 'The rest of the app still works. Try again or reload the page.',
+    failureAppTitle: 'The app ran into an error',
+    failureAppMessage: 'Try again. If it keeps happening, reload the page.',
+    failureReload: 'Reload page',
+    failureClose: 'Dismiss message',
+    failureStage: '3D model',
+    webglMissingTitle: 'This browser cannot show the 3D model',
+    webglMissingMessage:
+      'Morfos 3D needs WebGL 2, which is turned off or unavailable here. Turn on hardware acceleration in your browser settings, update the browser, or open the app in another browser or device.',
   },
 };

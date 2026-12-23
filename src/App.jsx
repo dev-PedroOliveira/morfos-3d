@@ -1,31 +1,15 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { AnatomyCanvas } from './components/three/AnatomyCanvas';
 import { CameraBar } from './components/ui/CameraBar';
 import { CutPlanePanel } from './components/ui/CutPlanePanel';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
+import { lazyPanel } from './components/ui/lazyPanel';
 import { MobileBottomDock } from './components/ui/MobileBottomDock';
 import { StudyDock } from './components/ui/StudyDock';
 import { StructureDetailsPanel } from './components/ui/StructureDetailsPanel';
 import { StudyActions } from './components/ui/StudyActions';
 import { TopBar } from './components/ui/TopBar';
 
-const AiTutorPanel = lazy(() =>
-  import('./components/ui/AiTutorPanel').then((m) => ({ default: m.AiTutorPanel })),
-);
-const InfoModal = lazy(() =>
-  import('./components/ui/InfoModal').then((m) => ({ default: m.InfoModal })),
-);
-const LabCatalog = lazy(() =>
-  import('./components/ui/LabCatalog').then((m) => ({ default: m.LabCatalog })),
-);
-const LabCalibrationBar = lazy(() =>
-  import('./components/ui/LabCalibrationBar').then((m) => ({ default: m.LabCalibrationBar })),
-);
-const LabViewer = lazy(() =>
-  import('./components/ui/LabViewer').then((m) => ({ default: m.LabViewer })),
-);
-const QuizPanel = lazy(() =>
-  import('./components/ui/QuizPanel').then((m) => ({ default: m.QuizPanel })),
-);
 import { getLandmarksForStructure } from './data/boneLandmarks';
 import {
   getLabSpecimenById,
@@ -86,6 +70,16 @@ import {
   toCanonicalPinCoords,
 } from './utils/labCalibration';
 import { isOrganPartInSubsystem } from './utils/organSubsystems';
+
+const AiTutorPanel = lazyPanel(() => import('./components/ui/AiTutorPanel'), 'AiTutorPanel', { nameKey: 'aiTutorButton' });
+const InfoModal = lazyPanel(() => import('./components/ui/InfoModal'), 'InfoModal', { nameKey: 'infoModalTitle' });
+const LabCatalog = lazyPanel(() => import('./components/ui/LabCatalog'), 'LabCatalog', { nameKey: 'modeLab' });
+const LabCalibrationBar = lazyPanel(() => import('./components/ui/LabCalibrationBar'), 'LabCalibrationBar', { nameKey: 'modeLab' });
+const LabViewer = lazyPanel(() => import('./components/ui/LabViewer'), 'LabViewer', {
+  nameKey: 'modeLab',
+  closeProp: 'onBackToCatalog',
+});
+const QuizPanel = lazyPanel(() => import('./components/ui/QuizPanel'), 'QuizPanel', { nameKey: 'quizButton' });
 
 const INITIAL_SELECTION = { ids: [], activeId: null };
 const EMPTY_CATALOG = {};
@@ -2211,62 +2205,62 @@ export function App() {
       )}
 
       {isLabCatalogView && (
-        <Suspense fallback={null}>
-          <LabCatalog
-            specimens={LAB_SPECIMENS}
-            uiLanguage={uiLanguage}
-            anatomyLanguage={anatomyLanguage}
-            onOpenSpecimen={handleOpenLabSpecimen}
-          />
-        </Suspense>
+        <LabCatalog
+          specimens={LAB_SPECIMENS}
+          uiLanguage={uiLanguage}
+          anatomyLanguage={anatomyLanguage}
+          onOpenSpecimen={handleOpenLabSpecimen}
+        />
       )}
 
-      <AnatomyCanvas
-        appMode={appMode}
-        layers={layers}
-        activatedSystems={activatedSystems}
-        showFascia={showFascia}
-        activeOrganSubsystem={activeOrganSubsystem}
-        showLandmarks={showLandmarks}
-        landmarks={activeLandmarks}
-        activeLandmarkId={activeLandmarkId}
-        selectedId={selectedId}
-        selectedIds={selectedIds}
-        structurePanelOpen={studyDockOpen}
-        isolatedIds={isolatedIds}
-        uiLanguage={uiLanguage}
-        anatomyLanguage={anatomyLanguage}
-        showLatinSubtitle={showLatinSubtitle}
-        availableGlbs={availableGlbs}
-        catalogById={catalogById}
-        cameraCommand={cameraCommand}
-        quizHighlightId={quizHighlightId ?? quizBrowseId}
-        quizHighlightTone={quizHighlightId ? quizHighlightTone : 'target'}
-        hiddenIds={hiddenIds}
-        explodeMode={explodeMode}
-        explodeSystem={explodeSystem}
-        explodeIntensity={explodeIntensity}
-        layerExplodeOffsets={layerExplodeOffsets}
-        detachedOffsetsById={detachedOffsetsById}
-        cutState={cutState}
-        clipSelectedOnly={clipSelectedOnly}
-        clipTargetIds={cutFocusIds}
-        cutFocusBounds={cutFocusBounds}
-        activeSectionPiece={activeLabSpecimen}
-        sectionGuideItems={sectionPreviewGuideItems}
-        sectionActiveGroupId={effectiveLabActiveGroupId}
-        sectionPinVisibilityMode={labPinVisibilityMode}
-        hideSectionPinNames={false}
-        revealedSectionPinIds={null}
-        sectionGridMode={sectionGridMode}
-        sectionCalibrateMode={labCalibrateMode}
-        onSectionCalibrateCapture={handleLabCalibrateCapture}
-        onSelect={handleCanvasSelect}
-        onSelectSectionStructure={handleSelectLabPin}
-        onSelectLandmark={handleSelectLandmark}
-        onCatalogDiscovered={handleCatalogDiscovered}
-        viewportInsets={quizInsets}
-      />
+      <ErrorBoundary name={t.failureStage} uiLanguage={uiLanguage}>
+        <AnatomyCanvas
+          appMode={appMode}
+          layers={layers}
+          activatedSystems={activatedSystems}
+          showFascia={showFascia}
+          activeOrganSubsystem={activeOrganSubsystem}
+          showLandmarks={showLandmarks}
+          landmarks={activeLandmarks}
+          activeLandmarkId={activeLandmarkId}
+          selectedId={selectedId}
+          selectedIds={selectedIds}
+          structurePanelOpen={studyDockOpen}
+          isolatedIds={isolatedIds}
+          uiLanguage={uiLanguage}
+          anatomyLanguage={anatomyLanguage}
+          showLatinSubtitle={showLatinSubtitle}
+          availableGlbs={availableGlbs}
+          catalogById={catalogById}
+          cameraCommand={cameraCommand}
+          quizHighlightId={quizHighlightId ?? quizBrowseId}
+          quizHighlightTone={quizHighlightId ? quizHighlightTone : 'target'}
+          hiddenIds={hiddenIds}
+          explodeMode={explodeMode}
+          explodeSystem={explodeSystem}
+          explodeIntensity={explodeIntensity}
+          layerExplodeOffsets={layerExplodeOffsets}
+          detachedOffsetsById={detachedOffsetsById}
+          cutState={cutState}
+          clipSelectedOnly={clipSelectedOnly}
+          clipTargetIds={cutFocusIds}
+          cutFocusBounds={cutFocusBounds}
+          activeSectionPiece={activeLabSpecimen}
+          sectionGuideItems={sectionPreviewGuideItems}
+          sectionActiveGroupId={effectiveLabActiveGroupId}
+          sectionPinVisibilityMode={labPinVisibilityMode}
+          hideSectionPinNames={false}
+          revealedSectionPinIds={null}
+          sectionGridMode={sectionGridMode}
+          sectionCalibrateMode={labCalibrateMode}
+          onSectionCalibrateCapture={handleLabCalibrateCapture}
+          onSelect={handleCanvasSelect}
+          onSelectSectionStructure={handleSelectLabPin}
+          onSelectLandmark={handleSelectLandmark}
+          onCatalogDiscovered={handleCatalogDiscovered}
+          viewportInsets={quizInsets}
+        />
+      </ErrorBoundary>
 
       {!cleanCaptureMode && appMode === 'whole_body' && (
         <CameraBar
@@ -2315,41 +2309,37 @@ export function App() {
       )}
 
       {activeLabSpecimen && !cleanCaptureMode && (
-        <Suspense fallback={null}>
-          <LabViewer
-            specimen={activeLabSpecimen}
-            guide={activeLabGuide}
-            uiLanguage={uiLanguage}
-            anatomyLanguage={anatomyLanguage}
-            selectedId={selectedId}
-            tutorOpen={tutorOpen}
-            activeGroupId={effectiveLabActiveGroupId}
-            pinVisibilityMode={labPinVisibilityMode}
-            onChangeActiveGroup={setLabActiveGroupId}
-            onChangePinVisibilityMode={setLabPinVisibilityMode}
-            onBackToCatalog={handleBackToLabCatalog}
-            onSelectPin={handleSelectLabPin}
-            onCloseSelection={handleCloseLabSelection}
-            onOpenTutor={handleOpenLabTutor}
-            onResetCamera={handleResetLabCamera}
-          />
-        </Suspense>
+        <LabViewer
+          specimen={activeLabSpecimen}
+          guide={activeLabGuide}
+          uiLanguage={uiLanguage}
+          anatomyLanguage={anatomyLanguage}
+          selectedId={selectedId}
+          tutorOpen={tutorOpen}
+          activeGroupId={effectiveLabActiveGroupId}
+          pinVisibilityMode={labPinVisibilityMode}
+          onChangeActiveGroup={setLabActiveGroupId}
+          onChangePinVisibilityMode={setLabPinVisibilityMode}
+          onBackToCatalog={handleBackToLabCatalog}
+          onSelectPin={handleSelectLabPin}
+          onCloseSelection={handleCloseLabSelection}
+          onOpenTutor={handleOpenLabTutor}
+          onResetCamera={handleResetLabCamera}
+        />
       )}
 
       {labCalibrateMode && activeLabSpecimen && !cleanCaptureMode && (
-        <Suspense fallback={null}>
-          <LabCalibrationBar
-            specimenId={activeLabSpecimen.id}
-            items={activeLabGuideItems}
-            selectedId={selectedId}
-            anatomyLanguage={anatomyLanguage}
-            captures={labCalibrationCaptures}
-            warning={labCalibrationWarning}
-            onDismissWarning={dismissLabCalibrationWarning}
-            getCanonicalPins={(id) => getLabSpecimenById(id)?.pins ?? []}
-            onUndo={handleLabCalibrateUndo}
-          />
-        </Suspense>
+        <LabCalibrationBar
+          specimenId={activeLabSpecimen.id}
+          items={activeLabGuideItems}
+          selectedId={selectedId}
+          anatomyLanguage={anatomyLanguage}
+          captures={labCalibrationCaptures}
+          warning={labCalibrationWarning}
+          onDismissWarning={dismissLabCalibrationWarning}
+          getCanonicalPins={(id) => getLabSpecimenById(id)?.pins ?? []}
+          onUndo={handleLabCalibrateUndo}
+        />
       )}
 
       {!cleanCaptureMode && appMode === 'whole_body' && (
@@ -2405,27 +2395,25 @@ export function App() {
         )}
 
       {tutorMounted && !isLabCatalogView && !cleanCaptureMode && (
-        <Suspense fallback={null}>
-          <AiTutorPanel
-            key={activeLabSpecimen ? `lab:${activeLabSpecimen.id}` : 'atlas'}
-            uiLanguage={uiLanguage}
-            anatomyLanguage={anatomyLanguage}
-            structure={tutorStructure}
-            selectionSource={selectionMeta.source}
-            selectionSeq={selectionMeta.seq}
-            contextExtras={tutorContextExtras}
-            catalog={allCatalog}
-            labSpecimen={activeLabSpecimen}
-            labGuideItems={activeLabGuideItems}
-            onFocusLandmark={handleTutorFocusLandmark}
-            onFocusStructure={handleTutorFocusStructure}
-            onFocusLabPin={handleTutorFocusLabPin}
-            blocked={tutorBlocked}
-            blockedReason={tutorBlockedReason}
-            open={tutorOpen}
-            onClose={() => setTutorOpen(false)}
-          />
-        </Suspense>
+        <AiTutorPanel
+          key={activeLabSpecimen ? `lab:${activeLabSpecimen.id}` : 'atlas'}
+          uiLanguage={uiLanguage}
+          anatomyLanguage={anatomyLanguage}
+          structure={tutorStructure}
+          selectionSource={selectionMeta.source}
+          selectionSeq={selectionMeta.seq}
+          contextExtras={tutorContextExtras}
+          catalog={allCatalog}
+          labSpecimen={activeLabSpecimen}
+          labGuideItems={activeLabGuideItems}
+          onFocusLandmark={handleTutorFocusLandmark}
+          onFocusStructure={handleTutorFocusStructure}
+          onFocusLabPin={handleTutorFocusLabPin}
+          blocked={tutorBlocked}
+          blockedReason={tutorBlockedReason}
+          open={tutorOpen}
+          onClose={() => setTutorOpen(false)}
+        />
       )}
 
       {appMode === 'whole_body' && !cleanCaptureMode && (
@@ -2467,6 +2455,12 @@ export function App() {
           onClose={() => setStudyDockOpen(false)}
           structureContent={
             selectedStructure ? (
+              <ErrorBoundary
+                key={selectedStructure.id}
+                name={t.studyStructureTab}
+                uiLanguage={uiLanguage}
+                inline
+              >
               <StructureDetailsPanel
               uiLanguage={uiLanguage}
               anatomyLanguage={anatomyLanguage}
@@ -2503,6 +2497,7 @@ export function App() {
               onFocusExploded={handleFocusExploded}
               onShowWholeModel={handleShowWholeModel}
               />
+              </ErrorBoundary>
             ) : (
               <div className="p-4 text-sm text-zinc-300">
                 {t.studySelectStructureHint}
@@ -2513,56 +2508,52 @@ export function App() {
       )}
 
       {appMode === 'whole_body' && quizStatus !== 'idle' && quizStatus !== 'review' && (
-        <Suspense fallback={null}>
-          <QuizPanel
-            uiLanguage={uiLanguage}
-            anatomyLanguage={anatomyLanguage}
-            status={quizStatus}
-            minimized={quizMinimized}
-            config={quizConfig}
-            availableCounts={quizAvailableCounts}
-            regionCounts={quizRegionCounts}
-            availableCount={quizCandidates.length}
-            identifyAvailable={canIdentify(quizCandidates, anatomyLanguage, uiLanguage)}
-            target={quizTarget}
-            score={quizScore}
-            round={quizIndex + 1}
-            total={quizQueue.length}
-            feedback={quizFeedback}
-            wrongStructure={quizWrongStructure}
-            hintStep={quizHintStep}
-            questionPoints={quizQuestionPoints}
-            answered={quizAnswered}
-            choices={quizVisibleChoices}
-            correctCount={quizCorrectCount}
-            reviewItems={quizReviewItems}
-            hasProgress={quizHasProgress}
-            onSetSystem={handleSetQuizSystem}
-            onSetRegion={handleSetQuizRegion}
-            onSetQuestionCount={handleSetQuizQuestionCount}
-            onSetMode={handleSetQuizMode}
-            onStart={() => handleStartQuiz(quizConfig)}
-            onHint={handleQuizHint}
-            onChoice={handleQuizChoice}
-            onSkip={handleSkipQuizQuestion}
-            onNext={handleNextQuizQuestion}
-            onRestart={() => handleStartQuiz(quizConfig)}
-            onClose={handleCloseQuiz}
-            onMinimize={() => setQuizMinimized(true)}
-            onExpand={() => setQuizMinimized(false)}
-            onReview={handleReviewStructure}
-            onInsetsChange={setQuizInsets}
-            pickerStructures={quizPickerStructures}
-            onBrowse={handleQuizBrowse}
-            onPick={handleCanvasSelect}
-          />
-        </Suspense>
+        <QuizPanel
+          uiLanguage={uiLanguage}
+          anatomyLanguage={anatomyLanguage}
+          status={quizStatus}
+          minimized={quizMinimized}
+          config={quizConfig}
+          availableCounts={quizAvailableCounts}
+          regionCounts={quizRegionCounts}
+          availableCount={quizCandidates.length}
+          identifyAvailable={canIdentify(quizCandidates, anatomyLanguage, uiLanguage)}
+          target={quizTarget}
+          score={quizScore}
+          round={quizIndex + 1}
+          total={quizQueue.length}
+          feedback={quizFeedback}
+          wrongStructure={quizWrongStructure}
+          hintStep={quizHintStep}
+          questionPoints={quizQuestionPoints}
+          answered={quizAnswered}
+          choices={quizVisibleChoices}
+          correctCount={quizCorrectCount}
+          reviewItems={quizReviewItems}
+          hasProgress={quizHasProgress}
+          onSetSystem={handleSetQuizSystem}
+          onSetRegion={handleSetQuizRegion}
+          onSetQuestionCount={handleSetQuizQuestionCount}
+          onSetMode={handleSetQuizMode}
+          onStart={() => handleStartQuiz(quizConfig)}
+          onHint={handleQuizHint}
+          onChoice={handleQuizChoice}
+          onSkip={handleSkipQuizQuestion}
+          onNext={handleNextQuizQuestion}
+          onRestart={() => handleStartQuiz(quizConfig)}
+          onClose={handleCloseQuiz}
+          onMinimize={() => setQuizMinimized(true)}
+          onExpand={() => setQuizMinimized(false)}
+          onReview={handleReviewStructure}
+          onInsetsChange={setQuizInsets}
+          pickerStructures={quizPickerStructures}
+          onBrowse={handleQuizBrowse}
+          onPick={handleCanvasSelect}
+        />
       )}
 
       {infoOpen && (
-        <Suspense fallback={null}>
-          <InfoModal open={infoOpen} uiLanguage={uiLanguage} onClose={() => setInfoOpen(false)} />
-        </Suspense>
+        <InfoModal open={infoOpen} uiLanguage={uiLanguage} onClose={() => setInfoOpen(false)} />
       )}
     </main>
   );
