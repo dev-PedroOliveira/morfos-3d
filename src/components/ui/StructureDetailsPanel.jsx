@@ -84,13 +84,14 @@ export function StructureDetailsPanel({
   const relatedItems = (structure.connections ?? []).map((id) => catalogById[id]).filter(Boolean);
   const primaryName = getAnatomyName(structure, anatomyLanguage);
   const showLatin =
-    showLatinSubtitle && anatomyLanguage !== 'la' && structure.names.la !== primaryName;
+    showLatinSubtitle && anatomyLanguage !== 'la' &&
+    Boolean(structure.names.la) && structure.names.la !== primaryName;
   const hasMultipleSelected = selectedStructures.length >= 2;
   const rawGroupText = getLocalizedText(structure.group, uiLanguage);
   const groupText =
     typeof structure.group === 'string' && t.organSubsystems?.[structure.group]
       ? t.organSubsystems[structure.group]
-      : typeof rawGroupText === 'string' && /^[a-z0-9]+_[a-z0-9_]+$/i.test(rawGroupText.trim())
+      : typeof rawGroupText === 'string' && /^[a-z0-9_]+$/.test(rawGroupText.trim())
         ? ''
         : rawGroupText;
 
@@ -140,6 +141,9 @@ export function StructureDetailsPanel({
       hasVascularInnervation ||
       hasClinical,
   );
+
+  const isGroupSummary = structure.summaryScope === 'group';
+  const showNoOwnEntry = isGroupSummary && !detailLoading && !hasRichDetails;
 
   const availableSectionIds = [];
   if (hasInsertionsActions) availableSectionIds.push('insertions_actions');
@@ -412,6 +416,11 @@ export function StructureDetailsPanel({
           {/* Bloco-destaque único: Resumo / Função principal (âncora visual imediata) */}
           {(summaryText || showFunctionInHighlight) && (
             <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+              {isGroupSummary && (
+                <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                  {t.detailAboutGroup}
+                </p>
+              )}
               {summaryText && (
                 <p className="text-xs font-medium leading-snug text-zinc-100">{summaryText}</p>
               )}
@@ -425,6 +434,10 @@ export function StructureDetailsPanel({
                 </p>
               )}
             </div>
+          )}
+
+          {showNoOwnEntry && (
+            <p className="px-0.5 text-[11px] leading-snug text-zinc-500">{t.detailNoOwnEntry}</p>
           )}
 
           {/* Skeleton discreto enquanto blocos sob demanda carregam */}
