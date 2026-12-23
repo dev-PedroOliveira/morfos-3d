@@ -1412,6 +1412,13 @@ export function App() {
       setCutPanelOpen(false);
       setLayersPanelOpen(false);
       setActiveLabSpecimenId(null);
+      // Toda peça sorteada precisa estar no palco: nada oculto, nem fora da camada ou do filtro
+      setNoticeText(hiddenStructures.length > 0 ? t.quizHiddenRestored : null);
+      setHiddenIds([]);
+      setUndoNotice(null);
+      setActivatedSystems((prev) => (prev[config.system] ? prev : { ...prev, [config.system]: true }));
+      setLayers((prev) => setLayerVisible(prev, config.system, true));
+      setActiveOrganSubsystem('all');
       setQuizStatus('active');
       setSelectedId(null);
       setActiveLandmarkId(null);
@@ -1419,7 +1426,16 @@ export function App() {
         focusCamera(queue[0]);
       }
     },
-    [allCatalog, anatomyLanguage, focusCamera, quizConfig, showFascia, uiLanguage],
+    [
+      allCatalog,
+      anatomyLanguage,
+      focusCamera,
+      hiddenStructures.length,
+      quizConfig,
+      showFascia,
+      t,
+      uiLanguage,
+    ],
   );
 
   const handleOpenQuizConfig = useCallback(() => {
