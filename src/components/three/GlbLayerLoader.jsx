@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import {
   createHighlightedAnatomyClone,
   getPooledAnatomyMaterial,
+  isLightMaterial,
   setMaterialClipActive,
 } from '../../utils/anatomyMaterials';
 import { isPosteriorStructure } from '../../utils/camera';
@@ -14,6 +15,7 @@ import { isOrganPartInSubsystem } from '../../utils/organSubsystems';
 import { isFasciaOrBursa, resolveDynamicAnatomyEntry } from '../../utils/zAnatomyCatalog';
 import { pickAnatomyTarget } from '../../utils/pickTarget';
 import { disposeMaterialPool } from '../../utils/webglLifecycle';
+import { getOutlinedMeshes, registerAnatomyLayer } from './anatomyLayers';
 import { sharedGltfCache } from './gltfCache';
 import { EXPLODE_FRAME_PRIORITY, explodeWrapperName } from './useExplodeFollow';
 
@@ -21,6 +23,8 @@ const NOOP_RAYCAST = () => {};
 const DEFAULT_RAYCAST = THREE.Mesh.prototype.raycast;
 const EMPTY_CLIPPING_PLANES = [];
 const ZERO_VEC = new THREE.Vector3();
+const EMPTY_IDS = [];
+const OUTLINED_TONES = new Set(['selected', 'target', 'correct', 'wrong']);
 
 const CROSSFADE_DURATION_SEC = 0.18;
 const SCALE_FROM = 0.985;
@@ -59,6 +63,14 @@ function resolvePartId(object, sceneRoot) {
     current = current.parent;
   }
   return null;
+}
+
+/** Material da maior malha da peça: é o que se vê primeiro nela. */
+function getMainMaterial(meshes) {
+  const size = (mesh) => mesh.geometry.attributes.position?.count ?? 0;
+  const main = meshes.reduce((best, mesh) => (size(mesh) > size(best) ? mesh : best));
+  const material = main.userData.pooledMaterial;
+  return Array.isArray(material) ? material[0] : material;
 }
 
 function applyMaterialOpacity(mat, opacity) {
@@ -106,6 +118,8 @@ function GlbScene({
   clipPlane,
   clipSelectedOnly = false,
   clipTargetIds = null,
+  ghostIds = EMPTY_IDS,
+  naturalSelectionColor = false,
   onSelect,
   onCatalogDiscovered,
 }) {
@@ -265,6 +279,15 @@ function GlbScene({
     };
   }, [materialPool]);
 
+  useEffect(
+    () =>
+      registerAnatomyLayer(system, {
+        meshesByPartId,
+        isActive: () => active && layer.visible && fadeRef.current.target > 0,
+      }),
+    [active, layer.visible, meshesByPartId, system],
+  );
+
   useEffect(() => {
     onCatalogDiscovered?.(system, discoveredStructures);
   }, [discoveredStructures, onCatalogDiscovered, system]);
@@ -284,9 +307,14 @@ function GlbScene({
       for (const mesh of prevSelectedMeshesRef.current) {
         const currentMat = mesh.material;
         if (Array.isArray(currentMat)) {
-          currentMat.forEach((m) => applyMaterialOpacity(m, fadeMultiplier));
+          currentMat.forEach((m) =>
+            applyMaterialOpacity(m, fadeMultiplier * (m.userData.toneOpacity ?? 1)),
+          );
         } else if (currentMat) {
-          applyMaterialOpacity(currentMat, fadeMultiplier);
+          applyMaterialOpacity(
+            currentMat,
+            fadeMultiplier * (currentMat.userData.toneOpacity ?? 1),
+          );
         }
       }
     },
@@ -567,6 +595,7 @@ function GlbScene({
         const currentMat = mesh.material;
         const pooledMat = mesh.userData.pooledMaterial;
         delete mesh.userData.highlightPartId;
+        getOutlinedMeshes().delete(mesh);
         if (pooledMat && currentMat !== pooledMat) {
           mesh.material = pooledMat;
           if (Array.isArray(currentMat)) {
@@ -597,6 +626,10 @@ function GlbScene({
           }
         }
       }
+      // Peças que encobrem o acidente em foco ficam quase transparentes
+      for (const id of ghostIds) {
+        if (!toneByPartId.has(id)) toneByPartId.set(id, 'ghost');
+      }
       for (const id of effectiveSelected) {
         toneByPartId.set(id, 'selected');
       }
@@ -611,27 +644,37 @@ function GlbScene({
         const clipThisMesh = Boolean(clipPlane) && (!clipSelectedOnly || clipTargetIdSet.has(partId));
         const meshPlanes = clipThisMesh ? [clipPlane] : EMPTY_CLIPPING_PLANES;
 
+        const mainMaterial = getMainMaterial(targetMeshes);
+        const isLight = mainMaterial ? isLightMaterial(mainMaterial) : true;
+        const isOutlined = OUTLINED_TONES.has(tone);
+        // Isolada ou com um acidente em foco, a peça mostra a própria superfície e só o contorno a marca
+        const materialTone =
+          tone === 'selected' && (naturalSelectionColor || isolatedIds.includes(partId))
+            ? 'isolated'
+            : tone;
+
         for (const mesh of targetMeshes) {
           const base = mesh.userData.pooledMaterial;
           if (!base) continue;
           const cloned = Array.isArray(base)
             ? base.map((m) => {
-                const c = createHighlightedAnatomyClone(m, tone);
+                const c = createHighlightedAnatomyClone(m, materialTone, isLight);
                 c.userData.baseSide = m.userData?.baseSide ?? THREE.FrontSide;
-                applyMaterialOpacity(c, highlightOpacity);
+                applyMaterialOpacity(c, highlightOpacity * c.userData.toneOpacity);
                 applyMaterialClip(c, meshPlanes, clipThisMesh);
                 return c;
               })
             : (() => {
-                const c = createHighlightedAnatomyClone(base, tone);
+                const c = createHighlightedAnatomyClone(base, materialTone, isLight);
                 c.userData.baseSide = base.userData?.baseSide ?? THREE.FrontSide;
-                applyMaterialOpacity(c, highlightOpacity);
+                applyMaterialOpacity(c, highlightOpacity * c.userData.toneOpacity);
                 applyMaterialClip(c, meshPlanes, clipThisMesh);
                 return c;
               })();
           mesh.material = cloned;
           mesh.userData.highlightPartId = partId;
           prevSelectedMeshesRef.current.push(mesh);
+          if (isOutlined) getOutlinedMeshes().set(mesh, tone);
         }
       }
     }
@@ -642,9 +685,11 @@ function GlbScene({
     clipPlane,
     clipSelectedOnly,
     clipTargetIdSet,
+    ghostIds,
     invalidate,
     isolatedIds,
     meshesByPartId,
+    naturalSelectionColor,
     quizHighlightId,
     quizHighlightTone,
     selectedId,

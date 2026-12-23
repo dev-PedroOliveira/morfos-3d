@@ -12,6 +12,7 @@ import { createClipPlane, updateThreeClipPlane } from '../../utils/cutPlane';
 import { GlbLayerLoader } from './GlbLayerLoader';
 import { LandmarkPins } from './LandmarkPins';
 import { SectionPieceScene } from './SectionPieceScene';
+import { SelectionOutline } from './SelectionOutline';
 import { useExplodeFollow } from './useExplodeFollow';
 
 const CAMERA_DAMP_LAMBDA = 5.4;
@@ -552,6 +553,7 @@ export function AnatomyCanvas({
                   clipPlane={cutState?.enabled ? clipPlane : null}
                   clipSelectedOnly={clipSelectedOnly}
                   clipTargetIds={clipTargetIds}
+                  naturalSelectionColor={Boolean(activeLandmark)}
                   onSelect={(id, options) => onSelect(id, options)}
                   onCatalogDiscovered={onCatalogDiscovered}
                 />
@@ -580,6 +582,8 @@ export function AnatomyCanvas({
                 showLatinSubtitle={showLatinSubtitle}
               />
             )}
+
+            <SelectionOutline />
 
             <CutPlaneSync clipPlane={clipPlane} cutState={cutState} focusBounds={cutFocusBounds} />
           </>
