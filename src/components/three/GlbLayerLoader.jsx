@@ -16,7 +16,7 @@ import { isFasciaOrBursa, resolveDynamicAnatomyEntry } from '../../utils/zAnatom
 import { pickAnatomyTarget } from '../../utils/pickTarget';
 import { disposeMaterialPool } from '../../utils/webglLifecycle';
 import { getOutlinedMeshes, registerAnatomyLayer } from './anatomyLayers';
-import { sharedGltfCache } from './gltfCache';
+import { modelLoads, sharedGltfCache, trackModelLoads, useModelLoad } from './gltfCache';
 import { EXPLODE_FRAME_PRIORITY, explodeWrapperName } from './useExplodeFollow';
 
 const NOOP_RAYCAST = () => {};
@@ -124,7 +124,7 @@ function GlbScene({
   onSelect,
   onCatalogDiscovered,
 }) {
-  const gltf = useGLTF(url, '/draco/');
+  const gltf = useGLTF(url, '/draco/', true, trackModelLoads);
   const invalidate = useThree((state) => state.invalidate);
   const clipTargetIdSet = useMemo(() => new Set(clipTargetIds ?? []), [clipTargetIds]);
 
@@ -741,6 +741,10 @@ class GlbErrorBoundary extends Component {
     return { hasError: true };
   }
 
+  componentDidCatch() {
+    this.props.onError?.();
+  }
+
   render() {
     if (this.state.hasError) return this.props.fallback;
     return this.props.children;
@@ -748,8 +752,11 @@ class GlbErrorBoundary extends Component {
 }
 
 export function GlbLayerLoader(props) {
+  const { url } = props;
+  // Cada nova tentativa remonta a camada; sem a chave, a falha anterior ficaria presa
+  const { attempt } = useModelLoad(url);
   return (
-    <GlbErrorBoundary fallback={null}>
+    <GlbErrorBoundary key={attempt} fallback={null} onError={() => modelLoads.fail(url)}>
       <Suspense fallback={null}>
         <GlbScene {...props} />
       </Suspense>

@@ -337,6 +337,10 @@ export const translations = {
     canvasLabelLab: 'Peça 3D do Laboratório: {piece}',
     canvasDescription:
       'Arraste para girar, use a roda ou o gesto de pinça para aproximar e clique em uma estrutura para selecioná-la.',
+    stageLoading: 'Carregando: {layers}',
+    stageLoadError: 'Não foi possível carregar: {layer}.',
+    stageRetry: 'Tentar de novo',
+    stageRetrying: 'Tentando…',
   },
   en: {
     appTitle: 'Morfos 3D',
@@ -673,5 +677,9 @@ export const translations = {
     canvasLabelLab: 'Laboratory 3D specimen: {piece}',
     canvasDescription:
       'Drag to rotate, scroll or pinch to zoom, and click a structure to select it.',
+    stageLoading: 'Loading: {layers}',
+    stageLoadError: 'Could not load: {layer}.',
+    stageRetry: 'Try again',
+    stageRetrying: 'Trying…',
   },
 };

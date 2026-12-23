@@ -15,6 +15,7 @@ import { LandmarkClearance } from './LandmarkClearance';
 import { LandmarkPins } from './LandmarkPins';
 import { SectionPieceScene } from './SectionPieceScene';
 import { SelectionOutline } from './SelectionOutline';
+import { StageLoading } from './StageLoading';
 import { useExplodeFollow } from './useExplodeFollow';
 import { ViewportInsets } from './ViewportInsets';
 
@@ -378,7 +379,6 @@ export function AnatomyCanvas({
   uiLanguage = 'pt',
   anatomyLanguage = 'pt',
   showLatinSubtitle,
-  availableGlbs,
   catalogById,
   cameraCommand,
   quizHighlightId,
@@ -601,7 +601,7 @@ export function AnatomyCanvas({
         {hasEnteredAtlas && (
           <group visible={isAtlasMode}>
             {Object.keys(SYSTEM_GLB_PATHS).map((system) =>
-              availableGlbs[system] && activatedSystems[system] ? (
+              activatedSystems[system] ? (
                 <GlbLayerLoader
                   key={system}
                   system={system}
@@ -694,6 +694,16 @@ export function AnatomyCanvas({
 
         <CameraRig command={cameraCommand} focusPartId={selectedId} />
       </Canvas>
+
+      {isAtlasMode && (
+        <StageLoading
+          layers={layers}
+          activatedSystems={activatedSystems}
+          insets={viewportInsets}
+          uiLanguage={uiLanguage}
+          t={t}
+        />
+      )}
 
       <p id={descriptionId} className="sr-only">
         {t.canvasDescription}
