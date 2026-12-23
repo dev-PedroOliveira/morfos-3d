@@ -1,3 +1,4 @@
+import { MUSCLE_LATIN } from '../data/muscleLatin.js';
 import { MUSCLE_NAMES_PT } from '../data/muscleNamesPt.js';
 import { NERVOUS_ENTRIES } from '../data/nervousNamesPt.js';
 import { ORGAN_ENTRIES } from '../data/organNamesPt.js';
@@ -857,14 +858,11 @@ function translateNonSkeletalStructure(baseName, system) {
 
     const group = getMuscularGroup(cleanBase);
 
-    if (commonMatch) {
-      return { pt: MUSCLE_NAMES_PT[cleanBase] ?? commonMatch.pt, en: cleanBase, la: commonMatch.la, region, group };
-    }
+    // Sem termo na tabela, fica sem latim: montar a partir do inglês gera nomes que não existem
+    const la = MUSCLE_LATIN[cleanBase]?.la ?? commonMatch?.la ?? null;
 
-    const trailingMuscle = cleanBase.match(/^(.+?)\s+muscles?$/i);
-    const la = trailingMuscle ? `Musculus ${trailingMuscle[1].toLowerCase()}` : cleanBase;
     // Sem tradução, mantém o nome em inglês em vez de misturar idiomas
-    const pt = MUSCLE_NAMES_PT[cleanBase] ?? cleanBase;
+    const pt = MUSCLE_NAMES_PT[cleanBase] ?? commonMatch?.pt ?? cleanBase;
 
     return { pt, en: cleanBase, la, region, group };
   }
@@ -889,12 +887,6 @@ function translateNonSkeletalStructure(baseName, system) {
     if (exactVessel) {
       return { pt: exactVessel.pt, en: cleanBase, la: exactVessel.la, region, group };
     }
-
-    let la = cleanBase;
-    const trailingVein = cleanBase.match(/^(.+?)\s+vein$/i);
-    const trailingArtery = cleanBase.match(/^(.+?)\s+artery$/i);
-    if (trailingVein) la = `Vena ${trailingVein[1].toLowerCase()}`;
-    else if (trailingArtery) la = `Arteria ${trailingArtery[1].toLowerCase()}`;
 
     let pt = cleanBase
       .replace(/papillary muscle/gi, 'Músculo Papilar')
@@ -941,7 +933,7 @@ function translateNonSkeletalStructure(baseName, system) {
       pt = `Veia ${pt.replace(/\s+vein$/i, '').trim()}`;
     }
 
-    return { pt, en: cleanBase, la, region, group };
+    return { pt, en: cleanBase, la: null, region, group };
   }
 
   if (system === 'nervous') {
@@ -1040,16 +1032,7 @@ function translateNonSkeletalStructure(baseName, system) {
       pt = `${headWord} ${mods.trim()}${paren ?? ''}`;
     }
 
-    let la = cleanNeuro
-      .replace(/\(.+\)/g, '')
-      .trim();
-    if (/\bgyrus$/i.test(la)) la = `Gyrus ${la.replace(/\s*gyrus$/i, '').toLowerCase()}`;
-    else if (/\bgyri$/i.test(la)) la = `Gyri ${la.replace(/\s*gyri$/i, '').toLowerCase()}`;
-    else if (/\bsulcus$/i.test(la)) la = `Sulcus ${la.replace(/\s*sulcus$/i, '').toLowerCase()}`;
-    else if (/\bsulci$/i.test(la)) la = `Sulci ${la.replace(/\s*sulci$/i, '').toLowerCase()}`;
-    else if (/\blobule$/i.test(la)) la = `Lobulus ${la.replace(/\s*lobule$/i, '').toLowerCase()}`;
-
-    return { pt, en: cleanNeuro, la, region: regionNeuro, group: groupNeuro };
+    return { pt, en: cleanNeuro, la: null, region: regionNeuro, group: groupNeuro };
   }
 
   // Sistema visceral / órgãos e sistema linfoide
@@ -1079,7 +1062,7 @@ function translateNonSkeletalStructure(baseName, system) {
     .replace(/\bleft\b/gi, 'Esquerdo')
     .replace(/\bright\b/gi, 'Direito');
 
-  return { pt: ptOrgan, en: cleanBase, la: cleanBase, region, group: 'organ' };
+  return { pt: ptOrgan, en: cleanBase, la: null, region, group: 'organ' };
 }
 
 export function isFasciaOrBursa(name) {
@@ -1110,23 +1093,23 @@ function formatPortugueseSide(ptBase, side) {
 
 function formatLatinSide(laBase, side) {
   if (!side || !laBase) return '';
-  if (/^(Nodi|Nervi|Rami|Nuclei|Gyri|Sulci)\b/i.test(laBase)) {
+  if (/^(Musculi|Nodi|Nervi|Rami|Nuclei|Gyri|Sulci)\b/i.test(laBase)) {
     return side === 'l' ? ' sinistri' : ' dextri';
   }
-  if (/^(Arteriae|Venae|Cellulae|Valvulae|Cuspides|Radices|Fibrae|Divisiones)\b/i.test(laBase)) {
+  if (/^(Arteriae|Venae|Cellulae|Bursae|Vaginae|Partes|Valvulae|Cuspides|Radices|Fibrae|Divisiones)\b/i.test(laBase)) {
     return side === 'l' ? ' sinistrae' : ' dextrae';
   }
   if (/^(Ganglia|Ossa)\b/i.test(laBase)) {
     return side === 'l' ? ' sinistra' : ' dextra';
   }
   if (
-    /^(Arteria|Vena|Valva|Valvula|Cuspis|Bifurcatio|Anastomosis|Clavicula|Scapula|Patella|Tibia|Fibula|Ulna|Costa|Maxilla|Cartilago|Phalanx|Glandula|Fascia|Bursa|Concha|Aponeurosis|Oliva|Pyramis|Incus|Epididymis|Basis|Fossa|Insula|Stria|Substantia|Ala|Tonsilla|Radix|Membrana|Cochlea|Tuba|Ampulla|Pars|Pelvis|Divisio|Camera|Cornea|Iris|Retina|Sclera|Chorda|Commissura|Cauda|Lingula|Uvula|Medulla|Lens|Formatio)\b/i.test(
+    /^(Arteria|Vena|Valva|Valvula|Cuspis|Bifurcatio|Anastomosis|Clavicula|Scapula|Patella|Tibia|Fibula|Ulna|Costa|Maxilla|Cartilago|Phalanx|Glandula|Fascia|Bursa|Concha|Aponeurosis|Oliva|Pyramis|Incus|Epididymis|Basis|Fossa|Insula|Stria|Substantia|Ala|Tonsilla|Radix|Membrana|Cochlea|Tuba|Ampulla|Pars|Pelvis|Divisio|Camera|Cornea|Iris|Retina|Sclera|Chorda|Commissura|Cauda|Lingula|Uvula|Medulla|Lens|Formatio|Vagina|Galea|Lamina|Linea|Trochlea)\b/i.test(
       laBase,
     )
   ) {
     return side === 'l' ? ' sinistra' : ' dextra';
   }
-  if (/^(Femur|Os\b|Rete|Atrium|Ligamentum|Retinaculum|Septum|Corpus|Tentorium|Chiasma|Putamen|Vestibulum|Ganglion|Cornu|Segmentum|Folium|Tuber|Planum|Mesencephalon)\b/i.test(laBase)) {
+  if (/^(Femur|Os\b|Rete|Atrium|Ligamentum|Retinaculum|Septum|Corpus|Tentorium|Chiasma|Putamen|Vestibulum|Ganglion|Cornu|Segmentum|Folium|Tuber|Planum|Mesencephalon|Caput|Platysma|Diaphragma)\b/i.test(laBase)) {
     return side === 'l' ? ' sinistrum' : ' dextrum';
   }
   return side === 'l' ? ' sinister' : ' dexter';
@@ -1156,7 +1139,7 @@ export function resolveDynamicAnatomyEntry(meshName, system = 'skeletal') {
       : translateNonSkeletalStructure(baseName, system);
 
   const ptBase = pattern ? pattern.pt : baseName;
-  const laBase = pattern ? pattern.la : baseName;
+  const laBase = pattern?.la ?? null;
   const sidePt = formatPortugueseSide(ptBase, side);
   const sideEn = side === 'l' ? 'Left ' : side === 'r' ? 'Right ' : '';
   const sideLa = formatLatinSide(laBase, side);
