@@ -11,7 +11,7 @@ import { StageNotice } from './components/ui/StageNotice';
 import { StudyActions } from './components/ui/StudyActions';
 import { TopBar } from './components/ui/TopBar';
 
-import { getLandmarksForStructure } from './data/boneLandmarks';
+import { findPlacedLandmark, getLandmarksForStructure } from './data/boneLandmarks';
 import {
   getLabSpecimenById,
   LAB_SPECIMENS,
@@ -851,7 +851,12 @@ export function App() {
       setActiveLandmarkId(landmark?.id ?? null);
       if (landmark) {
         setShowLandmarks(true);
-        focusCamera(structure, (item) => getLandmarkCamera(landmark, getStageOffset(item)));
+        focusCamera(structure, (item) => {
+          const placed = findPlacedLandmark(item, landmark.id);
+          return placed
+            ? getLandmarkCamera(placed, getStageOffset(item))
+            : getStructureCamera(item);
+        });
       } else {
         focusCamera(structure);
       }

@@ -738,3 +738,8 @@ export function getLandmarksForStructure(structure) {
     };
   });
 }
+
+/** O acidente já posicionado no osso carregado: a busca só conhece a definição, sem o ponto 3D. */
+export function findPlacedLandmark(structure, landmarkId) {
+  return getLandmarksForStructure(structure).find((item) => item.id === landmarkId) ?? null;
+}
