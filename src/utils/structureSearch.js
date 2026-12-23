@@ -351,6 +351,8 @@ function scoreField(field, entry, query) {
 
   score -= Math.min(Math.max(field.core.length - query.core.length, 0), 8);
   if (field.alias) score -= field.order * 0.1;
+  // Casou só pela categoria ("osso"): quem tem a palavra no nome vem antes
+  if (!matchedName) score -= 10;
   return score;
 }
 
@@ -368,7 +370,8 @@ function rank(index, tokens) {
     let score = -1;
     for (const field of entry.fields) score = Math.max(score, scoreField(field, entry, query));
     if (score < 0) continue;
-    score += SYSTEM_BONUS[entry.item.system] ?? 0;
+    // Pins também têm `system`, mas o bônus é só do Corpo Inteiro
+    if (!entry.specimen) score += SYSTEM_BONUS[entry.item.system] ?? 0;
     if (entry.landmark) score -= 3;
     else if (entry.isSecondary && !query.wantsSecondary) score -= 50;
     const current = bestByItem.get(entry.item);

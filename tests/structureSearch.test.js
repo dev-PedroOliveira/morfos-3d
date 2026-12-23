@@ -181,6 +181,20 @@ test('palavra de categoria sozinha abre em peça da categoria', () => {
   }
 });
 
+test('"veia" e "osso" abrem no Corpo Inteiro, em peça que tem a cara da busca', () => {
+  const [veia] = searchStructures(labIndex, 'veia').results;
+  assert.equal(veia.item.system, 'vascular');
+  assert.equal(veia.specimen, null);
+
+  const [osso] = searchStructures(labIndex, 'osso').results;
+  assert.equal(osso.item.system, 'skeletal');
+  assert.notEqual(baseId(osso.item.id), 'Incus');
+
+  const [mamaria] = searchStructures(labIndex, 'glândula mamária').results;
+  assert.equal(mamaria.specimen?.id, 'breast_anatomy');
+  assert.equal(mamaria.pin, null);
+});
+
 test('trecho entre parênteses não conta como começo do nome', () => {
   assert.equal(searchStructures(labIndex, 'utero').results[0].pin?.id, 'sec:femrep:uterine-fundus');
   assert.equal(baseId(searchStructures(labIndex, 'ciatico').results[0].item.id), 'Sciatic nerve');
