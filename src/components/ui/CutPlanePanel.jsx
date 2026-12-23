@@ -47,18 +47,18 @@ export function CutPlanePanel({
     <section
       aria-label={t.cutPanelTitle}
       aria-hidden={!open}
-      className={`custom-scrollbar fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 max-h-[48dvh] overflow-y-auto rounded-2xl border border-white/12 bg-zinc-900/96 p-3 text-zinc-100 shadow-2xl transition-all duration-200 ease-out md:inset-x-auto md:z-20 md:max-h-none md:w-[272px] md:max-w-[272px] md:overflow-visible md:bg-zinc-900/95 ${
+      className={`fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 max-h-[48dvh] flex-col overflow-hidden rounded-2xl border border-white/12 bg-zinc-900/96 p-3 text-zinc-100 shadow-2xl transition-all duration-200 ease-out md:inset-x-auto md:z-20 md:w-[272px] md:max-w-[272px] md:[@media(max-height:600px)]:z-40 md:bg-zinc-900/95 ${
         open
           ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
           : 'pointer-events-none translate-y-2 scale-[0.98] opacity-0'
       } ${
         studyDockOpen
-          ? 'hidden xl:bottom-[calc(4.75rem+env(safe-area-inset-bottom))] xl:left-3 xl:block'
-          : 'md:bottom-[calc(8.25rem+env(safe-area-inset-bottom))] md:left-3 lg:bottom-[4.5rem] lg:left-4'
+          ? 'hidden xl:bottom-[calc(4.75rem+env(safe-area-inset-bottom))] xl:left-3 xl:flex xl:max-h-[calc(100dvh-10.75rem-env(safe-area-inset-bottom))]'
+          : 'flex md:bottom-[calc(8.25rem+env(safe-area-inset-bottom))] md:left-3 md:max-h-[calc(100dvh-14.25rem-env(safe-area-inset-bottom))] lg:bottom-[4.5rem] lg:left-4 lg:max-h-[calc(100dvh-10.5rem)]'
       }`}
     >
       {/* Topo: cabeçalho + Desativar discreto + fechar */}
-      <div className="mb-2.5 flex items-center justify-between gap-2">
+      <div className="mb-2.5 flex shrink-0 items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <Scissors className="h-3.5 w-3.5 text-zinc-400" />
           <h2 className="text-xs font-semibold tracking-wide text-zinc-100">
@@ -88,6 +88,8 @@ export function CutPlanePanel({
         </div>
       </div>
 
+      {/* Só o corpo rola: o fechar fica sempre à vista em telas baixas */}
+      <div className="custom-scrollbar -mr-1.5 min-h-0 overflow-y-auto pr-1.5">
       {/* 1º bloco — Plano */}
       <div className="mb-2.5">
         <p className="mb-1 text-[11px] font-medium text-zinc-400">{t.cutPlaneLabel}</p>
@@ -228,6 +230,7 @@ export function CutPlanePanel({
           </div>
         </div>
       )}
+      </div>
     </section>
   );
 }
