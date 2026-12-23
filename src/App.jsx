@@ -32,6 +32,7 @@ import {
   getDetachedSelectionCamera,
   getExplodedStructureCamera,
   getExplodeFramingCamera,
+  getLabPinCamera,
   getLandmarkCamera,
   getPresetCamera,
   getQuizHintCamera,
@@ -1270,16 +1271,10 @@ export function App() {
       markSelectionSource('tutor');
       setActiveLandmarkId(null);
 
-      const pos =
-        pin.position ?? (Array.isArray(pin.pin2d) ? [pin.pin2d[0], pin.pin2d[1], 0.08] : null);
-      if (Array.isArray(pos)) {
-        const [px, py, pz] = pos;
+      const cam = getLabPinCamera(pin);
+      if (cam) {
         cameraSeq.current += 1;
-        setCameraCommand({
-          id: cameraSeq.current,
-          target: [px, py, pz],
-          position: [px, py + 0.03, pz + 1.05],
-        });
+        setCameraCommand({ id: cameraSeq.current, ...cam });
       }
     },
     [activeLabSpecimen, markSelectionSource],
@@ -2217,30 +2212,10 @@ export function App() {
       setActiveLandmarkId(null);
       markSelectionSource('user');
 
-      const hasExplicitCamera =
-        Array.isArray(pin.camera?.position) && Array.isArray(pin.camera?.target);
-      const pos =
-        pin.position ??
-        (Array.isArray(pin.pin) && pin.pin.length === 3
-          ? pin.pin
-          : Array.isArray(pin.pin2d)
-            ? [pin.pin2d[0], pin.pin2d[1], 0.08]
-            : null);
-      if (hasExplicitCamera && activeLabSpecimen) {
+      const cam = getLabPinCamera(pin);
+      if (cam && activeLabSpecimen) {
         cameraSeq.current += 1;
-        setCameraCommand({
-          id: cameraSeq.current,
-          target: pin.camera.target,
-          position: pin.camera.position,
-        });
-      } else if (Array.isArray(pos) && activeLabSpecimen) {
-        const [px, py, pz] = pos;
-        cameraSeq.current += 1;
-        setCameraCommand({
-          id: cameraSeq.current,
-          target: [px, py, pz],
-          position: [px, py + 0.03, pz + 1.05],
-        });
+        setCameraCommand({ id: cameraSeq.current, ...cam });
       }
     },
     [activeLabSpecimen, markSelectionSource],
