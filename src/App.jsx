@@ -69,6 +69,16 @@ import {
 } from './utils/explode';
 import { isFasciaOrBursa } from './utils/zAnatomyCatalog';
 import {
+  buildQuizChoices,
+  canIdentify,
+  ensureDistinctChoices,
+  filterQuizCandidates,
+  hideQuizNames,
+  isSameQuizAnswer,
+  NO_INSETS,
+  shuffleItems,
+} from './utils/quizLogic';
+import {
   applyCalibrationOverrides,
   canCaptureCalibration,
   isLabCalibrationEnabled,
@@ -78,6 +88,7 @@ import {
 import { isOrganPartInSubsystem } from './utils/organSubsystems';
 
 const INITIAL_SELECTION = { ids: [], activeId: null };
+const EMPTY_CATALOG = {};
 
 function selectionReducer(state, action) {
   if (typeof action === 'string') {
@@ -187,21 +198,6 @@ const QUIZ_SYSTEMS = ['skeletal', 'muscular', 'vascular', 'nervous', 'organs'];
 const INTERNAL_SYSTEMS = new Set(['vascular', 'nervous', 'organs']);
 const QUIZ_REGIONS = ['head', 'trunk', 'upper_limb', 'lower_limb'];
 
-function shuffleItems(items) {
-  return [...items].sort(() => Math.random() - 0.5);
-}
-
-function buildQuizChoices(target, catalog) {
-  if (!target) return [];
-
-  const candidates = shuffleItems(catalog.filter((item) => item.id !== target.id));
-  const distractors = candidates
-    .filter((item, index, items) => items.findIndex((candidate) => candidate.id === item.id) === index)
-    .slice(0, 3);
-
-  return shuffleItems([target, ...distractors]);
-}
-
 export function App() {
   const {
     uiLanguage,
@@ -253,6 +249,8 @@ export function App() {
   const [noticeText, setNoticeText] = useState(null);
   const [quizStatus, setQuizStatus] = useState('idle');
   const [quizMinimized, setQuizMinimized] = useState(false);
+  const [quizInsets, setQuizInsets] = useState(NO_INSETS);
+  const [quizBrowseId, setQuizBrowseId] = useState(null);
   const [quizConfig, setQuizConfig] = useState({
     system: 'skeletal',
     region: null,
@@ -546,6 +544,14 @@ export function App() {
     }
     return selectedStructure ? [selectedStructure] : [];
   }, [catalogById, cutFocusIds, selectedStructure]);
+  // No quiz, o painel de corte não pode escrever nem listar nomes: seria a resposta
+  const cutPanelTargets = useMemo(
+    () =>
+      quizStatus === 'active'
+        ? hideQuizNames(cutTargetStructures, t.quizIdentifyPill)
+        : cutTargetStructures,
+    [cutTargetStructures, quizStatus, t.quizIdentifyPill],
+  );
   const activeCutLayerOffsets = explodeMode === 'layers' ? layerExplodeOffsets : null;
   const cutFocusBounds = useMemo(() => {
     if (!clipSelectedOnly || cutTargetStructures.length === 0) return null;
@@ -634,12 +640,31 @@ export function App() {
     }
     return counts;
   }, [allCatalog, quizConfig.system, showFascia]);
-  const quizAvailableCount = allCatalog.filter(
-    (item) =>
-      item.system === quizConfig.system &&
-      (!quizConfig.region || item.region === quizConfig.region) &&
-      (showFascia || !isFasciaOrBursa(item.id)),
-  ).length;
+  const quizCandidates = useMemo(
+    () =>
+      filterQuizCandidates(allCatalog, {
+        system: quizConfig.system,
+        region: quizConfig.region,
+        showFascia,
+      }),
+    [allCatalog, quizConfig.region, quizConfig.system, showFascia],
+  );
+  // As mesmas peças que o clique alcança no Localizar
+  const quizPickerStructures = useMemo(() => {
+    if (quizStatus !== 'active' || quizConfig.mode !== 'find') return [];
+    const hidden = new Set(hiddenIds);
+    return activeCatalog.filter(
+      (item) =>
+        !hidden.has(item.id) &&
+        (showFascia || !isFasciaOrBursa(item.id)) &&
+        (item.system !== 'organs' || isOrganPartInSubsystem(item.id, activeOrganSubsystem)),
+    );
+  }, [activeCatalog, activeOrganSubsystem, hiddenIds, quizConfig.mode, quizStatus, showFascia]);
+  const quizVisibleChoices = useMemo(
+    () =>
+      ensureDistinctChoices(quizChoices, queuedTarget, quizCandidates, anatomyLanguage, uiLanguage),
+    [anatomyLanguage, queuedTarget, quizCandidates, quizChoices, uiLanguage],
+  );
   const activeLandmarks = useMemo(
     () => getLandmarksForStructure(selectedStructure),
     [selectedStructure],
@@ -814,7 +839,7 @@ export function App() {
     [activeOrganSubsystem, layers.skeletal?.opacity, layers.skeletal?.visible, selectedStructure],
   );
 
-  const handleQuizCorrect = useCallback(() => {
+  const handleQuizCorrect = useCallback((id) => {
     if (!quizTarget || quizAnswered) return;
     const hadWrongAttempt = quizReview.some((item) => item.id === quizTarget.id);
     setQuizFeedback('correct');
@@ -825,7 +850,7 @@ export function App() {
       setQuizCorrectCount((prev) => prev + 1);
     }
     setQuizHasProgress(true);
-    setQuizHighlightId(quizTarget.id);
+    setQuizHighlightId(id);
     setQuizHighlightTone('correct');
   }, [quizAnswered, quizQuestionPoints, quizReview, quizTarget]);
 
@@ -853,8 +878,8 @@ export function App() {
 
       if (quizStatus === 'active') {
         if (quizConfig.mode !== 'find' || quizAnswered || !id) return;
-        if (id === quizTarget?.id) {
-          handleQuizCorrect();
+        if (isSameQuizAnswer(catalogById[id] ?? { id }, quizTarget, anatomyLanguage, uiLanguage)) {
+          handleQuizCorrect(id);
         } else {
           handleQuizWrong(id);
         }
@@ -881,6 +906,8 @@ export function App() {
       setActiveLandmarkId(null);
     },
     [
+      anatomyLanguage,
+      catalogById,
       handleQuizCorrect,
       handleQuizWrong,
       markSelectionSource,
@@ -890,7 +917,16 @@ export function App() {
       quizConfig.mode,
       quizStatus,
       quizTarget,
+      uiLanguage,
     ],
+  );
+
+  const handleQuizBrowse = useCallback(
+    (id) => {
+      setQuizBrowseId(id);
+      if (id && catalogById[id]) focusCamera(catalogById[id], getQuizHintCamera);
+    },
+    [catalogById, focusCamera],
   );
 
   const handleFocusSelectedStructure = useCallback(
@@ -912,7 +948,7 @@ export function App() {
     (id) => {
       if (quizConfig.mode !== 'identify' || quizAnswered) return;
       if (id === quizTarget?.id) {
-        handleQuizCorrect();
+        handleQuizCorrect(id);
       } else {
         handleQuizWrong(id);
       }
@@ -1222,16 +1258,18 @@ export function App() {
 
   const handleSetQuizSystem = useCallback(
     (system) => {
-      const candidates = allCatalog.filter(
-        (item) =>
-          item.system === system &&
-          (!quizConfig.region || item.region === quizConfig.region) &&
-          (showFascia || !isFasciaOrBursa(item.id)),
-      );
+      const candidates = filterQuizCandidates(allCatalog, {
+        system,
+        region: quizConfig.region,
+        showFascia,
+      });
       setQuizConfig((prev) => ({
         ...prev,
         system,
-        mode: prev.mode === 'identify' && candidates.length < 4 ? 'find' : prev.mode,
+        mode:
+          prev.mode === 'identify' && !canIdentify(candidates, anatomyLanguage, uiLanguage)
+            ? 'find'
+            : prev.mode,
       }));
       setLayers((current) =>
         Object.fromEntries(
@@ -1254,24 +1292,26 @@ export function App() {
       setCutPanelOpen(false);
       setActiveLabSpecimenId(null);
     },
-    [allCatalog, quizConfig.region, showFascia],
+    [allCatalog, anatomyLanguage, quizConfig.region, showFascia, uiLanguage],
   );
 
   const handleSetQuizRegion = useCallback(
     (region) => {
-      const candidates = allCatalog.filter(
-        (item) =>
-          item.system === quizConfig.system &&
-          (!region || item.region === region) &&
-          (showFascia || !isFasciaOrBursa(item.id)),
-      );
+      const candidates = filterQuizCandidates(allCatalog, {
+        system: quizConfig.system,
+        region,
+        showFascia,
+      });
       setQuizConfig((prev) => ({
         ...prev,
         region,
-        mode: prev.mode === 'identify' && candidates.length < 4 ? 'find' : prev.mode,
+        mode:
+          prev.mode === 'identify' && !canIdentify(candidates, anatomyLanguage, uiLanguage)
+            ? 'find'
+            : prev.mode,
       }));
     },
-    [allCatalog, quizConfig.system, showFascia],
+    [allCatalog, anatomyLanguage, quizConfig.system, showFascia, uiLanguage],
   );
 
   const handleSetQuizQuestionCount = useCallback((questionCount) => {
@@ -1284,14 +1324,12 @@ export function App() {
 
   const handleStartQuiz = useCallback(
     (config = quizConfig) => {
-      const candidates = allCatalog.filter(
-        (item) =>
-          item.system === config.system &&
-          (!config.region || item.region === config.region) &&
-          (showFascia || !isFasciaOrBursa(item.id)),
-      );
+      const candidates = filterQuizCandidates(allCatalog, { ...config, showFascia });
       const queue = shuffleItems(candidates).slice(0, config.questionCount);
-      if (queue.length === 0 || (config.mode === 'identify' && candidates.length < 4)) {
+      if (
+        queue.length === 0 ||
+        (config.mode === 'identify' && !canIdentify(candidates, anatomyLanguage, uiLanguage))
+      ) {
         return;
       }
 
@@ -1304,7 +1342,7 @@ export function App() {
       setQuizQuestionPoints(100);
       setQuizAnswered(false);
       setQuizWrongId(null);
-      setQuizChoices(buildQuizChoices(queue[0], candidates));
+      setQuizChoices(buildQuizChoices(queue[0], candidates, anatomyLanguage, uiLanguage));
       setQuizReview([]);
       setQuizCorrectCount(0);
       setQuizHasProgress(false);
@@ -1326,27 +1364,26 @@ export function App() {
         focusCamera(queue[0]);
       }
     },
-    [allCatalog, focusCamera, quizConfig, showFascia],
+    [allCatalog, anatomyLanguage, focusCamera, quizConfig, showFascia, uiLanguage],
   );
 
   const handleOpenQuizConfig = useCallback(() => {
     const visibleSystem =
       QUIZ_SYSTEMS.find((system) => layers[system]?.visible) ?? 'skeletal';
-    const available = allCatalog.filter(
-      (item) =>
-        item.system === visibleSystem &&
-        (showFascia || !isFasciaOrBursa(item.id)),
-    ).length;
+    const candidates = filterQuizCandidates(allCatalog, { system: visibleSystem, showFascia });
     setQuizConfig((prev) => ({
       ...prev,
       system: visibleSystem,
       region: null,
-      mode: prev.mode === 'identify' && available < 4 ? 'find' : prev.mode,
+      mode:
+        prev.mode === 'identify' && !canIdentify(candidates, anatomyLanguage, uiLanguage)
+          ? 'find'
+          : prev.mode,
     }));
     setQuizStatus('config');
     setQuizMinimized(false);
     setLayersPanelOpen(false);
-  }, [allCatalog, layers, showFascia]);
+  }, [allCatalog, anatomyLanguage, layers, showFascia, uiLanguage]);
 
   const handleOpenStudyDock = useCallback(() => {
     setStudyDockOpen((wasOpen) => {
@@ -1463,13 +1500,7 @@ export function App() {
     setQuizQuestionPoints(100);
     setQuizAnswered(false);
     setQuizWrongId(null);
-    const candidates = allCatalog.filter(
-      (item) =>
-        item.system === quizConfig.system &&
-        (!quizConfig.region || item.region === quizConfig.region) &&
-        (showFascia || !isFasciaOrBursa(item.id)),
-    );
-    setQuizChoices(buildQuizChoices(nextTarget, candidates));
+    setQuizChoices(buildQuizChoices(nextTarget, quizCandidates, anatomyLanguage, uiLanguage));
     setQuizHighlightId(quizConfig.mode === 'identify' ? nextTarget.id : null);
     setQuizHighlightTone(quizConfig.mode === 'identify' ? 'target' : null);
     setIsolatedId(quizConfig.mode === 'identify' ? nextTarget.id : null);
@@ -1477,14 +1508,13 @@ export function App() {
       focusCamera(nextTarget);
     }
   }, [
-    allCatalog,
+    anatomyLanguage,
     focusCamera,
+    quizCandidates,
     quizConfig.mode,
-    quizConfig.region,
-    quizConfig.system,
     quizIndex,
     quizQueue,
-    showFascia,
+    uiLanguage,
   ]);
 
   const handleNextQuizQuestion = useCallback(() => {
@@ -2210,8 +2240,8 @@ export function App() {
         availableGlbs={availableGlbs}
         catalogById={catalogById}
         cameraCommand={cameraCommand}
-        quizHighlightId={quizHighlightId}
-        quizHighlightTone={quizHighlightTone}
+        quizHighlightId={quizHighlightId ?? quizBrowseId}
+        quizHighlightTone={quizHighlightId ? quizHighlightTone : 'target'}
         hiddenIds={hiddenIds}
         explodeMode={explodeMode}
         explodeSystem={explodeSystem}
@@ -2235,6 +2265,7 @@ export function App() {
         onSelectSectionStructure={handleSelectLabPin}
         onSelectLandmark={handleSelectLandmark}
         onCatalogDiscovered={handleCatalogDiscovered}
+        viewportInsets={quizInsets}
       />
 
       {!cleanCaptureMode && appMode === 'whole_body' && (
@@ -2265,10 +2296,10 @@ export function App() {
           cutState={cutState}
           uiLanguage={uiLanguage}
           anatomyLanguage={anatomyLanguage}
-          catalogById={catalogById}
+          catalogById={quizStatus === 'active' ? EMPTY_CATALOG : catalogById}
           selectedId={selectedId}
           selectedStructure={selectedStructure}
-          cutTargetStructures={cutTargetStructures}
+          cutTargetStructures={cutPanelTargets}
           detachedOffsetsById={detachedOffsetsById}
           layerExplodeOffsets={activeCutLayerOffsets}
           studyDockOpen={studyDockOpen}
@@ -2491,7 +2522,8 @@ export function App() {
             config={quizConfig}
             availableCounts={quizAvailableCounts}
             regionCounts={quizRegionCounts}
-            availableCount={quizAvailableCount}
+            availableCount={quizCandidates.length}
+            identifyAvailable={canIdentify(quizCandidates, anatomyLanguage, uiLanguage)}
             target={quizTarget}
             score={quizScore}
             round={quizIndex + 1}
@@ -2501,7 +2533,7 @@ export function App() {
             hintStep={quizHintStep}
             questionPoints={quizQuestionPoints}
             answered={quizAnswered}
-            choices={quizChoices}
+            choices={quizVisibleChoices}
             correctCount={quizCorrectCount}
             reviewItems={quizReviewItems}
             hasProgress={quizHasProgress}
@@ -2519,6 +2551,10 @@ export function App() {
             onMinimize={() => setQuizMinimized(true)}
             onExpand={() => setQuizMinimized(false)}
             onReview={handleReviewStructure}
+            onInsetsChange={setQuizInsets}
+            pickerStructures={quizPickerStructures}
+            onBrowse={handleQuizBrowse}
+            onPick={handleCanvasSelect}
           />
         </Suspense>
       )}
