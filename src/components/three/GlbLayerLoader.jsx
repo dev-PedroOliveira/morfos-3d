@@ -120,6 +120,7 @@ function GlbScene({
   clipTargetIds = null,
   ghostIds = EMPTY_IDS,
   naturalSelectionColor = false,
+  isTouchPick,
   onSelect,
   onCatalogDiscovered,
 }) {
@@ -714,7 +715,8 @@ function GlbScene({
       ref={systemGroupRef}
       userData={pickUserData}
       onClick={(e) => {
-        if (e.delta > 6) return;
+        // O toque é resolvido pelo palco, com tolerância ao tamanho do dedo
+        if (e.delta > 6 || isTouchPick?.()) return;
         // Decide entre todas as camadas sob o cursor: uma translúcida não barra o que está atrás
         const picked = pickAnatomyTarget(e.intersections);
         if (!picked) return;

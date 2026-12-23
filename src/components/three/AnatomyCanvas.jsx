@@ -10,14 +10,20 @@ import { DEFAULT_CAMERA_POS, DEFAULT_CAMERA_TARGET } from '../../utils/camera';
 import { describeCanvas } from '../../utils/canvasDescription';
 import { createClipPlane, updateThreeClipPlane } from '../../utils/cutPlane';
 import { GlbLayerLoader } from './GlbLayerLoader';
+import { findClearCameraPosition, pickTouchedPart } from './idBuffer';
+import { LandmarkClearance } from './LandmarkClearance';
 import { LandmarkPins } from './LandmarkPins';
 import { SectionPieceScene } from './SectionPieceScene';
 import { SelectionOutline } from './SelectionOutline';
 import { useExplodeFollow } from './useExplodeFollow';
+import { ViewportInsets } from './ViewportInsets';
 
 const CAMERA_DAMP_LAMBDA = 5.4;
 const MIN_DISTANCE = 0.05;
 const MAX_DISTANCE = 6.5;
+// Deslize que ainda conta como toque, em px
+const TAP_SLOP_PX = 10;
+const EMPTY_IDS = [];
 
 function clampCameraTarget(target) {
   target.x = THREE.MathUtils.clamp(target.x, -1.6, 1.6);
@@ -65,7 +71,7 @@ function createStudioBackgroundTexture() {
   return tex;
 }
 
-function CameraRig({ command }) {
+function CameraRig({ command, focusPartId = null }) {
   const controlsRef = useRef(null);
   const { camera, gl, invalidate } = useThree();
   const animRef = useRef({
@@ -74,14 +80,28 @@ function CameraRig({ command }) {
     goalTarget: new THREE.Vector3(...DEFAULT_CAMERA_TARGET),
   });
 
+  const focusPartIdRef = useRef(focusPartId);
+  useEffect(() => {
+    focusPartIdRef.current = focusPartId;
+  }, [focusPartId]);
+
   useEffect(() => {
     if (!command || !controlsRef.current) return;
     const anim = animRef.current;
-    anim.goalPos.set(...command.position);
+    // Ao focar um acidente, procura um ângulo em que nada fique na frente dele
+    const position =
+      command.focus && focusPartIdRef.current
+        ? findClearCameraPosition(gl, {
+            point: command.focus.point,
+            partId: focusPartIdRef.current,
+            position: command.position,
+          })
+        : command.position;
+    anim.goalPos.set(...position);
     anim.goalTarget.set(...command.target);
     anim.active = true;
     invalidate();
-  }, [command, invalidate]);
+  }, [command, gl, invalidate]);
 
   const cancelCameraAnimation = useCallback(() => {
     animRef.current.active = false;
@@ -316,6 +336,31 @@ function CanvasAccessibility({ label, descriptionId, covered }) {
   return null;
 }
 
+/** Entrega ao contêiner a busca da peça tocada, que precisa da câmera e do renderizador. */
+function TouchPicker({ pickRef }) {
+  const get = useThree((state) => state.get);
+
+  useEffect(() => {
+    pickRef.current = (clientX, clientY) => {
+      const { gl, camera, size } = get();
+      const rect = gl.domElement.getBoundingClientRect();
+      return pickTouchedPart({
+        gl,
+        camera,
+        width: size.width,
+        height: size.height,
+        x: clientX - rect.left,
+        y: clientY - rect.top,
+      });
+    };
+    return () => {
+      pickRef.current = null;
+    };
+  }, [get, pickRef]);
+
+  return null;
+}
+
 export function AnatomyCanvas({
   appMode = 'whole_body',
   theme = 'dark',
@@ -356,6 +401,7 @@ export function AnatomyCanvas({
   revealedSectionPinIds,
   sectionGridMode = false,
   sectionCalibrateMode = false,
+  viewportInsets = null,
   onSectionCalibrateCapture,
   onSelect,
   onSelectSectionStructure,
@@ -396,8 +442,38 @@ export function AnatomyCanvas({
     ? landmarks.find((lm) => lm.id === activeLandmarkId)
     : undefined;
 
+  // Muda quando algo que pode encobrir um acidente aparece, some ou fica translúcido
+  const clearanceKey = activeLandmark
+    ? JSON.stringify([layers, hiddenIds, isolatedIds, showFascia, activeOrganSubsystem])
+    : '';
+  const [ghostIds, setGhostIds] = useState(EMPTY_IDS);
+  const handleGhostsChange = useCallback((ids) => {
+    setGhostIds((prev) => (prev.join() === ids.join() ? prev : ids));
+  }, []);
+
+  // O dedo cobre mais que um pixel: no atlas, o toque procura a peça mais próxima na tela
+  const pickTouchRef = useRef(null);
+  const gestureRef = useRef({ isTouch: false, x: 0, y: 0 });
+  const isTouchPick = useCallback(() => gestureRef.current.isTouch, []);
+
   return (
-    <div className="canvas-touch-area relative h-full w-full bg-[#0d0f13]">
+    <div
+      className="canvas-touch-area relative h-full w-full bg-[#0d0f13]"
+      onPointerDownCapture={(e) => {
+        gestureRef.current = {
+          isTouch: isAtlasMode && e.pointerType === 'touch',
+          x: e.clientX,
+          y: e.clientY,
+        };
+      }}
+      onClick={(e) => {
+        const { isTouch, x, y } = gestureRef.current;
+        if (!isTouch || !(e.target instanceof HTMLCanvasElement)) return;
+        if (e.nativeEvent.landmarkHandled) return;
+        if (Math.hypot(e.clientX - x, e.clientY - y) > TAP_SLOP_PX) return;
+        onSelect(pickTouchRef.current?.(e.clientX, e.clientY) ?? null);
+      }}
+    >
       <Canvas
         frameloop="demand"
         dpr={[1, 2]}
@@ -414,7 +490,7 @@ export function AnatomyCanvas({
           gl.localClippingEnabled = true;
         }}
         onPointerMissed={(e) => {
-          if (e.type === 'click') {
+          if (e.type === 'click' && !isTouchPick()) {
             onSelect(null);
           }
         }}
@@ -553,6 +629,8 @@ export function AnatomyCanvas({
                   clipPlane={cutState?.enabled ? clipPlane : null}
                   clipSelectedOnly={clipSelectedOnly}
                   clipTargetIds={clipTargetIds}
+                  ghostIds={activeLandmark ? ghostIds : EMPTY_IDS}
+                  isTouchPick={isTouchPick}
                   naturalSelectionColor={Boolean(activeLandmark)}
                   onSelect={(id, options) => onSelect(id, options)}
                   onCatalogDiscovered={onCatalogDiscovered}
@@ -583,6 +661,17 @@ export function AnatomyCanvas({
               />
             )}
 
+            {activeLandmark && (
+              <LandmarkClearance
+                landmark={activeLandmark}
+                partId={selectedId}
+                sceneKey={clearanceKey}
+                onChange={handleGhostsChange}
+              />
+            )}
+
+            <TouchPicker pickRef={pickTouchRef} />
+
             <SelectionOutline />
 
             <CutPlaneSync clipPlane={clipPlane} cutState={cutState} focusBounds={cutFocusBounds} />
@@ -601,7 +690,9 @@ export function AnatomyCanvas({
           onContextRestored={handleContextRestored}
         />
 
-        <CameraRig command={cameraCommand} />
+        <ViewportInsets insets={viewportInsets} />
+
+        <CameraRig command={cameraCommand} focusPartId={selectedId} />
       </Canvas>
 
       <p id={descriptionId} className="sr-only">
