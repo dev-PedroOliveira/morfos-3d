@@ -13,6 +13,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { getAnatomyName } from '../../i18n/localeHelpers';
 import { translations } from '../../i18n/translations';
 import { ORGAN_SUBSYSTEMS } from '../../utils/organSubsystems';
+import { buildSearchIndex, searchStructures } from '../../utils/structureSearch';
 import { InstallButton } from './InstallButton';
 
 const SYSTEM_DOT_COLOR = {
@@ -30,13 +31,6 @@ const SECTION_ITEMS = [
   { id: 'nervous', dot: 'bg-yellow-300', requiredGlb: 'nervous' },
   { id: 'organs', dot: 'bg-amber-400', requiredGlb: 'organs' },
 ];
-
-function normalizeSearchText(text) {
-  return (text ?? '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-}
 
 export function TopBar({
   appMode = 'whole_body',
@@ -78,20 +72,21 @@ export function TopBar({
   const opacityMenuRef = useRef(null);
   const anyGlbLoaded = Object.values(availableGlbs).some(Boolean);
 
-  const results = useMemo(() => {
-    const q = normalizeSearchText(query.trim());
-    if (!q) return [];
-    return catalog
-      .filter(
-        (item) =>
-          normalizeSearchText(item.names.pt).includes(q) ||
-          normalizeSearchText(item.names.en).includes(q) ||
-          normalizeSearchText(item.names.la).includes(q),
-      )
-      .slice(0, 12);
-  }, [catalog, query]);
+  const hasQuery = query.trim().length > 0;
+  // O índice só é montado quando alguém começa a buscar
+  const searchIndex = useMemo(
+    () => (hasQuery ? buildSearchIndex(catalog) : null),
+    [catalog, hasQuery],
+  );
+  const { results, total, suggestion } = useMemo(
+    () =>
+      searchIndex
+        ? searchStructures(searchIndex, query)
+        : { results: [], total: 0, suggestion: null },
+    [searchIndex, query],
+  );
 
-  const listOpen = focused && query.trim().length > 0;
+  const listOpen = focused && hasQuery;
   const highlightedIndex = Math.min(activeIndex, results.length - 1);
 
   useEffect(() => {
@@ -167,8 +162,8 @@ export function TopBar({
     }
   };
 
-  const handlePick = (item) => {
-    onSelectStructure(item);
+  const handlePick = ({ item, landmark }) => {
+    onSelectStructure(item, landmark);
     setQuery('');
     setMobileSearchOpen(false);
     setFocused(false);
@@ -268,11 +263,20 @@ export function TopBar({
             : 'pointer-events-none -translate-y-1.5 scale-[0.98] opacity-0'
         }`}
       >
+        {listOpen && results.length > 0 && (suggestion || total > results.length) && (
+          <p role="presentation" className="px-3 pb-1.5 pt-1 text-[11px] text-zinc-400">
+            {suggestion && <span>{t.searchDidYouMean(suggestion)} </span>}
+            {total > results.length && <span>{t.searchCount(results.length, total)}</span>}
+          </p>
+        )}
         {listOpen && (
           results.length === 0 ? (
-            <p className="px-3 py-3 text-center text-xs text-zinc-400">{t.noResults}</p>
+            <div className="px-3 py-3 text-center text-xs text-zinc-400">
+              <p>{t.noResults}</p>
+              <p className="mt-1 text-[11px] text-zinc-500">{t.searchEmptyHint}</p>
+            </div>
           ) : (
-            results.map((item, index) => {
+            results.map(({ item, landmark }, index) => {
               const primaryName = getAnatomyName(item, anatomyLanguage);
               const showSubLatin =
                 showLatinSubtitle &&
@@ -291,7 +295,7 @@ export function TopBar({
                   onMouseMove={() => setActiveIndex(index)}
                   onMouseDown={(e) => {
                     e.preventDefault();
-                    handlePick(item);
+                    handlePick(results[index]);
                   }}
                   className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left transition ${
                     index === highlightedIndex ? 'bg-white/10' : ''
@@ -305,6 +309,11 @@ export function TopBar({
                       <p className="truncate text-sm font-medium text-zinc-100">
                         {primaryName}
                       </p>
+                      {landmark && (
+                        <p className="truncate text-[11px] text-zinc-400">
+                          {t.searchLandmarkHint(getAnatomyName(landmark, anatomyLanguage))}
+                        </p>
+                      )}
                       {showSubLatin && (
                         <p className="truncate text-[11px] italic text-zinc-400">
                           {item.names.la}
