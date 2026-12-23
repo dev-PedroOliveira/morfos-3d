@@ -154,6 +154,68 @@ function resolveSideSign(entry, fx, centerX) {
   return 0;
 }
 
+// Vista explodida: tudo se afasta do eixo do corpo na proporção da distância, com os pés no chão.
+// As medidas são fixas (em metros, no espaço do modelo) para os sistemas abrirem encaixados entre si.
+const BODY_SPREAD = [0.95, 0.42, 1.1];
+const BODY_HEIGHT = 1.72;
+// A cabeça tem peças pequenas e juntas: abre mais, a partir da base do pescoço
+const HEAD_SPREAD = 0.55;
+const HEAD_PIVOT = [0, 1.43, -0.02];
+// Nos membros, as peças também se afastam do eixo do osso. Pontos [y, x, z] do lado esquerdo, de cima para baixo
+const LIMB_SPREAD = 0.8;
+const LIMB_FADE_Y = 0.15;
+const LIMB_AXES = {
+  upper_limb: [
+    [1.405, 0.165, -0.027],
+    [1.246, 0.197, -0.027],
+    [0.98, 0.243, -0.014],
+    [0.8, 0.271, 0.027],
+    [0.7, 0.285, 0.05],
+  ],
+  lower_limb: [
+    [0.9, 0.085, -0.015],
+    [0.657, 0.09, -0.02],
+    [0.43, 0.085, -0.025],
+    [0.07, 0.078, -0.037],
+  ],
+};
+
+function limbAxisAt(points, y) {
+  const next = points.findIndex(([pointY]) => y >= pointY);
+  if (next === 0) return points[0].slice(1);
+  if (next === -1) return points.at(-1).slice(1);
+  const [topY, topX, topZ] = points[next - 1];
+  const [lowY, lowX, lowZ] = points[next];
+  const k = (y - lowY) / (topY - lowY);
+  return [lowX + (topX - lowX) * k, lowZ + (topZ - lowZ) * k];
+}
+
+/** Quanto a altura do corpo cresce na vista explodida; a câmera recua na mesma proporção. */
+export function getExplodedHeightScale(intensity) {
+  const headGrowth = ((BODY_HEIGHT - HEAD_PIVOT[1]) * HEAD_SPREAD) / BODY_HEIGHT;
+  return 1 + (BODY_SPREAD[1] + headGrowth) * clamp(intensity, 0, 1);
+}
+
+function computeRadialOffset(entry) {
+  const [x, y, z] = entry.focusTarget ?? [0, 0, 0];
+  const offset = [x * BODY_SPREAD[0], y * BODY_SPREAD[1], z * BODY_SPREAD[2]];
+  const region = inferRegion(entry, 0, 0, BODY_HEIGHT);
+
+  if (region === 'head') {
+    offset[0] += (x - HEAD_PIVOT[0]) * HEAD_SPREAD;
+    offset[1] += Math.max(0, y - HEAD_PIVOT[1]) * HEAD_SPREAD;
+    offset[2] += (z - HEAD_PIVOT[2]) * HEAD_SPREAD;
+  } else if (LIMB_AXES[region]) {
+    const axis = LIMB_AXES[region];
+    const [axisX, axisZ] = limbAxisAt(axis, y);
+    // No ombro e no quadril o efeito some aos poucos, para a clavícula não ir contra o tórax
+    const weight = clamp((axis[0][0] - y) / LIMB_FADE_Y, 0, 1) * LIMB_SPREAD;
+    offset[0] += (x - resolveSideSign(entry, x, 0) * axisX) * weight;
+    offset[2] += (z - axisZ) * weight;
+  }
+  return offset;
+}
+
 /**
  * Calcula o deslocamento horizontal (eixo X) de cada sistema quando múltiplos
  * sistemas estão visíveis simultaneamente (modo Camadas).
@@ -176,22 +238,16 @@ export function computeMultiSystemOffsets(visibleSystems, intensity = 1) {
 }
 
 /**
- * Calcula offsets de separação anatômica controlada ("Separar peças" e "Separar peça")
- * para todas as estruturas de uma camada anatômica.
+ * Calcula os deslocamentos de cada estrutura de uma camada anatômica.
  *
- * - Agrupa e suaviza o deslocamento por regiões (Cabeça, Tronco, Membros Superiores e Inferiores).
- * - Prioriza abertura horizontal no eixo X e limita o eixo Y para a cabeça nunca cruzar
- *   a barra superior nem os pés atravessarem o anel do chão.
- * - Nos Músculos, usa fatores menores e mais coesos para evitar dispersão caótica.
+ * - `systemOffset` ("Separar peças"): vista explodida. Depende só da posição e da região da peça,
+ *   então é igual em qualquer sistema e mantém a ordem e a simetria do corpo.
+ * - `selectedOffset` ("Separar peça"): afasta uma peça sozinha, sem passar do chão nem do topo.
  */
-export function computeSystemExplodeOffsets(entries, options = {}) {
+export function computeSystemExplodeOffsets(entries) {
   const list = Array.from(entries ?? []);
   const result = new Map();
   if (list.length === 0) return result;
-
-  const system = options.system ?? list[0]?.system ?? 'skeletal';
-  const isMuscular = system === 'muscular';
-  const isOrgans = system === 'organs';
 
   let minX = Infinity;
   let minY = Infinity;
@@ -214,49 +270,7 @@ export function computeSystemExplodeOffsets(entries, options = {}) {
   const centerX = (minX + maxX) * 0.5;
   const centerY = (minY + maxY) * 0.5;
   const centerZ = (minZ + maxZ) * 0.5;
-  const spanY = Math.max(maxY - minY, 0.2);
   const maxAllowedTopY = maxY + MAX_HEAD_EXTRA_Y;
-
-  // Calcula o centro geométrico de cada região anatômica para separação coesa
-  const regionBounds = new Map();
-  const entryRegions = new Map();
-  for (const entry of list) {
-    const region = inferRegion(entry, centerX, minY, spanY);
-    entryRegions.set(entry.id, region);
-    const [fx, fy, fz] = entry.focusTarget ?? [centerX, centerY, centerZ];
-    let rb = regionBounds.get(region);
-    if (!rb) {
-      rb = {
-        minX: fx,
-        maxX: fx,
-        minY: fy,
-        maxY: fy,
-        minZ: fz,
-        maxZ: fz,
-      };
-      regionBounds.set(region, rb);
-    } else {
-      if (fx < rb.minX) rb.minX = fx;
-      if (fx > rb.maxX) rb.maxX = fx;
-      if (fy < rb.minY) rb.minY = fy;
-      if (fy > rb.maxY) rb.maxY = fy;
-      if (fz < rb.minZ) rb.minZ = fz;
-      if (fz > rb.maxZ) rb.maxZ = fz;
-    }
-  }
-
-  const regionCenters = new Map();
-  for (const [region, rb] of regionBounds.entries()) {
-    regionCenters.set(region, [
-      (rb.minX + rb.maxX) * 0.5,
-      (rb.minY + rb.maxY) * 0.5,
-      (rb.minZ + rb.maxZ) * 0.5,
-    ]);
-  }
-
-  // Fatores de escala: músculos ficam mais coesos e organizados
-  const regionalScale = isMuscular ? 0.68 : isOrgans ? 0.72 : 1.0;
-  const localScale = isMuscular ? 0.42 : isOrgans ? 0.68 : 0.85;
 
   for (const entry of list) {
     const [fx, fy, fz] = entry.focusTarget ?? [centerX, centerY, centerZ];
@@ -264,55 +278,9 @@ export function computeSystemExplodeOffsets(entries, options = {}) {
     const bMax = entry.bounds?.max ?? [fx, fy, fz];
     const maxDim = Math.max(bMax[0] - bMin[0], bMax[1] - bMin[1], bMax[2] - bMin[2], 0.02);
 
-    const region = entryRegions.get(entry.id) ?? 'trunk';
-    const [, regY, regZ] = regionCenters.get(region) ?? [centerX, centerY, centerZ];
-
     const rx = fx - centerX;
     const ry = fy - centerY;
     const rz = fz - centerZ;
-    const localY = fy - regY;
-    const localZ = fz - regZ;
-    const side = resolveSideSign(entry, fx, centerX);
-
-    let sx = 0;
-    let sy = 0;
-    let sz = 0;
-
-    if (isOrgans) {
-      // Vísceras: abertura horizontal limpa + profundidade discreta, quase sem deslocamento em Y
-      sx = rx * 0.62 * localScale + side * 0.045 * regionalScale;
-      sy = clamp(ry * 0.14 * localScale, -0.05, 0.055);
-      sz = localZ * 0.48 * localScale;
-    } else if (region === 'head') {
-      // Cabeça: elevação bem limitada para nunca cruzar a TopBar + leve abertura lateral/Z
-      sx = rx * 0.34 * localScale + side * 0.018 * regionalScale;
-      sy = 0.048 * regionalScale + clamp(localY * 0.12 * localScale, -0.015, 0.022);
-      sz = localZ * 0.28 * localScale;
-    } else if (region === 'upper_limb') {
-      // Membros superiores: abrem principalmente no eixo X, mantendo coesão do membro
-      sx = side * 0.17 * regionalScale + rx * 0.32 * localScale;
-      sy = 0.014 * regionalScale + clamp(localY * 0.05 * localScale, -0.015, 0.02);
-      sz = localZ * 0.16 * localScale;
-    } else if (region === 'lower_limb') {
-      // Membros inferiores: abrem lateralmente em X e preservam ordem vertical acima do chão
-      const legHeightNorm = clamp((fy - minY) / Math.max(spanY * 0.5, 0.2), 0, 1);
-      sx = side * 0.12 * regionalScale + rx * 0.28 * localScale;
-      sy = legHeightNorm * 0.024 * regionalScale;
-      sz = localZ * 0.14 * localScale;
-    } else {
-      // Tronco: ancorado em Y, abertura prioritariamente horizontal (X) e ântero-posterior (Z)
-      sx = rx * 0.52 * localScale + side * 0.03 * regionalScale;
-      sy = clamp(localY * 0.07 * localScale, -0.025, 0.03);
-      sz = localZ * 0.32 * localScale;
-    }
-
-    // Limites verticais rígidos: nunca abaixo do anel do chão nem acima do teto seguro
-    if (bMin[1] + sy < FLOOR_CLEARANCE) {
-      sy = FLOOR_CLEARANCE - bMin[1];
-    }
-    if (bMax[1] + sy > maxAllowedTopY) {
-      sy = maxAllowedTopY - bMax[1];
-    }
 
     // Offset para "Separar peça" individual
     const [dx, dy, dz] = normalizeVec3(rx, ry, rz, entry.id);
@@ -328,7 +296,7 @@ export function computeSystemExplodeOffsets(entries, options = {}) {
     }
 
     result.set(entry.id, {
-      systemOffset: [sx, sy, sz],
+      systemOffset: computeRadialOffset(entry),
       selectedOffset: [selX, selY, selZ],
     });
   }

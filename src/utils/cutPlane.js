@@ -8,6 +8,20 @@ export const DEFAULT_CUT_BOUNDS = {
   z: [-0.18, 0.18],
 };
 
+/** Limites do corpo com a vista explodida em 100%, medidos nos cinco modelos. */
+const EXPLODED_CUT_BOUNDS = {
+  x: [-0.82, 0.82],
+  y: [0.0, 2.6],
+  z: [-0.26, 0.43],
+};
+
+/** Faixa do corte no corpo inteiro; cresce junto com a vista explodida. */
+function getBodyCutRange(axis, explodeIntensity) {
+  const closed = DEFAULT_CUT_BOUNDS[axis] ?? DEFAULT_CUT_BOUNDS.x;
+  const open = EXPLODED_CUT_BOUNDS[axis] ?? EXPLODED_CUT_BOUNDS.x;
+  return closed.map((value, i) => value + (open[i] - value) * explodeIntensity);
+}
+
 export const INITIAL_CUT_STATE = {
   enabled: false,
   axis: 'x',
@@ -177,6 +191,7 @@ export function getCutRange(
   presetId,
   detachedOffsetsById = null,
   layerExplodeOffsets = null,
+  explodeIntensity = 0,
 ) {
   const preset = getCutPresetById(presetId);
   if (preset && preset.axis === axis && preset.range) {
@@ -198,7 +213,7 @@ export function getCutRange(
     }
   }
 
-  return DEFAULT_CUT_BOUNDS[axis] ?? DEFAULT_CUT_BOUNDS.x;
+  return getBodyCutRange(axis, explodeIntensity);
 }
 
 export function getDefaultCutPosition(
@@ -206,6 +221,7 @@ export function getDefaultCutPosition(
   selectedStructure,
   detachedOffsetsById = null,
   layerExplodeOffsets = null,
+  explodeIntensity = 0,
 ) {
   const shifted = computeShiftedCutBounds(
     selectedStructure,
@@ -217,7 +233,8 @@ export function getDefaultCutPosition(
     const value = shifted.focusTarget[idx];
     if (Number.isFinite(value)) return value;
   }
-  if (axis === 'y') return 1.25;
+  // Altura do tórax: 1,25 m com o corpo fechado
+  if (axis === 'y') return (1.25 / DEFAULT_CUT_BOUNDS.y[1]) * getBodyCutRange('y', explodeIntensity)[1];
   return 0;
 }
 

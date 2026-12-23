@@ -391,7 +391,6 @@ export function AnatomyCanvas({
   quizHighlightTone,
   hiddenIds,
   explodeMode,
-  explodeSystem,
   explodeIntensity = 0.5,
   layerExplodeOffsets,
   detachedOffsetsById = null,
@@ -623,13 +622,7 @@ export function AnatomyCanvas({
                   quizHighlightId={quizHighlightId}
                   quizHighlightTone={quizHighlightTone}
                   hiddenIds={hiddenIds}
-                  explodeMode={
-                    explodeMode === 'layers'
-                      ? 'layers'
-                      : explodeSystem === system
-                        ? explodeMode
-                        : 'none'
-                  }
+                  explodeMode={explodeMode}
                   explodeIntensity={explodeIntensity}
                   layerOffsetX={layerExplodeOffsets?.[system] ?? 0}
                   detachedOffsetsById={detachedOffsetsById}

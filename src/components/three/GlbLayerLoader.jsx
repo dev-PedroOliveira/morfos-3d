@@ -221,7 +221,7 @@ function GlbScene({
       }
     });
 
-    const computedOffsets = computeSystemExplodeOffsets(structuresMap.values(), { system });
+    const computedOffsets = computeSystemExplodeOffsets(structuresMap.values());
 
     const wrappersMap = new Map();
     for (const [partId, meshes] of partMeshesMap.entries()) {

@@ -39,6 +39,7 @@ import {
   getStructureCamera,
   getOrganSubsystemCamera,
   isOrgansOnlyView,
+  scaleCameraForExplode,
   isPosteriorStructure,
 } from './utils/camera';
 import {
@@ -279,8 +280,9 @@ export function App() {
   const [quizHighlightTone, setQuizHighlightTone] = useState(null);
   const [hiddenIds, setHiddenIds] = useState([]);
   const [explodeMode, setExplodeMode] = useState('none');
-  const [explodeSystem, setExplodeSystem] = useState(null);
   const [explodeIntensity, setExplodeIntensity] = useState(DEFAULT_EXPLODE_INTENSITY);
+  // Quanto o corpo está aberto agora; 0 quando as peças estão no lugar
+  const activeExplodeIntensity = explodeMode === 'all' ? explodeIntensity : 0;
   const [detachedOffsetsById, setDetachedOffsetsById] = useState({});
   const [cutState, setCutState] = useState(INITIAL_CUT_STATE);
   const [cutPanelOpen, setCutPanelOpen] = useState(false);
@@ -367,6 +369,25 @@ export function App() {
         ? computeMultiSystemOffsets(visibleSystems, explodeIntensity)
         : null,
     [explodeIntensity, explodeMode, visibleSystems],
+  );
+
+  // Deslocamento atual da peça no palco (separada ou em vista explodida)
+  const getStageOffset = useCallback(
+    (structure) => {
+      const detachedOffset = detachedOffsetsById[structure.id];
+      if (explodeMode === 'layers') {
+        const baseLayerX = layerExplodeOffsets?.[structure.system] ?? 0;
+        return detachedOffset
+          ? [baseLayerX + detachedOffset[0], detachedOffset[1], detachedOffset[2]]
+          : [baseLayerX, 0, 0];
+      }
+      if (detachedOffset) return detachedOffset;
+      if (explodeMode === 'all') {
+        return (structure.explodeOffset ?? [0, 0, 0]).map((value) => value * explodeIntensity);
+      }
+      return [0, 0, 0];
+    },
+    [detachedOffsetsById, explodeIntensity, explodeMode, layerExplodeOffsets],
   );
 
   const currentSystem =
@@ -568,16 +589,24 @@ export function App() {
     [cutTargetStructures, quizStatus, t.quizIdentifyPill],
   );
   const activeCutLayerOffsets = explodeMode === 'layers' ? layerExplodeOffsets : null;
+  // Na vista explodida, o corte mira onde as peças estão agora
+  const cutOffsetsById = useMemo(
+    () =>
+      explodeMode === 'all'
+        ? Object.fromEntries(cutTargetStructures.map((item) => [item.id, getStageOffset(item)]))
+        : detachedOffsetsById,
+    [cutTargetStructures, detachedOffsetsById, explodeMode, getStageOffset],
+  );
   const cutFocusBounds = useMemo(() => {
     if (!clipSelectedOnly || cutTargetStructures.length === 0) return null;
     return (
       computeShiftedCutBounds(
         cutTargetStructures,
-        detachedOffsetsById,
+        cutOffsetsById,
         activeCutLayerOffsets,
       )?.bounds ?? null
     );
-  }, [activeCutLayerOffsets, clipSelectedOnly, cutTargetStructures, detachedOffsetsById]);
+  }, [activeCutLayerOffsets, clipSelectedOnly, cutOffsetsById, cutTargetStructures]);
   const tutorStructure = useMemo(() => {
     if (selectedStructure) return selectedStructure;
     if (activeLabSpecimen) {
@@ -706,15 +735,23 @@ export function App() {
     ],
   );
 
-  const focusCamera = useCallback((structure, getCamera = getStructureCamera) => {
+  const getStagedCamera = useCallback(
+    (structure) =>
+      getExplodedStructureCamera(structure, 'selected', 1, 0, getStageOffset(structure)),
+    [getStageOffset],
+  );
+
+  // Sem `getCamera`, mira na posição atual da peça; quem passa a sua cuida do deslocamento
+  const focusCamera = useCallback((structure, getCamera = null) => {
     if (!structure.focusTarget) {
       pendingFocusRef.current = { id: structure.id, getCamera };
       return;
     }
     pendingFocusRef.current = null;
     cameraSeq.current += 1;
-    setCameraCommand({ id: cameraSeq.current, ...getCamera(structure) });
-  }, []);
+    const cam = getCamera ? getCamera(structure) : getStagedCamera(structure);
+    setCameraCommand({ id: cameraSeq.current, ...cam });
+  }, [getStagedCamera]);
 
   useEffect(() => {
     const pending = pendingFocusRef.current;
@@ -757,7 +794,6 @@ export function App() {
       setUndoNotice(null);
       setExplodeMode('none');
       setDetachedOffsetsById({});
-      setExplodeSystem(null);
       setCutState(INITIAL_CUT_STATE);
       setCutPanelOpen(false);
       setActiveLabSpecimenId(null);
@@ -775,25 +811,6 @@ export function App() {
       }
     },
     [anyGlbLoaded, availableGlbs, explodeMode, organsOnlyView, t],
-  );
-
-  // Deslocamento atual da peça no palco (separada ou em vista explodida)
-  const getStageOffset = useCallback(
-    (structure) => {
-      const detachedOffset = detachedOffsetsById[structure.id];
-      if (explodeMode === 'layers') {
-        const baseLayerX = layerExplodeOffsets?.[structure.system] ?? 0;
-        return detachedOffset
-          ? [baseLayerX + detachedOffset[0], detachedOffset[1], detachedOffset[2]]
-          : [baseLayerX, 0, 0];
-      }
-      if (detachedOffset) return detachedOffset;
-      if (explodeSystem === structure.system && explodeMode === 'all') {
-        return (structure.explodeOffset ?? [0, 0, 0]).map((value) => value * explodeIntensity);
-      }
-      return [0, 0, 0];
-    },
-    [detachedOffsetsById, explodeIntensity, explodeMode, explodeSystem, layerExplodeOffsets],
   );
 
   // Mostra a estrutura somando ao que a pessoa montou; o que mudar é avisado e pode ser desfeito
@@ -863,7 +880,7 @@ export function App() {
           const placed = findPlacedLandmark(item, landmark.id);
           return placed
             ? getLandmarkCamera(placed, getStageOffset(item))
-            : getStructureCamera(item);
+            : getStagedCamera(item);
         });
       } else {
         focusCamera(structure);
@@ -876,6 +893,7 @@ export function App() {
       appMode,
       focusCamera,
       getStageOffset,
+      getStagedCamera,
       hiddenIds,
       layers,
       markSelectionSource,
@@ -922,11 +940,21 @@ export function App() {
         }));
       }
 
-      const cam = getOrganSubsystemCamera(nextSubsystem);
+      const cam = scaleCameraForExplode(
+        getOrganSubsystemCamera(nextSubsystem),
+        activeExplodeIntensity,
+        { showsFeet: false },
+      );
       cameraSeq.current += 1;
       setCameraCommand({ id: cameraSeq.current, ...cam });
     },
-    [activeOrganSubsystem, layers.skeletal?.opacity, layers.skeletal?.visible, selectedStructure],
+    [
+      activeExplodeIntensity,
+      activeOrganSubsystem,
+      layers.skeletal?.opacity,
+      layers.skeletal?.visible,
+      selectedStructure,
+    ],
   );
 
   const handleQuizCorrect = useCallback((id) => {
@@ -1148,7 +1176,7 @@ export function App() {
             : [baseLayerX, 0, 0];
         } else if (detachedOffset) {
           offset = detachedOffset;
-        } else if (explodeSystem === targetOwner.system && explodeMode === 'all') {
+        } else if (explodeMode === 'all') {
           const [ox, oy, oz] = targetOwner.explodeOffset ?? [0, 0, 0];
           offset = [ox * explodeIntensity, oy * explodeIntensity, oz * explodeIntensity];
         }
@@ -1162,7 +1190,6 @@ export function App() {
       detachedOffsetsById,
       explodeIntensity,
       explodeMode,
-      explodeSystem,
       layerExplodeOffsets,
       markSelectionSource,
       selectedId,
@@ -1302,7 +1329,11 @@ export function App() {
         setSelectedId(null);
         return;
       }
-      const cam = getPresetCamera(preset, { organsOnly: organsOnlyView });
+      const cam = scaleCameraForExplode(
+        getPresetCamera(preset, { organsOnly: organsOnlyView }),
+        activeExplodeIntensity,
+        { showsFeet: !organsOnlyView },
+      );
       cameraSeq.current += 1;
       setCameraCommand({ id: cameraSeq.current, ...cam });
       if (preset === 'reset') {
@@ -1311,7 +1342,7 @@ export function App() {
         setIsolatedId(null);
       }
     },
-    [activeLabSpecimen, organsOnlyView],
+    [activeExplodeIntensity, activeLabSpecimen, organsOnlyView],
   );
 
   const handleToggleIsolate = useCallback(() => {
@@ -1351,7 +1382,6 @@ export function App() {
       setUndoNotice(null);
       setExplodeMode('none');
       setDetachedOffsetsById({});
-      setExplodeSystem(null);
       setCutState(INITIAL_CUT_STATE);
       setCutPanelOpen(false);
       setActiveLabSpecimenId(null);
@@ -1416,7 +1446,6 @@ export function App() {
       setIsolatedId(config.mode === 'identify' ? queue[0].id : null);
       setExplodeMode('none');
       setDetachedOffsetsById({});
-      setExplodeSystem(null);
       setCutState(INITIAL_CUT_STATE);
       setCutPanelOpen(false);
       setLayersPanelOpen(false);
@@ -1432,7 +1461,8 @@ export function App() {
       setSelectedId(null);
       setActiveLandmarkId(null);
       if (config.mode === 'identify') {
-        focusCamera(queue[0]);
+        // A separação está sendo desfeita: mira na posição original
+        focusCamera(queue[0], getStructureCamera);
       }
     },
     [
@@ -1703,7 +1733,6 @@ export function App() {
     // Se estava em separação de sistema inteiro ('all'), limpa para não somar offsets
     if (explodeMode === 'all') {
       setExplodeMode('none');
-      setExplodeSystem(null);
     }
 
     setDetachedOffsetsById((prev) => {
@@ -1769,14 +1798,12 @@ export function App() {
 
   const handleExplodeSystem = useCallback(() => {
     if (visibleSystems.length === 0 && !currentSystem) return;
-    const isMultiSystem = visibleSystems.length > 1;
-    const nextMode = isMultiSystem ? 'layers' : 'all';
+    const nextMode = 'all';
     const nextIntensity = DEFAULT_EXPLODE_INTENSITY;
 
     // Devolve peças destacadas ao ativar modo Expandido para evitar conflito visual
     setDetachedOffsetsById({});
     setExplodeMode(nextMode);
-    setExplodeSystem(isMultiSystem ? null : (visibleSystems[0] ?? currentSystem));
     setExplodeIntensity(nextIntensity);
     setIsolatedId([]);
 
@@ -1809,7 +1836,6 @@ export function App() {
 
   const handleRestoreExploded = useCallback(() => {
     setExplodeMode('none');
-    setExplodeSystem(null);
     setDetachedOffsetsById({});
     setIsolatedId([]);
     const cam = getPresetCamera('reset', { organsOnly: organsOnlyView });
@@ -1898,8 +1924,9 @@ export function App() {
     const defaultPosition = getDefaultCutPosition(
       cutState.axis,
       cutTargetStructures,
-      detachedOffsetsById,
+      cutOffsetsById,
       activeCutLayerOffsets,
+      activeExplodeIntensity,
     );
     setCutState((prev) => ({
       ...prev,
@@ -1910,11 +1937,12 @@ export function App() {
     setCutPanelOpen(true);
   }, [
     activeCutLayerOffsets,
+    activeExplodeIntensity,
     activeLabSpecimenId,
+    cutOffsetsById,
     cutState.axis,
     cutState.enabled,
     cutTargetStructures,
-    detachedOffsetsById,
     quizStatus,
   ]);
 
@@ -1923,8 +1951,9 @@ export function App() {
       const defaultPosition = getDefaultCutPosition(
         axis,
         cutTargetStructures,
-        detachedOffsetsById,
+        cutOffsetsById,
         activeCutLayerOffsets,
+        activeExplodeIntensity,
       );
       setCutState((prev) => ({
         ...prev,
@@ -1934,7 +1963,7 @@ export function App() {
         presetId: null,
       }));
     },
-    [activeCutLayerOffsets, cutTargetStructures, detachedOffsetsById],
+    [activeCutLayerOffsets, activeExplodeIntensity, cutOffsetsById, cutTargetStructures],
   );
 
   const handleChangeCutPosition = useCallback((position) => {
@@ -1993,7 +2022,6 @@ export function App() {
     setUndoNotice(null);
     setExplodeMode('none');
     setDetachedOffsetsById({});
-    setExplodeSystem(null);
 
     setCutState({
       enabled: true,
@@ -2095,10 +2123,8 @@ export function App() {
       setNoticeText(null);
 
       if (explodeMode === 'all' || explodeMode === 'layers') {
-        const nextMode =
-          visibleNow.length > 1 ? 'layers' : visibleNow.length === 1 ? 'all' : 'none';
+        const nextMode = visibleNow.length > 0 ? 'all' : 'none';
         setExplodeMode(nextMode);
-        setExplodeSystem(nextMode === 'all' ? visibleNow[0] : null);
         const cam = getExplodeFramingCamera({
           visibleSystems: visibleNow,
           explodeMode: nextMode,
@@ -2153,7 +2179,6 @@ export function App() {
     setActivatedSystems((prev) => (prev.skeletal ? prev : { ...prev, skeletal: true }));
     setExplodeMode('none');
     setDetachedOffsetsById({});
-    setExplodeSystem(null);
     setNoticeText(null);
 
     if (wasOrgansOnly || wasExploded) {
@@ -2206,7 +2231,6 @@ export function App() {
     setUndoNotice(null);
     setExplodeMode('none');
     setDetachedOffsetsById({});
-    setExplodeSystem(null);
     cameraSeq.current += 1;
     setCameraCommand({ id: cameraSeq.current, ...specimen.defaultCamera });
   }, []);
@@ -2362,7 +2386,6 @@ export function App() {
           quizHighlightTone={quizHighlightId ? quizHighlightTone : 'target'}
           hiddenIds={hiddenIds}
           explodeMode={explodeMode}
-          explodeSystem={explodeSystem}
           explodeIntensity={explodeIntensity}
           layerExplodeOffsets={layerExplodeOffsets}
           detachedOffsetsById={detachedOffsetsById}
@@ -2419,8 +2442,9 @@ export function App() {
           selectedId={selectedId}
           selectedStructure={selectedStructure}
           cutTargetStructures={cutPanelTargets}
-          detachedOffsetsById={detachedOffsetsById}
+          detachedOffsetsById={cutOffsetsById}
           layerExplodeOffsets={activeCutLayerOffsets}
+          explodeIntensity={activeExplodeIntensity}
           studyDockOpen={studyDockOpen}
           onChangeAxis={handleChangeCutAxis}
           onChangePosition={handleChangeCutPosition}

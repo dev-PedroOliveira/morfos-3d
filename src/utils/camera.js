@@ -1,4 +1,4 @@
-import { LAYER_SPACING_X } from './explode.js';
+import { LAYER_SPACING_X, getExplodedHeightScale } from './explode.js';
 
 export const DEFAULT_CAMERA_POS = [0, 1.08, 2.88];
 export const DEFAULT_CAMERA_TARGET = [0, 0.96, 0];
@@ -28,6 +28,22 @@ export function getOrganSubsystemCamera(subsystemId) {
 
 export function isOrgansOnlyView(visibleSystems) {
   return Array.isArray(visibleSystems) && visibleSystems.length === 1 && visibleSystems[0] === 'organs';
+}
+
+/**
+ * Recua e reposiciona uma câmera para caber a vista explodida.
+ * `showsFeet`: no corpo inteiro, mira um pouco abaixo para os pés não ficarem atrás da barra.
+ * Nas vistas só de órgãos isso esconderia o topo atrás dos filtros.
+ */
+export function scaleCameraForExplode({ position, target }, intensity, { showsFeet = true } = {}) {
+  if (!(intensity > 0)) return { position: [...position], target: [...target] };
+  const scale = getExplodedHeightScale(intensity);
+  const distance = scale * 1.1;
+  const y = (value) => (value - (showsFeet ? 0.07 : 0)) * scale;
+  return {
+    position: [position[0] * distance, y(position[1]), position[2] * distance],
+    target: [target[0], y(target[1]), target[2]],
+  };
 }
 
 export function getPresetCamera(preset, { organsOnly = false } = {}) {
@@ -85,20 +101,9 @@ export function getExplodeFramingCamera({
     };
   }
 
-  // Separação de 1 sistema
-  if (organsOnly) {
-    const dist = 1.62 + clampedIntensity * 0.48;
-    return {
-      position: [0, 1.19, dist],
-      target: [0, 1.14, 0],
-    };
-  }
-
-  const dist = 2.94 + clampedIntensity * 0.52;
-  return {
-    position: [0, 1.06, dist],
-    target: [0, 0.95, 0],
-  };
+  return scaleCameraForExplode(getPresetCamera('front', { organsOnly }), clampedIntensity, {
+    showsFeet: !organsOnly,
+  });
 }
 
 const MIN_STRUCTURE_FOCUS_DIST = 0.28;

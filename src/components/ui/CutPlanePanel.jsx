@@ -14,6 +14,7 @@ export function CutPlanePanel({
   cutTargetStructures = null,
   detachedOffsetsById = null,
   layerExplodeOffsets = null,
+  explodeIntensity = 0,
   studyDockOpen,
   onChangeAxis,
   onChangePosition,
@@ -35,6 +36,7 @@ export function CutPlanePanel({
     cutState.presetId,
     detachedOffsetsById,
     layerExplodeOffsets,
+    explodeIntensity,
   );
   const clampedPos = Math.min(Math.max(cutState.position, min), max);
   const cmLabel = `${(clampedPos * 100).toFixed(1)} cm`;

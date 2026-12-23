@@ -5,6 +5,7 @@ import {
   getPresetCamera,
   ORGANS_CAMERA_POS,
   ORGANS_CAMERA_TARGET,
+  scaleCameraForExplode,
 } from '../src/utils/camera.js';
 import {
   computeMultiSystemOffsets,
@@ -92,31 +93,64 @@ test('abertura lateral dos pés é simétrica mesmo com muitas peças na cabeça
   assert.ok(Math.abs(leftOff[1] - rightOff[1]) < 0.001, 'altura Y dos pés deve ser igual');
 });
 
-test('cabeça respeita limite vertical máximo para não cruzar a barra superior', () => {
-  const entries = makeBodyEntries();
-  const maxOriginalY = Math.max(...entries.map((e) => e.bounds.max[1]));
-  const offsets = computeSystemExplodeOffsets(entries, { system: 'skeletal' });
+const offsetOf = (entry) => computeSystemExplodeOffsets([entry]).get(entry.id).systemOffset;
+const piece = (id, focusTarget, region) => ({ id, focusTarget, region });
 
+test('vista explodida abre nos três eixos, para longe do corpo', () => {
+  assert.ok(offsetOf(piece('Parietal bone.l', [0.05, 1.65, 0], 'head'))[1] > 0.3, 'a cabeça sobe');
+  assert.ok(offsetOf(piece('hand.l', [0.3, 0.72, 0.05], 'upper_limb'))[0] > 0.2, 'a mão vai para fora');
+  assert.ok(offsetOf(piece('front', [0, 1.2, 0.1], 'trunk'))[2] > 0.05, 'o que está na frente avança');
+  assert.ok(offsetOf(piece('back', [0, 1.2, -0.1], 'trunk'))[2] < -0.05, 'o que está atrás recua');
+});
+
+test('nenhuma peça troca de lado nem de ordem vertical', () => {
+  const entries = makeBodyEntries();
+  const offsets = computeSystemExplodeOffsets(entries);
+  const finalOf = (entry) => entry.focusTarget.map((v, i) => v + offsets.get(entry.id).systemOffset[i]);
   for (const entry of entries) {
-    const { systemOffset } = offsets.get(entry.id);
-    assert.ok(
-      entry.bounds.max[1] + systemOffset[1] <= maxOriginalY + 0.0801,
-      `${entry.id} subiu além do limite superior seguro`,
-    );
+    assert.equal(Math.sign(finalOf(entry)[0]), Math.sign(entry.focusTarget[0]), entry.id);
+  }
+  const [head, leg, foot] = ['brain_0', 'leg_long.l', 'foot_small.l'].map(
+    (id) => finalOf(entries.find((entry) => entry.id === id))[1],
+  );
+  assert.ok(head > leg && leg > foot);
+});
+
+test('pares esquerdo e direito abrem de forma simétrica', () => {
+  for (const [region, x, y, z] of [
+    ['head', 0.05, 1.6, 0.03],
+    ['trunk', 0.1, 1.2, 0.04],
+    ['upper_limb', 0.24, 1, 0],
+    ['lower_limb', 0.12, 0.5, -0.04],
+  ]) {
+    const [lx, ly, lz] = offsetOf(piece('p.l', [x, y, z], region));
+    const [rx, ry, rz] = offsetOf(piece('p.r', [-x, y, z], region));
+    assert.ok(Math.abs(lx + rx) < 1e-9 && Math.abs(ly - ry) < 1e-9 && Math.abs(lz - rz) < 1e-9, region);
   }
 });
 
-test('músculos têm separação mais contida e organizada que ossos', () => {
-  const entries = makeBodyEntries();
-  const boneOffsets = computeSystemExplodeOffsets(entries, { system: 'skeletal' });
-  const muscleOffsets = computeSystemExplodeOffsets(entries, { system: 'muscular' });
+test('a mesma posição abre igual em qualquer sistema, para as camadas ficarem encaixadas', () => {
+  const others = makeBodyEntries();
+  const bone = { ...piece('bone', [0.1, 0.5, 0.02], 'lower_limb'), system: 'skeletal' };
+  const muscle = { ...piece('muscle', [0.1, 0.5, 0.02], 'lower_limb'), system: 'muscular' };
+  assert.deepEqual(
+    computeSystemExplodeOffsets([bone]).get('bone').systemOffset,
+    computeSystemExplodeOffsets([...others, muscle]).get('muscle').systemOffset,
+  );
+});
 
-  const boneLegX = Math.abs(boneOffsets.get('leg_long.l').systemOffset[0]);
-  const muscleLegX = Math.abs(muscleOffsets.get('leg_long.l').systemOffset[0]);
+test('câmera acompanha a vista explodida', () => {
+  const front = getPresetCamera('front');
+  assert.deepEqual(scaleCameraForExplode(front, 0), front);
+  const open = scaleCameraForExplode(front, 1);
+  assert.ok(open.position[2] > front.position[2], 'fica mais longe');
+  assert.ok(open.target[1] > front.target[1], 'fica mais alta');
 
+  // Só com órgãos não há pés para mostrar: a mira sobe para o topo caber abaixo dos filtros
+  const organs = getPresetCamera('front', { organsOnly: true });
   assert.ok(
-    muscleLegX < boneLegX,
-    'deslocamento lateral dos músculos deve ser menor que o dos ossos',
+    scaleCameraForExplode(organs, 1, { showsFeet: false }).target[1] >
+      scaleCameraForExplode(organs, 1).target[1],
   );
 });
 

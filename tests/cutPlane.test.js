@@ -47,6 +47,16 @@ test('getCutRange uses preset range, selected structure bounds, or defaults', ()
   assert.equal(getCutPresetById('unknown'), null);
 });
 
+test('faixa do corte acompanha a vista explodida', () => {
+  assert.deepEqual(getCutRange('y', null, null), [0, 1.78]);
+  assert.equal(getDefaultCutPosition('y', null), 1.25);
+  // Medido nos modelos: aberto em 100%, o corpo vai até 2,54 m de altura e 0,80 m para cada lado
+  assert.ok(getCutRange('y', null, null, null, null, 1)[1] > 2.54);
+  assert.ok(getCutRange('y', null, null, null, null, 0.5)[1] > 2.12);
+  assert.ok(getCutRange('x', null, null, null, null, 1)[1] > 0.8);
+  assert.ok(getDefaultCutPosition('y', null, null, null, 1) > 1.25);
+});
+
 test('every cut preset references only valid anatomical system keys', () => {
   const validSystems = new Set(['skeletal', 'muscular', 'vascular', 'nervous', 'organs']);
   for (const preset of CUT_PRESETS) {
