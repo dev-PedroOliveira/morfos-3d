@@ -6,6 +6,7 @@ import {
   ensureDistinctChoices,
   filterQuizCandidates,
   getQuizName,
+  getQuizViewportInsets,
   hideQuizNames,
   isSameQuizAnswer,
   maskQuizAnswer,
@@ -116,4 +117,17 @@ test('alvos do corte perdem o nome e mantêm a posição', () => {
     assert.equal(getQuizName(hidden, language), 'Estrutura destacada');
   }
   assert.equal(target.names.pt, 'Fêmur Esquerdo');
+});
+
+test('insets seguem a borda que o painel cobre', () => {
+  const none = { top: 0, right: 0, bottom: 0, left: 0 };
+  assert.deepEqual(getQuizViewportInsets(null, 360, 640), none);
+  assert.deepEqual(getQuizViewportInsets({ top: 420.4, left: 8, right: 352 }, 360, 640), {
+    ...none,
+    bottom: 220,
+  });
+  assert.deepEqual(getQuizViewportInsets({ top: 64, left: 16, right: 360 }, 1440, 900), {
+    ...none,
+    left: 360,
+  });
 });

@@ -75,6 +75,7 @@ import {
   filterQuizCandidates,
   hideQuizNames,
   isSameQuizAnswer,
+  NO_INSETS,
   shuffleItems,
 } from './utils/quizLogic';
 import {
@@ -248,6 +249,7 @@ export function App() {
   const [noticeText, setNoticeText] = useState(null);
   const [quizStatus, setQuizStatus] = useState('idle');
   const [quizMinimized, setQuizMinimized] = useState(false);
+  const [quizInsets, setQuizInsets] = useState(NO_INSETS);
   const [quizConfig, setQuizConfig] = useState({
     system: 'skeletal',
     region: null,
@@ -2243,6 +2245,7 @@ export function App() {
         onSelectSectionStructure={handleSelectLabPin}
         onSelectLandmark={handleSelectLandmark}
         onCatalogDiscovered={handleCatalogDiscovered}
+        viewportInsets={quizInsets}
       />
 
       {!cleanCaptureMode && appMode === 'whole_body' && (
@@ -2528,6 +2531,7 @@ export function App() {
             onMinimize={() => setQuizMinimized(true)}
             onExpand={() => setQuizMinimized(false)}
             onReview={handleReviewStructure}
+            onInsetsChange={setQuizInsets}
           />
         </Suspense>
       )}

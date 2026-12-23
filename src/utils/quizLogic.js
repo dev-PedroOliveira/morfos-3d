@@ -139,3 +139,17 @@ export function maskQuizAnswer(text, target) {
 export function hideQuizNames(structures, label) {
   return structures.map((item) => ({ ...item, names: { pt: label, en: label, la: label } }));
 }
+
+export const NO_INSETS = Object.freeze({ top: 0, right: 0, bottom: 0, left: 0 });
+
+/**
+ * Área coberta pelo painel, em px por borda. Painel largo (celular) fica embaixo;
+ * estreito (desktop) fica à esquerda. Minimizado não cobre a cena.
+ */
+export function getQuizViewportInsets(rect, viewportWidth, viewportHeight) {
+  if (!rect || !(viewportWidth > 0) || !(viewportHeight > 0)) return NO_INSETS;
+  if (rect.right - rect.left > viewportWidth / 2) {
+    return { ...NO_INSETS, bottom: Math.max(0, Math.round(viewportHeight - rect.top)) };
+  }
+  return { ...NO_INSETS, left: Math.max(0, Math.round(rect.right)) };
+}
