@@ -532,6 +532,18 @@ const GROUP_DESCRIPTIONS = {
   },
 };
 
+// Ordinais latinos por gênero. A TA2 numera costelas, metacarpais e metatarsais assim.
+const ORDINAL_STEMS_LA = {
+  First: 'prim', Second: 'secund', Third: 'terti', Fourth: 'quart', Fifth: 'quint', Sixth: 'sext',
+  Seventh: 'septim', Eighth: 'octav', Ninth: 'non', Tenth: 'decim', Eleventh: 'undecim', Twelfth: 'duodecim',
+};
+
+function ordinalLa(ordinal, ending) {
+  const key = ordinal[0].toUpperCase() + ordinal.slice(1).toLowerCase();
+  const stem = ORDINAL_STEMS_LA[key];
+  return stem ? `${stem}${ending}` : null;
+}
+
 function translatePatternBone(baseName) {
   // Costelas: "First rib" .. "Twelfth rib"
   const ribMatch = baseName.match(/^([A-Za-z]+) rib$/);
@@ -541,7 +553,7 @@ function translatePatternBone(baseName) {
     return {
       pt: `${ordPt.replace(/o\(a\)/g, 'a')} Costela`,
       en: `${ORDINALS_EN[ord] ?? ord} Rib`,
-      la: `Costa (${ord})`,
+      la: ordinalLa(ord, 'a') && `Costa ${ordinalLa(ord, 'a')}`,
       region: 'trunk',
       group: 'thorax',
     };
@@ -555,7 +567,7 @@ function translatePatternBone(baseName) {
     return {
       pt: `Cartilagem Costal da ${ordPt} Costela`,
       en: `Costal Cartilage of ${ORDINALS_EN[key] ?? key} Rib`,
-      la: `Cartilago costalis`,
+      la: ordinalLa(key, 'ae') && `Cartilago costalis costae ${ordinalLa(key, 'ae')}`,
       region: 'trunk',
       group: 'thorax',
     };
@@ -588,7 +600,7 @@ function translatePatternBone(baseName) {
     return {
       pt: `${ordPt} ${isFoot ? 'Metatarso' : 'Metacarpo'}`,
       en: `${ORDINALS_EN[ord] ?? ord} ${isFoot ? 'Metatarsal' : 'Metacarpal'}`,
-      la: `Os ${isFoot ? 'metatarsale' : 'metacarpale'}`,
+      la: ordinalLa(ord, 'um') && `Os ${ordinalLa(ord, 'um')} ${isFoot ? 'metatarsi' : 'metacarpi'}`,
       region: isFoot ? 'lower_limb' : 'upper_limb',
       group: isFoot ? 'foot' : 'hand',
     };
@@ -609,7 +621,7 @@ function translatePatternBone(baseName) {
     return {
       pt: `${segPt} do ${fingerNum} Dedo ${isFoot ? 'do Pé' : 'da Mão'}`,
       en: `${seg} Phalanx of ${fingerNum} ${isFoot ? 'Toe' : 'Finger'}`,
-      la: `${segLa} digiti ${isFoot ? 'pedis' : 'manus'}`,
+      la: ordinalLa(ordRaw, 'i') && `${segLa} digiti ${ordinalLa(ordRaw, 'i')} ${isFoot ? 'pedis' : 'manus'}`,
       region: isFoot ? 'lower_limb' : 'upper_limb',
       group: isFoot ? 'foot' : 'hand',
     };
@@ -634,7 +646,7 @@ function translatePatternBone(baseName) {
       return {
         pt: `Dente ${mapped.pt} ${archPt}`,
         en: baseName,
-        la: mapped.la,
+        la: `${mapped.la} ${arch === 'Upper' ? 'superior' : 'inferior'}`,
         region: 'head',
         group: 'teeth',
       };
@@ -1057,24 +1069,24 @@ function formatPortugueseSide(ptBase, side) {
 }
 
 function formatLatinSide(laBase, side) {
-  if (!side) return '';
+  if (!side || !laBase) return '';
   if (/^(Nodi|Nervi|Rami|Nuclei|Gyri|Sulci)\b/i.test(laBase)) {
     return side === 'l' ? ' sinistri' : ' dextri';
   }
-  if (/^(Arteriae|Venae|Valvulae|Cuspides|Radices|Fibrae|Divisiones)\b/i.test(laBase)) {
+  if (/^(Arteriae|Venae|Cellulae|Valvulae|Cuspides|Radices|Fibrae|Divisiones)\b/i.test(laBase)) {
     return side === 'l' ? ' sinistrae' : ' dextrae';
   }
-  if (/^Ganglia\b/i.test(laBase)) {
+  if (/^(Ganglia|Ossa)\b/i.test(laBase)) {
     return side === 'l' ? ' sinistra' : ' dextra';
   }
   if (
-    /^(Arteria|Vena|Valva|Valvula|Cuspis|Bifurcatio|Anastomosis|Clavicula|Scapula|Patella|Tibia|Fibula|Ulna|Costa|Maxilla|Cartilago|Phalanx|Glandula|Fascia|Bursa|Concha|Aponeurosis|Oliva|Pyramis|Pons|Basis|Fossa|Insula|Stria|Substantia|Ala|Tonsilla|Radix|Membrana|Cochlea|Tuba|Ampulla|Pars|Pelvis|Divisio|Camera|Cornea|Iris|Retina|Sclera|Chorda|Commissura|Cauda|Lingula|Uvula|Medulla|Lens|Formatio)\b/i.test(
+    /^(Arteria|Vena|Valva|Valvula|Cuspis|Bifurcatio|Anastomosis|Clavicula|Scapula|Patella|Tibia|Fibula|Ulna|Costa|Maxilla|Cartilago|Phalanx|Glandula|Fascia|Bursa|Concha|Aponeurosis|Oliva|Pyramis|Incus|Epididymis|Basis|Fossa|Insula|Stria|Substantia|Ala|Tonsilla|Radix|Membrana|Cochlea|Tuba|Ampulla|Pars|Pelvis|Divisio|Camera|Cornea|Iris|Retina|Sclera|Chorda|Commissura|Cauda|Lingula|Uvula|Medulla|Lens|Formatio)\b/i.test(
       laBase,
     )
   ) {
     return side === 'l' ? ' sinistra' : ' dextra';
   }
-  if (/^(Femur|Os\b|Rete|Atrium|Ligamentum|Retinaculum|Septum|Corpus|Tentorium|Chiasma|Putamen|Vestibulum|Ganglion|Cornu|Segmentum|Folium|Tuber|Planum)\b/i.test(laBase)) {
+  if (/^(Femur|Os\b|Rete|Atrium|Ligamentum|Retinaculum|Septum|Corpus|Tentorium|Chiasma|Putamen|Vestibulum|Ganglion|Cornu|Segmentum|Folium|Tuber|Planum|Mesencephalon)\b/i.test(laBase)) {
     return side === 'l' ? ' sinistrum' : ' dextrum';
   }
   return side === 'l' ? ' sinister' : ' dexter';
@@ -1111,7 +1123,7 @@ export function resolveDynamicAnatomyEntry(meshName, system = 'skeletal') {
 
   const ptName = `${ptBase}${sidePt}`;
   const enName = `${sideEn}${pattern?.en ?? baseName}`;
-  const laName = `${laBase}${sideLa}`;
+  const laName = laBase ? `${laBase}${sideLa}` : null;
   const group = pattern?.group ?? (system === 'skeletal' ? 'skull' : 'muscle');
   const region = pattern?.region ?? 'trunk';
   const desc = GROUP_DESCRIPTIONS[group] ?? GROUP_DESCRIPTIONS.skull;
@@ -1128,6 +1140,8 @@ export function resolveDynamicAnatomyEntry(meshName, system = 'skeletal') {
     },
     summary: desc.summary,
     functionText: desc.functionText,
+    // O texto descreve o grupo, não a peça: quem o exibe precisa dizer isso.
+    summaryScope: 'group',
     connections: [],
     focusTarget: [0, 1.0, 0],
   };
