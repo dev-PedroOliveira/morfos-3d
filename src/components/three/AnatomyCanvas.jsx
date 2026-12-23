@@ -191,7 +191,11 @@ function FloatingLabel({ structure, activeLandmark, anatomyLanguage, showLatinSu
     ? getAnatomyName(activeLandmark, anatomyLanguage)
     : getAnatomyName(structure, anatomyLanguage);
   const latinName = activeLandmark ? activeLandmark.names.la : structure.names.la;
-  const showLatin = showLatinSubtitle && anatomyLanguage !== 'la' && latinName !== primaryName;
+  const showLatin =
+    showLatinSubtitle &&
+    anatomyLanguage !== 'la' &&
+    Boolean(latinName) &&
+    latinName !== primaryName;
 
   return (
     <group ref={groupRef}>
