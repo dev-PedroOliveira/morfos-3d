@@ -492,10 +492,7 @@
             "en": "Hard palate",
             "la": "Palatum durum"
           },
-          "pin2d": [
-            -0.15,
-            0.93
-          ],
+          "pin2d": [-0.18, 0.962],
           "pin": null,
           "camera": null,
           "summary": {
@@ -528,10 +525,7 @@
             "en": "Soft palate & Uvula",
             "la": "Palatum molle et Uvula palatina"
           },
-          "pin2d": [
-            -0.045,
-            0.93
-          ],
+          "pin2d": [-0.062, 0.933],
           "pin": null,
           "camera": null,
           "summary": {

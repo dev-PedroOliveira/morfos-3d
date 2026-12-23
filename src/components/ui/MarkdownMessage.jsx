@@ -9,11 +9,11 @@ function buildEntityTooltip(entry, isEn) {
   return isEn ? `Focus in 3D: ${entry.label}` : `Focar no 3D: ${entry.label}`;
 }
 
-function renderTextWithLinks(text, linkIndex, onEntityClick, isEn, state) {
+function renderTextWithLinks(text, linkIndex, onEntityClick, isEn, state, around) {
   if (!text) return null;
   if (!linkIndex || !onEntityClick) return text;
 
-  const segments = linkAnatomyEntities(text, linkIndex);
+  const segments = linkAnatomyEntities(text, linkIndex, around);
   if (segments.length === 1 && segments[0].type === 'text') {
     if (text.includes(')')) {
       state.inParentheses = false;
@@ -80,53 +80,64 @@ function renderInline(text, linkIndex, onEntityClick, isEn) {
   const state = { lastEntityId: null, inParentheses: false };
 
   const pattern = /(\*\*([^*]+)\*\*|\*([^*\n]+)\*|`([^`\n]+)`)/g;
-  const nodes = [];
+  const pieces = [];
   let lastIndex = 0;
-  let key = 0;
-
   for (const match of text.matchAll(pattern)) {
     const start = match.index ?? 0;
-    if (start > lastIndex) {
-      nodes.push(
-        <Fragment key={`t-${key++}`}>
-          {renderTextWithLinks(text.slice(lastIndex, start), linkIndex, onEntityClick, isEn, state)}
-        </Fragment>,
-      );
-    }
-    if (match[2] !== undefined) {
-      nodes.push(
-        <strong key={`b-${key++}`} className="font-semibold text-white">
-          {renderTextWithLinks(match[2], linkIndex, onEntityClick, isEn, state)}
-        </strong>,
-      );
-    } else if (match[3] !== undefined) {
-      nodes.push(
-        <em key={`i-${key++}`} className="italic text-zinc-300">
-          {renderTextWithLinks(match[3], linkIndex, onEntityClick, isEn, state)}
-        </em>,
-      );
-    } else if (match[4] !== undefined) {
-      nodes.push(
-        <code
-          key={`c-${key++}`}
-          className="rounded bg-white/8 px-1 py-0.5 font-mono text-[11px] text-zinc-100"
-        >
-          {match[4]}
-        </code>,
-      );
-    }
+    if (start > lastIndex) pieces.push({ type: 'text', value: text.slice(lastIndex, start) });
+    if (match[2] !== undefined) pieces.push({ type: 'strong', value: match[2] });
+    else if (match[3] !== undefined) pieces.push({ type: 'em', value: match[3] });
+    else pieces.push({ type: 'code', value: match[4] });
     lastIndex = start + match[0].length;
   }
+  if (lastIndex < text.length) pieces.push({ type: 'text', value: text.slice(lastIndex) });
 
-  if (lastIndex < text.length) {
-    nodes.push(
-      <Fragment key={`t-${key++}`}>
-        {renderTextWithLinks(text.slice(lastIndex), linkIndex, onEntityClick, isEn, state)}
-      </Fragment>,
+  // Cada trecho é ligado com o resto da linha à vista: o nome ou o lado pode estar fora do negrito
+  const plainLine = pieces.map((piece) => piece.value).join('');
+  let offset = 0;
+
+  return pieces.map((piece, key) => {
+    const around = {
+      before: plainLine.slice(0, offset),
+      after: plainLine.slice(offset + piece.value.length),
+    };
+    offset += piece.value.length;
+
+    if (piece.type === 'code') {
+      return (
+        <code
+          key={key}
+          className="rounded bg-white/8 px-1 py-0.5 font-mono text-[11px] text-zinc-100"
+        >
+          {piece.value}
+        </code>
+      );
+    }
+
+    const children = renderTextWithLinks(
+      piece.value,
+      linkIndex,
+      onEntityClick,
+      isEn,
+      state,
+      around,
     );
-  }
-
-  return nodes;
+    if (piece.type === 'strong') {
+      return (
+        <strong key={key} className="font-semibold text-white">
+          {children}
+        </strong>
+      );
+    }
+    if (piece.type === 'em') {
+      return (
+        <em key={key} className="italic text-zinc-300">
+          {children}
+        </em>
+      );
+    }
+    return <Fragment key={key}>{children}</Fragment>;
+  });
 }
 
 function parseBlocks(markdown) {

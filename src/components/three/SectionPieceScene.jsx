@@ -1,11 +1,11 @@
 import { Html, OrthographicCamera, useGLTF } from '@react-three/drei';
-import { useFrame, useThree } from '@react-three/fiber';
-import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { useThree } from '@react-three/fiber';
+import { Component, Suspense, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { getAnatomyName } from '../../i18n/localeHelpers';
+import { getLabSpecimenById } from '../../data/labSpecimens';
 import { sharedGltfCache } from './gltfCache';
-
-const CUT_FACE_NORMAL = new THREE.Vector3(0, 0, 1);
+import { usePinOcclusion } from './usePinOcclusion';
 
 function OrthoCoordGrid() {
   const { linesGeo, xTicks, yTicks } = useMemo(() => {
@@ -93,7 +93,7 @@ function projectPinsOnSurface(structures, rootGroup) {
     .map((item) => {
       if (Array.isArray(item.pin2d)) {
         const [x, y] = item.pin2d;
-        origin.set(x, y, 2.0);
+        origin.set(x, y, item.raycastFromZ ?? 2.0);
         raycaster.set(origin, dir);
         const hits = raycaster.intersectObject(rootGroup, true);
         if (hits.length > 0) {
@@ -131,6 +131,16 @@ function projectPinsOnSurface(structures, rootGroup) {
     .filter(Boolean);
 }
 
+// A ref só muda com a posição do pin; assim um novo render não perde o estado de oclusão.
+function SectionPinButton({ id, position, registerPin, children, ...props }) {
+  const ref = useMemo(() => registerPin(id, position), [id, position, registerPin]);
+  return (
+    <button ref={ref} type="button" {...props}>
+      {children}
+    </button>
+  );
+}
+
 function SectionPieceInner({
   piece,
   guideItems = null,
@@ -150,16 +160,13 @@ function SectionPieceInner({
     () => (Array.isArray(guideItems) && guideItems.length > 0 ? guideItems : (piece.pins ?? piece.structures ?? [])),
     [guideItems, piece.pins, piece.structures],
   );
-  const usePinOcclusion =
+  const occlusionEnabled =
     piece.pinOcclusion !== undefined
       ? piece.pinOcclusion
       : piecePins.some((item) => Array.isArray(item.pin2d));
   const gltf = useGLTF(modelUrl, '/draco/');
   const invalidate = useThree((state) => state.invalidate);
   const camera = useThree((state) => state.camera);
-  const [pinsVisible, setPinsVisible] = useState(true);
-  const pinsVisibleRef = useRef(true);
-  const viewVecRef = useRef(new THREE.Vector3());
 
   useEffect(() => {
     sharedGltfCache.acquire(modelUrl, gltf.scene, { disposeOnEvict: true });
@@ -310,16 +317,29 @@ function SectionPieceInner({
     };
   }, [clonedGeometries, clonedMaterials]);
 
-  // Oclusão dos pins: oculta quando a câmera gira para o lado externo/posterior da peça
-  useFrame(({ camera }) => {
-    if (showGrid || !usePinOcclusion) return;
-    const viewVec = viewVecRef.current;
-    viewVec.set(camera.position.x, camera.position.y - 0.9, camera.position.z).normalize();
-    const facingCut = viewVec.dot(CUT_FACE_NORMAL) > 0.14;
-    if (facingCut !== pinsVisibleRef.current) {
-      pinsVisibleRef.current = facingCut;
-      setPinsVisible(facingCut);
-    }
+  // Ao girar o celular, refaz o enquadramento se a pessoa ainda não moveu a câmera.
+  const viewportWidth = useThree((state) => state.size.width);
+  const viewportHeight = useThree((state) => state.size.height);
+  const getThree = useThree((state) => state.get);
+  const lastFrameRef = useRef(null);
+  useEffect(() => {
+    const previous = lastFrameRef.current;
+    const next = getLabSpecimenById(piece.id)?.defaultCamera ?? null;
+    lastFrameRef.current = next;
+    if (!previous || !next) return;
+    const { camera: view, controls, invalidate } = getThree();
+    if (view.position.distanceTo(new THREE.Vector3(...previous.position)) > 0.02) return;
+    view.position.set(...next.position);
+    controls?.target.set(...next.target);
+    controls?.update();
+    invalidate();
+  }, [getThree, piece.id, viewportHeight, viewportWidth]);
+
+  const registerPin = usePinOcclusion({
+    root: normalizedGroup,
+    enabled: occlusionEnabled && !showGrid && pinVisibilityMode !== 'hidden',
+    isTransparentMesh,
+    activeId: activeStructureId,
   });
 
   const visibleProjectedPins = useMemo(() => {
@@ -396,7 +416,6 @@ function SectionPieceInner({
       {showGrid && <OrthoCoordGrid />}
 
       {!showGrid &&
-        (pinsVisible || !usePinOcclusion) &&
         visibleProjectedPins.map((item) => {
           const isSelected = activeStructureId === item.id;
           const isNameHidden = Boolean(hidePinNames && !revealedPinIds?.has(item.id));
@@ -408,8 +427,10 @@ function SectionPieceInner({
               center
               zIndexRange={isSelected ? [15, 11] : [10, 0]}
             >
-              <button
-                type="button"
+              <SectionPinButton
+                id={item.id}
+                position={item.position}
+                registerPin={registerPin}
                 onClick={(e) => {
                   e.stopPropagation();
                   onSelectStructure?.(item);
@@ -425,11 +446,44 @@ function SectionPieceInner({
                   <span className="pointer-events-none absolute -inset-1 rounded-full border border-amber-300/60" />
                 )}
                 <span>{item.number}</span>
-              </button>
+              </SectionPinButton>
             </Html>
           );
         })}
     </group>
+  );
+}
+
+function SectionLoadError({ uiLanguage, onRetry }) {
+  const size = useThree((state) => state.size);
+  const isEnglish = uiLanguage === 'en';
+  return (
+    <Html
+      center
+      zIndexRange={[10, 0]}
+      calculatePosition={() => [size.width / 2, size.height / 2]}
+    >
+      <div
+        role="alert"
+        className="w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/10 bg-zinc-950/95 p-5 text-center shadow-2xl"
+      >
+        <p className="text-sm font-semibold text-zinc-100">
+          {isEnglish ? 'Could not load this specimen' : 'Não foi possível carregar esta peça'}
+        </p>
+        <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+          {isEnglish
+            ? 'The 3D model did not finish downloading. Check your connection and try again.'
+            : 'O download do modelo 3D não terminou. Verifique sua conexão e tente de novo.'}
+        </p>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-4 h-11 w-full rounded-full bg-zinc-100 px-4 text-sm font-semibold text-zinc-950 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+        >
+          {isEnglish ? 'Try again' : 'Tentar de novo'}
+        </button>
+      </div>
+    </Html>
   );
 }
 
@@ -443,17 +497,23 @@ class SectionErrorBoundary extends Component {
     return { hasError: true };
   }
 
+  // O carregador guarda a falha em cache; sem limpar, toda nova tentativa repete o erro.
+  clearFailedModel() {
+    if (this.props.modelUrl) useGLTF.clear(this.props.modelUrl);
+  }
+
+  componentWillUnmount() {
+    if (this.state.hasError) this.clearFailedModel();
+  }
+
+  handleRetry = () => {
+    this.clearFailedModel();
+    this.setState({ hasError: false });
+  };
+
   render() {
     if (this.state.hasError) {
-      return (
-        <Html position={[0, 0.9, 0]} center>
-          <div className="rounded-xl border border-rose-400/30 bg-zinc-900/95 px-4 py-2 text-xs text-rose-200 shadow-2xl">
-            {this.props.uiLanguage === 'en'
-              ? 'Could not load this 3D specimen.'
-              : 'Não foi possível carregar esta peça 3D.'}
-          </div>
-        </Html>
-      );
+      return <SectionLoadError uiLanguage={this.props.uiLanguage} onRetry={this.handleRetry} />;
     }
     return this.props.children;
   }
@@ -461,7 +521,11 @@ class SectionErrorBoundary extends Component {
 
 export function SectionPieceScene(props) {
   return (
-    <SectionErrorBoundary key={props.piece?.id} uiLanguage={props.uiLanguage}>
+    <SectionErrorBoundary
+      key={props.piece?.id}
+      modelUrl={props.piece?.modelPath ?? props.piece?.url}
+      uiLanguage={props.uiLanguage}
+    >
       <Suspense fallback={null}>
         <SectionPieceInner {...props} />
       </Suspense>

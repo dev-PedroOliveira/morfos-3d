@@ -448,8 +448,8 @@ export const BONE_LANDMARKS_BY_BASE_NAME = {
         pt: 'Região ântero-medial que se une ao lado oposto através da sínfise púbica.',
         en: 'Anteromedial pelvic segment meeting the contralateral pubis at the pubic symphysis.',
       },
-      pos: [-0.0506, 0.8761, 0.021],
-      dir: [0.57, 0.72, 0.39],
+      pos: [-0.014, 0.848, 0.0545],
+      dir: [0.39, -0.29, 0.87],
     },
   ],
 
@@ -737,4 +737,9 @@ export function getLandmarksForStructure(structure) {
       position: [x, y, z],
     };
   });
+}
+
+/** O acidente já posicionado no osso carregado: a busca só conhece a definição, sem o ponto 3D. */
+export function findPlacedLandmark(structure, landmarkId) {
+  return getLandmarksForStructure(structure).find((item) => item.id === landmarkId) ?? null;
 }

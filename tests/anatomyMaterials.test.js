@@ -136,3 +136,29 @@ test('getPooledAnatomyMaterial and createHighlightedAnatomyClone preserve FrontS
   isolatedClone.dispose();
   fasciaClone.dispose();
 });
+
+test('selection fill moves away from the base colour on light and dark pieces', () => {
+  const contrast = (a, b) => {
+    const lum = ({ r, g, b: blue }) => 0.2126 * r + 0.7152 * g + 0.0722 * blue + 0.05;
+    return Math.max(lum(a), lum(b)) / Math.min(lum(a), lum(b));
+  };
+  for (const [name, base] of [
+    ['osso', '#f2e6cf'],
+    ['músculo', '#bf332c'],
+    ['nervo', '#f2cb3d'],
+    ['fígado', '#75271e'],
+  ]) {
+    const mat = new THREE.MeshStandardMaterial({ color: base });
+    const selected = createHighlightedAnatomyClone(mat, 'selected');
+    assert.ok(contrast(mat.color, selected.color) > 2, `${name} precisa mudar de luminância`);
+  }
+});
+
+test('ghost keeps the natural colour but lets the landmark behind show through', () => {
+  const mat = new THREE.MeshStandardMaterial({ color: '#f2e6cf' });
+  const ghost = createHighlightedAnatomyClone(mat, 'ghost');
+  assert.equal(ghost.color.getHexString(), 'f2e6cf');
+  assert.equal(ghost.transparent, true);
+  assert.equal(ghost.depthWrite, false);
+  assert.ok(ghost.opacity < 0.25);
+});

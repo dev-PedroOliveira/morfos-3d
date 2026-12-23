@@ -1,4 +1,5 @@
 import { getLocalizedText } from '../i18n/localeHelpers.js';
+import { getLabCamera } from '../utils/labFraming.js';
 
 export const LAB_REGIONS = [
   { id: 'all', label: 'Todos', labels: { pt: 'Todos', en: 'All', la: 'Omnia' } },
@@ -233,7 +234,7 @@ export const LAB_SPECIMENS = [
         groupId: 'cavidade-oral-lingua',
         system: 'organs',
         number: 6,
-        pin2d: [-0.15, 0.93],
+        pin2d: [-0.18, 0.962],
         names: { pt: 'Palato duro', en: 'Hard palate', la: 'Palatum durum' },
       },
       {
@@ -241,7 +242,7 @@ export const LAB_SPECIMENS = [
         groupId: 'cavidade-oral-lingua',
         system: 'organs',
         number: 15,
-        pin2d: [-0.045, 0.93],
+        pin2d: [-0.062, 0.933],
         names: {
           pt: 'Palato mole e Úvula palatina',
           en: 'Soft palate & Uvula',
@@ -1452,7 +1453,6 @@ export const LAB_SPECIMENS = [
     },
     modelPath: '/models/sections/airways-lungs.glb',
     thumbnail: '/thumbnails/airways-lungs.webp',
-    pinOcclusion: false,
     tags: [
       'respiratório',
       'traqueia',
@@ -2040,7 +2040,7 @@ export const LAB_SPECIMENS = [
         groupId: 'tubes_ovaries',
         system: 'organs',
         number: 16,
-        pin2d: [0.225, 1.145],
+        pin2d: [0.225, 1.151],
         names: {
           pt: 'Ligamento próprio do ovário (Útero-ovárico)',
           en: 'Proper ovarian ligament (Utero-ovarian)',
@@ -2184,7 +2184,7 @@ export const LAB_SPECIMENS = [
         groupId: 'pancreas_ducts',
         system: 'organs',
         number: 7,
-        pin2d: [-0.25, 0.87],
+        pin2d: [-0.253, 0.859],
         names: {
           pt: 'Papila duodenal maior e Ampola hepatopancreática (de Vater)',
           en: 'Major duodenal papilla & Hepatopancreatic ampulla (of Vater)',
@@ -2285,7 +2285,6 @@ export const LAB_SPECIMENS = [
     },
     modelPath: '/models/sections/diaphragm.glb',
     thumbnail: '/thumbnails/diaphragm.webp',
-    pinOcclusion: false,
     tags: [
       'diafragma',
       'centro tendíneo',
@@ -3049,7 +3048,6 @@ export const LAB_SPECIMENS = [
     rotationX: -0.88,
     rotationY: Math.PI,
     rotationZ: 0,
-    pinOcclusion: false,
     materialTuning: {
       minRoughness: 0.44,
       envMapIntensity: 0.82,
@@ -3463,7 +3461,10 @@ export const LAB_SPECIMENS = [
         groupId: 'duodenum_clinical',
         system: 'organs',
         number: 13,
-        pin2d: [-0.11, 0.76],
+        pin2d: [-0.058, 0.693],
+        // A cratera fica atrás da borda anterior do corte: o raio parte de dentro da cavidade.
+        raycastFromZ: 0.12,
+        camera: { position: [-0.06, 1.15, 0.75], target: [-0.058, 0.7, 0.05] },
         names: {
           pt: 'Úlcera péptica gástrica (Correlação clínica)',
           en: 'Gastric peptic ulcer (Clinical correlation)',
@@ -3515,7 +3516,6 @@ export const LAB_SPECIMENS = [
     rotationX: 0,
     rotationY: Math.PI + 0.42,
     rotationZ: 0,
-    pinOcclusion: false,
     materialTuning: {
       minRoughness: 0.22,
       envMapIntensity: 1.0,
@@ -3573,7 +3573,7 @@ export const LAB_SPECIMENS = [
         groupId: 'mammary_gland',
         system: 'organs',
         number: 4,
-        pin2d: [0.21, 0.83],
+        pin2d: [0.209, 0.838],
         names: {
           pt: 'Mamilo (Papila mamária)',
           en: 'Nipple (Mammary papilla)',
@@ -3585,7 +3585,7 @@ export const LAB_SPECIMENS = [
         groupId: 'mammary_gland',
         system: 'organs',
         number: 5,
-        pin2d: [0.16, 0.85],
+        pin2d: [0.206, 0.868],
         names: {
           pt: 'Aréola mamária e Tubérculos de Montgomery',
           en: 'Areola & Montgomery tubercles',
@@ -3597,7 +3597,7 @@ export const LAB_SPECIMENS = [
         groupId: 'mammary_gland',
         system: 'organs',
         number: 6,
-        pin2d: [0.17, 0.76],
+        pin2d: [0.17, 0.777],
         names: {
           pt: 'Sulco inframamário e Drenagem linfática axilar',
           en: 'Inframammary fold & Axillary lymphatic drainage',
@@ -3621,7 +3621,7 @@ export const LAB_SPECIMENS = [
         groupId: 'chest_wall',
         system: 'muscular',
         number: 8,
-        pin2d: [-0.19, 0.81],
+        pin2d: [-0.172, 0.81],
         names: {
           pt: 'Músculo serrátil anterior (Leito lateral)',
           en: 'Serratus anterior muscle (Lateral bed)',
@@ -3633,7 +3633,7 @@ export const LAB_SPECIMENS = [
         groupId: 'chest_wall',
         system: 'skeletal',
         number: 9,
-        pin2d: [-0.14, 0.75],
+        pin2d: [-0.12, 0.769],
         names: {
           pt: 'Arcos costais (2ª a 6ª costelas)',
           en: 'Ribs (2nd to 6th ribs)',
@@ -3645,7 +3645,7 @@ export const LAB_SPECIMENS = [
         groupId: 'chest_wall',
         system: 'muscular',
         number: 10,
-        pin2d: [-0.11, 0.69],
+        pin2d: [-0.122, 0.74],
         names: {
           pt: 'Músculos intercostais e Ramos perfurantes',
           en: 'Intercostal muscles & Perforating branches',
@@ -3705,7 +3705,6 @@ export const LAB_SPECIMENS = [
     rotationX: 0,
     rotationY: 0,
     rotationZ: 0,
-    pinOcclusion: false,
     defaultCamera: {
       position: [-0.04, 0.89, 1.44],
       target: [-0.04, 0.89, 0],
@@ -3913,6 +3912,15 @@ export const LAB_SPECIMENS = [
     ],
   },
 ];
+
+// A câmera de abertura depende da janela: no celular, a peça inteira precisa caber na área livre.
+for (const specimen of LAB_SPECIMENS) {
+  const desktopCamera = specimen.defaultCamera;
+  Object.defineProperty(specimen, 'defaultCamera', {
+    enumerable: true,
+    get: () => getLabCamera(specimen.id, desktopCamera),
+  });
+}
 
 const REGION_MAP = Object.fromEntries(LAB_REGIONS.map((r) => [r.id, r]));
 

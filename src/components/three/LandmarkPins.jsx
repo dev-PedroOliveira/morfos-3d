@@ -43,6 +43,7 @@ function LandmarkPin({ landmark, isActive, anatomyLanguage, onSelectLandmark }) 
         onClick={(e) => {
           if (!e.object.visible) return;
           e.stopPropagation();
+          e.nativeEvent.landmarkHandled = true;
           onSelectLandmark(landmark);
         }}
       />

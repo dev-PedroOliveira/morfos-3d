@@ -36,9 +36,31 @@
     />
     <meta name="twitter:image" content="https://morfos-3d.vercel.app/og-preview.jpg?v=4" />
     <title>Morfos 3D</title>
+    <!-- O esqueleto abre a primeira tela: baixa junto com o app, sem esperar o JavaScript -->
+    <link rel="preload" href="/models/skeleton.glb" as="fetch" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/draco/draco_wasm_wrapper.js" as="fetch" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/draco/draco_decoder.wasm" as="fetch" crossorigin fetchpriority="low" />
+    <style>
+      #stage-boot {
+        display: flex;
+        justify-content: center;
+        height: 100dvh;
+        animation: stage-boot 0.3s 0.35s ease-out both;
+      }
+      #stage-boot img {
+        height: 100%;
+        aspect-ratio: 286 / 800;
+        opacity: 0.1;
+      }
+      @keyframes stage-boot {
+        from {
+          opacity: 0;
+        }
+      }
+    </style>
   </head>
   <body class="bg-[#0d0f13] text-zinc-100 antialiased overflow-hidden select-none">
-    <div id="root"></div>
+    <div id="root"><div id="stage-boot" aria-hidden="true"><img src="/stage-skeleton.webp" alt="" /></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

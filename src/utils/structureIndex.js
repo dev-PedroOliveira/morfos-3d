@@ -1,4 +1,4 @@
-import { resolveDynamicAnatomyEntry } from './zAnatomyCatalog';
+import { resolveDynamicAnatomyEntry } from './zAnatomyCatalog.js';
 
 const GLB_HEADER_BYTES = 20;
 const HELPER_NAME = /\.[jtg]$/;
