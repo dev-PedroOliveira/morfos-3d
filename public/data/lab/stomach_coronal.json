@@ -430,7 +430,9 @@
           "id": "sec:stomach:peptic-ulcer",
           "system": "organs",
           "number": 13,
-          "pin2d": [-0.11, 0.76],
+          "pin2d": [-0.058, 0.693],
+          "raycastFromZ": 0.12,
+          "camera": { "position": [-0.06, 1.15, 0.75], "target": [-0.058, 0.7, 0.05] },
           "names": {
             "pt": "Úlcera péptica gástrica (Correlação clínica)",
             "en": "Gastric peptic ulcer (Clinical correlation)",

@@ -574,10 +574,7 @@
           "id": "sec:femrep:ovarian-ligament",
           "system": "organs",
           "number": 16,
-          "pin2d": [
-            0.225,
-            1.145
-          ],
+          "pin2d": [0.225, 1.151],
           "names": {
             "pt": "Ligamento próprio do ovário (Útero-ovárico)",
             "en": "Proper ovarian ligament (Utero-ovarian)",

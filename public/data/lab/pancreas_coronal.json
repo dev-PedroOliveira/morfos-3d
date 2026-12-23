@@ -230,10 +230,7 @@
           "id": "sec:pancreas:major-papilla",
           "system": "organs",
           "number": 7,
-          "pin2d": [
-            -0.25,
-            0.87
-          ],
+          "pin2d": [-0.253, 0.859],
           "names": {
             "pt": "Papila duodenal maior e Ampola hepatopancreática (de Vater)",
             "en": "Major duodenal papilla & Hepatopancreatic ampulla (of Vater)",

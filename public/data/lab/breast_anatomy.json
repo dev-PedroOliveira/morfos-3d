@@ -113,7 +113,7 @@
           "id": "sec:breast:nipple",
           "system": "organs",
           "number": 4,
-          "pin2d": [0.21, 0.83],
+          "pin2d": [0.209, 0.838],
           "names": {
             "pt": "Mamilo (Papila mamária)",
             "en": "Nipple (Mammary papilla)",
@@ -146,7 +146,7 @@
           "id": "sec:breast:areola",
           "system": "organs",
           "number": 5,
-          "pin2d": [0.16, 0.85],
+          "pin2d": [0.206, 0.868],
           "names": {
             "pt": "Aréola mamária e Tubérculos de Montgomery",
             "en": "Areola & Montgomery tubercles",
@@ -179,7 +179,7 @@
           "id": "sec:breast:inframammary-fold",
           "system": "organs",
           "number": 6,
-          "pin2d": [0.17, 0.76],
+          "pin2d": [0.17, 0.777],
           "names": {
             "pt": "Sulco inframamário e Drenagem linfática axilar",
             "en": "Inframammary fold & Axillary lymphatic drainage",
@@ -255,7 +255,7 @@
           "id": "sec:breast:serratus-anterior",
           "system": "muscular",
           "number": 8,
-          "pin2d": [-0.19, 0.81],
+          "pin2d": [-0.172, 0.81],
           "names": {
             "pt": "Músculo serrátil anterior (Leito lateral)",
             "en": "Serratus anterior muscle (Lateral bed)",
@@ -288,7 +288,7 @@
           "id": "sec:breast:ribs",
           "system": "skeletal",
           "number": 9,
-          "pin2d": [-0.14, 0.75],
+          "pin2d": [-0.12, 0.769],
           "names": {
             "pt": "Arcos costais (2ª a 6ª costelas)",
             "en": "Ribs (2nd to 6th ribs)",
@@ -321,7 +321,7 @@
           "id": "sec:breast:intercostals",
           "system": "muscular",
           "number": 10,
-          "pin2d": [-0.11, 0.69],
+          "pin2d": [-0.122, 0.74],
           "names": {
             "pt": "Músculos intercostais e Ramos perfurantes",
             "en": "Intercostal muscles & Perforating branches",
