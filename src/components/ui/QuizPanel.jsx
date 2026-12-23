@@ -10,8 +10,9 @@ import {
   X,
 } from 'lucide-react';
 import { useState } from 'react';
-import { getAnatomyName, getLocalizedText } from '../../i18n/localeHelpers';
+import { getLocalizedText } from '../../i18n/localeHelpers';
 import { translations } from '../../i18n/translations';
+import { getQuizName } from '../../utils/quizLogic';
 
 const QUIZ_SYSTEMS = ['skeletal', 'muscular', 'vascular', 'nervous', 'organs'];
 const QUIZ_REGIONS = ['head', 'trunk', 'upper_limb', 'lower_limb'];
@@ -39,6 +40,7 @@ export function QuizPanel({
   availableCounts,
   regionCounts,
   availableCount,
+  identifyAvailable,
   target,
   score,
   round,
@@ -70,8 +72,7 @@ export function QuizPanel({
 }) {
   const t = translations[uiLanguage] ?? translations.pt;
   const [confirmClose, setConfirmClose] = useState(false);
-  const targetName = getAnatomyName(target, anatomyLanguage);
-  const identifyAvailable = availableCount >= 4;
+  const targetName = getQuizName(target, anatomyLanguage, uiLanguage);
   const requestedCountAvailable = Math.min(config.questionCount, availableCount);
   const innervationHint = getLocalizedText(target?.innervation, uiLanguage);
   const originHint = getLocalizedText(target?.proximalInsertion, uiLanguage);
@@ -331,7 +332,9 @@ export function QuizPanel({
             <button
               type="button"
               onClick={onStart}
-              disabled={availableCount === 0}
+              disabled={
+                availableCount === 0 || (config.mode === 'identify' && !identifyAvailable)
+              }
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <span>{t.quizStart}</span>
@@ -360,7 +363,7 @@ export function QuizPanel({
                     disabled={answered}
                     className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-left text-xs font-medium text-zinc-200 transition hover:border-white/30 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    {getAnatomyName(choice, anatomyLanguage)}
+                    {getQuizName(choice, anatomyLanguage, uiLanguage)}
                   </button>
                 ))}
               </div>
@@ -377,7 +380,7 @@ export function QuizPanel({
             >
               {feedback === 'correct'
                 ? t.quizCorrect
-                : t.quizWrongClicked(getAnatomyName(wrongStructure, anatomyLanguage))}
+                : t.quizWrongClicked(getQuizName(wrongStructure, anatomyLanguage, uiLanguage))}
             </div>
           )}
 
@@ -472,7 +475,7 @@ export function QuizPanel({
                   >
                     <span className="min-w-0">
                       <span className="block truncate text-xs font-medium text-zinc-100">
-                        {getAnatomyName(item.structure, anatomyLanguage)}
+                        {getQuizName(item.structure, anatomyLanguage, uiLanguage)}
                       </span>
                       <span className="text-[10px] text-zinc-500">
                         {item.status === 'skipped' ? t.quizReviewSkipped : t.quizReviewWrong}
