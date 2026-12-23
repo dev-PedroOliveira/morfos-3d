@@ -12,6 +12,7 @@ import { isPointClipped } from '../../utils/cutPlane';
 import { computeSystemExplodeOffsets } from '../../utils/explode';
 import { isOrganPartInSubsystem } from '../../utils/organSubsystems';
 import { isFasciaOrBursa, resolveDynamicAnatomyEntry } from '../../utils/zAnatomyCatalog';
+import { pickAnatomyTarget } from '../../utils/pickTarget';
 import { disposeMaterialPool } from '../../utils/webglLifecycle';
 import { sharedGltfCache } from './gltfCache';
 import { EXPLODE_FRAME_PRIORITY, explodeWrapperName } from './useExplodeFollow';
@@ -650,25 +651,35 @@ function GlbScene({
     selectedIds,
   ]);
 
+  // Id clicável desta camada na interseção (null se inativa, oculta ou no trecho cortado)
+  const resolvePick = useCallback(
+    (hit) => {
+      if (!active || !layer.visible || fadeRef.current.target === 0) return null;
+      const id = resolvePartId(hit.object, clonedScene);
+      if (!id) return null;
+      const isTargetClipped = Boolean(clipPlane) && (!clipSelectedOnly || clipTargetIdSet.has(id));
+      return isTargetClipped && isPointClipped(hit.point, clipPlane) ? null : id;
+    },
+    [active, clipPlane, clipSelectedOnly, clipTargetIdSet, clonedScene, layer.visible],
+  );
+  const pickUserData = useMemo(() => ({ resolvePick }), [resolvePick]);
+
   return (
-    <group ref={systemGroupRef}>
-      <primitive
-        object={clonedScene}
-        onClick={(e) => {
-          if (!active || !layer.visible || fadeRef.current.target === 0) return;
-          if (e.delta > 6) return;
-          const id = resolvePartId(e.object, clonedScene);
-          const isTargetClipped =
-            Boolean(clipPlane) && (!clipSelectedOnly || (id && clipTargetIdSet.has(id)));
-          if (isTargetClipped && isPointClipped(e.point, clipPlane)) return;
-          e.stopPropagation();
-          if (id) {
-            onSelect(id, {
-              multi: Boolean(e.shiftKey || e.metaKey || e.ctrlKey),
-            });
-          }
-        }}
-      />
+    <group
+      ref={systemGroupRef}
+      userData={pickUserData}
+      onClick={(e) => {
+        if (e.delta > 6) return;
+        // Decide entre todas as camadas sob o cursor: uma translúcida não barra o que está atrás
+        const picked = pickAnatomyTarget(e.intersections);
+        if (!picked) return;
+        e.stopPropagation();
+        onSelect(picked.id, {
+          multi: Boolean(e.shiftKey || e.metaKey || e.ctrlKey),
+        });
+      }}
+    >
+      <primitive object={clonedScene} />
     </group>
   );
 }
