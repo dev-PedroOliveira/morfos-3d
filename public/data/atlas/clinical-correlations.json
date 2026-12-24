@@ -68,16 +68,16 @@
       "en": "Upper limb skeleton"
     },
     "relations": {
-      "pt": "Três relações nervosas clássicas em contacto direto com o osso: nervo axilar no colo cirúrgico, nervo radial no sulco radial (diáfise média) e nervo ulnar posteriormente ao epicôndilo medial",
+      "pt": "Três relações nervosas clássicas em contato direto com o osso: nervo axilar no colo cirúrgico, nervo radial no sulco radial (diáfise média) e nervo ulnar posteriormente ao epicôndilo medial",
       "en": "Three classic nerve relationships in direct contact with the bone: axillary nerve at the surgical neck, radial nerve in the radial groove (midshaft), and ulnar nerve posterior to the medial epicondyle"
     },
     "clinical": {
-      "pt": "Cada nível de fratura tem uma lesão nervosa típica: colo cirúrgico → nervo axilar (fraqueza do deltoide e hipoestesia lateral do ombro); diáfise média → nervo radial (mão pendente); epicôndilo medial → nervo ulnar; fratura supracondilar em crianças ameaça a artéria braquial e o nervo mediano (risco de contratura isquémica de Volkmann).",
+      "pt": "Cada nível de fratura tem uma lesão nervosa típica: colo cirúrgico → nervo axilar (fraqueza do deltoide e hipoestesia lateral do ombro); diáfise média → nervo radial (mão pendente); epicôndilo medial → nervo ulnar; fratura supracondilar em crianças ameaça a artéria braquial e o nervo mediano (risco de contratura isquêmica de Volkmann).",
       "en": "Each fracture level carries a characteristic nerve injury: surgical neck → axillary nerve (deltoid weakness and lateral shoulder hypoesthesia); midshaft → radial nerve (wrist drop); medial epicondyle → ulnar nerve; supracondylar fracture in children threatens the brachial artery and median nerve (risk of Volkmann ischemic contracture)."
     },
     "substructures": {
       "pt": [
-        "Cabeça, colo anatómico e colo cirúrgico",
+        "Cabeça, colo anatômico e colo cirúrgico",
         "Tubérculos maior e menor e sulco intertubercular",
         "Sulco do nervo radial e tuberosidade deltóidea",
         "Tróclea, capítulo, epicôndilos medial e lateral"
@@ -157,11 +157,11 @@
       "en": "Hand skeleton (carpus)"
     },
     "relations": {
-      "pt": "Osso mais lateral da fileira proximal do carpo, palpável no assoalho da tabaqueira anatómica sob a artéria radial",
+      "pt": "Osso mais lateral da fileira proximal do carpo, palpável no assoalho da tabaqueira anatômica sob a artéria radial",
       "en": "Most lateral bone of the proximal carpal row, palpable in the floor of the anatomical snuffbox deep to the radial artery"
     },
     "clinical": {
-      "pt": "Osso do carpo mais frequentemente fraturado após queda sobre a mão estendida; por ter vascularização retrógrada (ramo dorsal da artéria radial entrando distalmente), fraturas da cintura do escafoide têm alto risco de necrose avascular do polo proximal e pseudoartrose; dor na tabaqueira anatómica exige imobilização mesmo com radiografia inicial normal.",
+      "pt": "Osso do carpo mais frequentemente fraturado após queda sobre a mão estendida; por ter vascularização retrógrada (ramo dorsal da artéria radial entrando distalmente), fraturas da cintura do escafoide têm alto risco de necrose avascular do polo proximal e pseudoartrose; dor na tabaqueira anatômica exige imobilização mesmo com radiografia inicial normal.",
       "en": "Most commonly fractured carpal bone after a fall on an outstretched hand; because of its retrograde blood supply (dorsal carpal branch of the radial artery entering distally), waist fractures carry a high risk of avascular necrosis of the proximal pole and nonunion; tenderness in the anatomical snuffbox warrants immobilization even with normal initial radiographs."
     }
   },
@@ -212,7 +212,7 @@
       "en": "Features the dens (odontoid process) as a pivot for head rotation ('no' motion), held against the anterior arch of C1 by the transverse ligament of the atlas"
     },
     "clinical": {
-      "pt": "Hiperextensão cervical brusca causa fratura bilateral dos pedículos/parte interarticular de C2 ('fratura do enforcado'); a rotura do ligamento transverso (ex.: artrite reumatoide ou síndrome de Down) permite deslocamento posterior do dente com compressão letal do bulbo/medula cervical alta.",
+      "pt": "Hiperextensão cervical brusca causa fratura bilateral dos pedículos/parte interarticular de C2 ('fratura do enforcado'); a ruptura do ligamento transverso (ex.: artrite reumatoide ou síndrome de Down) permite deslocamento posterior do dente com compressão letal do bulbo/medula cervical alta.",
       "en": "Sudden cervical hyperextension causes bilateral fracture of the pedicles/pars interarticularis of C2 ('hangman's fracture'); rupture of the transverse ligament (e.g., in rheumatoid arthritis or Down syndrome) allows posterior displacement of the dens with potentially fatal compression of the medulla or upper cervical spinal cord."
     }
   },
@@ -280,7 +280,7 @@
       "en": "Central butterfly-shaped bone of the middle cranial fossa; contains the sella turcica (pituitary gland), sphenoid sinus, optic canal (CN II), superior orbital fissure (CN III, IV, V1, VI), and foramina rotundum (V2), ovale (V3), and spinosum (middle meningeal artery)"
     },
     "clinical": {
-      "pt": "O seio esfenoidal serve de corredor anatómico direto na cirurgia endoscópica transesfenoidal para ressecção de adenomas hipofisários; a asa maior participa do ptério.",
+      "pt": "O seio esfenoidal serve de corredor anatômico direto na cirurgia endoscópica transesfenoidal para ressecção de adenomas hipofisários; a asa maior participa do ptério.",
       "en": "The sphenoid sinus serves as the direct anatomical corridor for endoscopic transsphenoidal resection of pituitary adenomas; the greater wing contributes to the pterion."
     }
   },
@@ -319,7 +319,7 @@
     }
   },
   "Femur": {
-    "pt": "Fémur",
+    "pt": "Fêmur",
     "en": "Femur",
     "la": "Femur",
     "group": {
@@ -331,12 +331,12 @@
       "en": "Longest and strongest bone in the body; the femoral head and neck receive critical retrograde blood supply from retinacular arteries arising from the medial circumflex femoral artery"
     },
     "clinical": {
-      "pt": "Fraturas intracapsulares do colo do fémur (comuns em idosos osteoporóticos) interrompem as artérias retinaculares causando necrose avascular da cabeça femoral e apresentação clássica com membro encurtado e rodado lateralmente; fraturas da diáfise podem provocar perda sanguínea superior a 1 litro e embolia gordurosa.",
+      "pt": "Fraturas intracapsulares do colo do fêmur (comuns em idosos osteoporóticos) interrompem as artérias retinaculares causando necrose avascular da cabeça femoral e apresentação clássica com membro encurtado e rodado lateralmente; fraturas da diáfise podem provocar perda sanguínea superior a 1 litro e embolia gordurosa.",
       "en": "Intracapsular femoral neck fractures (common in elderly osteoporotic patients) disrupt the retinacular arteries, causing avascular necrosis of the femoral head and the classic shortened, externally rotated limb presentation; femoral shaft fractures can cause >1 liter of blood loss and fat embolism syndrome."
     },
     "substructures": {
       "pt": [
-        "Cabeça (fóvea) e colo do fémur",
+        "Cabeça (fóvea) e colo do fêmur",
         "Trocanteres maior e menor e linha intertrocantérica",
         "Linha áspera e tubérculo do adutor",
         "Côndilos e epicôndilos medial e lateral"
@@ -381,7 +381,7 @@
     }
   },
   "Fibula": {
-    "pt": "Fíbula (perónio)",
+    "pt": "Fíbula",
     "en": "Fibula",
     "la": "Fibula",
     "group": {
@@ -500,7 +500,7 @@
     }
   },
   "Trigeminal nerve (V)": {
-    "pt": "Nervo trigémeo (NC V)",
+    "pt": "Nervo trigêmeo (NC V)",
     "en": "Trigeminal nerve (CN V)",
     "la": "Nervus trigeminus",
     "group": {
@@ -512,7 +512,7 @@
       "en": "Principal sensory nerve of the face (ophthalmic V1, maxillary V2, and mandibular V3 divisions arising from the trigeminal ganglion) and motor nerve to the muscles of mastication (via V3 only)"
     },
     "clinical": {
-      "pt": "A compressão vascular na raiz sensitiva origina a neuralgia do trigémeo (dor lancinante em choque, geralmente em V2/V3); V1 é a via aferente do reflexo corneano; na lesão motora de V3 a mandíbula desvia para o lado lesado ao abrir a boca.",
+      "pt": "A compressão vascular na raiz sensitiva origina a neuralgia do trigêmeo (dor lancinante em choque, geralmente em V2/V3); V1 é a via aferente do reflexo corneano; na lesão motora de V3 a mandíbula desvia para o lado lesado ao abrir a boca.",
       "en": "Vascular compression at the sensory root causes trigeminal neuralgia (lancinating electric-shock pain, typically in V2/V3); V1 forms the afferent limb of the corneal reflex; in V3 motor lesions, the jaw deviates toward the affected side upon opening."
     }
   },
@@ -614,7 +614,7 @@
       "en": "Spinal root ascends through the foramen magnum, exits via the jugular foramen, and crosses superficially through the posterior cervical triangle to innervate the sternocleidomastoid and trapezius muscles"
     },
     "clinical": {
-      "pt": "Muito vulnerável a lesão iatrogénica em biópsias de linfonodos cervicais ou esvaziamentos cervicais no trígono posterior, resultando em queda do ombro, fraqueza na elevação escapular e fraqueza para rodar o queixo para o lado oposto.",
+      "pt": "Muito vulnerável a lesão iatrogênica em biópsias de linfonodos cervicais ou esvaziamentos cervicais no trígono posterior, resultando em queda do ombro, fraqueza na elevação escapular e fraqueza para rodar o queixo para o lado oposto.",
       "en": "Highly vulnerable to iatrogenic injury during cervical lymph node biopsies or neck dissections in the posterior triangle, resulting in shoulder droop, weakness of scapular elevation, and weakness turning the chin to the contralateral side."
     }
   },
@@ -631,7 +631,7 @@
       "en": "Exits via the hypoglossal canal and courses inferior to the posterior belly of the digastric and lateral to the hyoglossus to innervate the intrinsic and extrinsic tongue muscles"
     },
     "clinical": {
-      "pt": "Na lesão do neurónio motor inferior (nervo ou núcleo), a língua protrusa desvia para o lado da LESÃO ('a língua lambe a lesão') acompanhada de atrofia e fasciculações hemilinguais; vulnerável em endarterectomia carotídea.",
+      "pt": "Na lesão do neurônio motor inferior (nervo ou núcleo), a língua protrusa desvia para o lado da LESÃO ('a língua lambe a lesão') acompanhada de atrofia e fasciculações hemilinguais; vulnerável em endarterectomia carotídea.",
       "en": "In lower motor neuron injury (nerve or nucleus), the protruded tongue deviates toward the side of the LESION ('licks the lesion') with ipsilateral hemilingual atrophy and fasciculations; at risk during carotid endarterectomy."
     }
   },
@@ -716,7 +716,7 @@
       "en": "Descends superficially over the external surface of the serratus anterior muscle along the medial wall of the axilla"
     },
     "clinical": {
-      "pt": "Lesionado em esvaziamentos axilares (cirurgia de cancro da mama) ou drenagem torácica mal posicionada; paralisa o serrátil anterior causando escápula alada ao empurrar contra a parede e dificuldade de abduzir o braço acima de 90°.",
+      "pt": "Lesionado em esvaziamentos axilares (cirurgia de câncer de mama) ou drenagem torácica mal posicionada; paralisa o serrátil anterior causando escápula alada ao empurrar contra a parede e dificuldade de abduzir o braço acima de 90°.",
       "en": "Injured during axillary lymph node dissection (breast cancer surgery) or misplaced chest tube insertion; paralyzes serratus anterior, causing winged scapula when pushing against a wall and difficulty abducting the arm above 90°."
     }
   },
@@ -755,7 +755,7 @@
     }
   },
   "Common fibular nerve": {
-    "pt": "Nervo fibular comum (peroneal comum)",
+    "pt": "Nervo fibular comum",
     "en": "Common fibular nerve",
     "la": "Nervus fibularis communis",
     "group": {
@@ -784,7 +784,7 @@
       "en": "Principal somatic nerve of the perineum; exits through the greater sciatic foramen, hooks around the ischial spine and sacrospinous ligament, re-enters via the lesser sciatic foramen, and courses through the pudendal (Alcock's) canal"
     },
     "clinical": {
-      "pt": "A espinha isquiática é palpada por via transvaginal para realizar o bloqueio anestésico do nervo pudendo em procedimentos obstétricos; neuropatia por estiramento no parto ou ciclismo crónico causa dor perineal e incontinência.",
+      "pt": "A espinha isquiática é palpada por via transvaginal para realizar o bloqueio anestésico do nervo pudendo em procedimentos obstétricos; neuropatia por estiramento no parto ou ciclismo crônico causa dor perineal e incontinência.",
       "en": "The ischial spine is palpated transvaginally to administer a pudendal nerve block in obstetric procedures; stretch neuropathy from childbirth or chronic cycling causes perineal pain and incontinence."
     }
   },
@@ -818,7 +818,7 @@
       "en": "Forms the cardiac apex (left 5th intercostal space at the midclavicular line — point of maximal impulse) and has a myocardial wall ~3 times thicker than the right ventricle due to high systemic vascular resistance"
     },
     "clinical": {
-      "pt": "Sobrecarga crónica de pressão (hipertensão arterial ou estenose aórtica) provoca hipertrofia ventricular esquerda; falência ventricular esquerda causa congestão pulmonar e edema agudo do pulmão.",
+      "pt": "Sobrecarga crônica de pressão (hipertensão arterial ou estenose aórtica) provoca hipertrofia ventricular esquerda; falência ventricular esquerda causa congestão pulmonar e edema agudo do pulmão.",
       "en": "Chronic pressure overload (systemic hypertension or aortic stenosis) causes left ventricular hypertrophy; left ventricular failure leads to pulmonary congestion and acute pulmonary edema."
     }
   },
@@ -835,7 +835,7 @@
       "en": "Forms most of the sternocostal (anterior) surface of the heart, containing the septomarginal trabecula (moderator band, conducting the right bundle branch to the anterior papillary muscle)"
     },
     "clinical": {
-      "pt": "Por ocupar a face anterior logo atrás do esterno, é a câmara cardíaca mais frequentemente atingida em ferimentos penetrantes precordiais; hipertensão pulmonar crónica leva à dilatação/insuficiência direita (cor pulmonale).",
+      "pt": "Por ocupar a face anterior logo atrás do esterno, é a câmara cardíaca mais frequentemente atingida em ferimentos penetrantes precordiais; hipertensão pulmonar crônica leva à dilatação/insuficiência direita (cor pulmonale).",
       "en": "Occupying the anterior surface directly behind the sternum, it is the cardiac chamber most frequently injured in penetrating precordial trauma; chronic pulmonary hypertension leads to right ventricular dilation and failure (cor pulmonale)."
     }
   },
@@ -848,11 +848,11 @@
       "en": "Heart (cardiac chambers)"
     },
     "relations": {
-      "pt": "Forma a maior parte da base (face posterior) do coração, recebendo as 4 veias pulmonares diretamente à frente do esófago e abaixo da bifurcação traqueal",
+      "pt": "Forma a maior parte da base (face posterior) do coração, recebendo as 4 veias pulmonares diretamente à frente do esôfago e abaixo da bifurcação traqueal",
       "en": "Forms most of the base (posterior surface) of the heart, receiving the four pulmonary veins directly anterior to the esophagus and inferior to the tracheal bifurcation"
     },
     "clinical": {
-      "pt": "Aumento acentuado na estenose mitral pode comprimir o esófago (disfagia), o nervo laríngeo recorrente esquerdo (rouquidão — síndrome de Ortner) e elevar o brônquio principal esquerdo; a aurícula (apêndice) esquerda é o principal local de formação de trombos na fibrilhação auricular.",
+      "pt": "Aumento acentuado na estenose mitral pode comprimir o esôfago (disfagia), o nervo laríngeo recorrente esquerdo (rouquidão — síndrome de Ortner) e elevar o brônquio principal esquerdo; a aurícula (apêndice) esquerda é o principal local de formação de trombos na fibrilação atrial.",
       "en": "Marked enlargement in mitral stenosis can compress the esophagus (dysphagia), compress the left recurrent laryngeal nerve (hoarseness — Ortner syndrome), and elevate the left main bronchus; the left atrial appendage is the primary site of thrombus formation in atrial fibrillation."
     }
   },
@@ -886,7 +886,7 @@
       "en": "Principal terminal branch of the left coronary artery, coursing in the anterior interventricular groove alongside the great cardiac vein to supply the anterior LV wall, cardiac apex, and anterior two-thirds of the interventricular septum"
     },
     "clinical": {
-      "pt": "Artéria mais frequentemente ocluída no enfarte agudo do miocárdio (EAM anterior extenso — tradicionalmente chamada 'artéria da viúva'); a artéria torácica interna esquerda (mamária) é o enxerto de eleição para sua revascularização.",
+      "pt": "Artéria mais frequentemente ocluída no infarto agudo do miocárdio (IAM anterior extenso — tradicionalmente chamada 'artéria da viúva'); a artéria torácica interna esquerda (mamária) é o enxerto de eleição para sua revascularização.",
       "en": "Most frequently occluded artery in acute myocardial infarction (extensive anterior MI — traditionally dubbed the 'widowmaker'); the left internal thoracic (mammary) artery is the graft of choice for CABG revascularization."
     }
   },
@@ -903,7 +903,7 @@
       "en": "Arises from the right aortic sinus, travels in the right coronary sulcus, and supplies the SA node (~60%), AV node (~80%), right ventricle, and—in right-dominant hearts (~85%)—gives rise to the posterior interventricular artery (inferior LV wall and posterior one-third of the septum)"
     },
     "clinical": {
-      "pt": "Oclusão proximal da coronária direita provoca enfarte de parede inferior (supra-ST em DII, DIII e aVF), frequentemente complicado por bradicardia ou bloqueio atrioventricular (isquemia nodal) e enfarte do ventrículo direito.",
+      "pt": "Oclusão proximal da coronária direita provoca infarto de parede inferior (supra-ST em DII, DIII e aVF), frequentemente complicado por bradicardia ou bloqueio atrioventricular (isquemia nodal) e infarto do ventrículo direito.",
       "en": "Proximal RCA occlusion causes inferior wall MI (ST elevation in leads II, III, and aVF), frequently complicated by bradycardia or atrioventricular block (nodal ischemia) and right ventricular infarction."
     }
   },
@@ -920,7 +920,7 @@
       "en": "Begins and ends at the plane of the sternal angle (T4–T5), giving rise to the brachiocephalic trunk, left common carotid, and left subclavian arteries; tethered to the left pulmonary artery by the ligamentum arteriosum, around which the left recurrent laryngeal nerve loops"
     },
     "clinical": {
-      "pt": "O istmo aórtico (logo após a subclávia esquerda, junto ao ligamento arterioso) é o ponto clássico de rotura traumática da aorta por desaceleração brusca e de coarctação da aorta; aneurismas podem comprimir o laríngeo recorrente esquerdo.",
+      "pt": "O istmo aórtico (logo após a subclávia esquerda, junto ao ligamento arterioso) é o ponto clássico de ruptura traumática da aorta por desaceleração brusca e de coarctação da aorta; aneurismas podem comprimir o laríngeo recorrente esquerdo.",
       "en": "The aortic isthmus (just distal to the left subclavian artery, near the ligamentum arteriosum) is the classic site of traumatic aortic rupture from rapid deceleration and of aortic coarctation; aneurysms may compress the left recurrent laryngeal nerve."
     }
   },
@@ -937,7 +937,7 @@
       "en": "Extends retroperitoneally from the aortic hiatus (T12) to its bifurcation into the common iliac arteries at L4; gives off unpaired anterior visceral branches at T12 (celiac trunk), L1 (SMA), and L3 (IMA), and the renal arteries at L1–L2"
     },
     "clinical": {
-      "pt": "Local mais frequente de aneurisma da aorta (predominantemente infrarrenal, abaixo das artérias renais); rotura de aneurisma abdominal apresenta-se classicamente com dor abdominal/lombar súbita, hipotensão e massa pulsátil.",
+      "pt": "Local mais frequente de aneurisma da aorta (predominantemente infrarrenal, abaixo das artérias renais); ruptura de aneurisma abdominal apresenta-se classicamente com dor abdominal/lombar súbita, hipotensão e massa pulsátil.",
       "en": "Most common site of aortic aneurysm (predominantly infrarenal, below the renal arteries); ruptured abdominal aortic aneurysm classically presents with sudden abdominal/flank pain, hypotension, and a pulsatile abdominal mass."
     }
   },
@@ -950,11 +950,11 @@
       "en": "Cerebral and cervical vasculature"
     },
     "relations": {
-      "pt": "Não emite ramos no pescoço; ascende na bainha carótica, atravessa o canal carótico e o seio cavernoso (em contacto com o NC VI) e divide-se em artérias cerebrais anterior e média, emitindo antes a artéria oftálmica",
+      "pt": "Não emite ramos no pescoço; ascende na bainha carótica, atravessa o canal carótico e o seio cavernoso (em contato com o NC VI) e divide-se em artérias cerebrais anterior e média, emitindo antes a artéria oftálmica",
       "en": "Gives off no branches in the neck; ascends within the carotid sheath, traverses the carotid canal and cavernous sinus (adjacent to CN VI), and bifurcates into the anterior and middle cerebral arteries after giving off the ophthalmic artery"
     },
     "clinical": {
-      "pt": "A bifurcação carotídea (nível de C3–C4 / margem superior da cartilagem tireóidea) é sede frequente de placas ateroscleróticas causadoras de AVC isquémico e amaurose fugaz (êmbolo na artéria oftálmica/central da retina).",
+      "pt": "A bifurcação carotídea (nível de C3–C4 / margem superior da cartilagem tireóidea) é sede frequente de placas ateroscleróticas causadoras de AVC isquêmico e amaurose fugaz (êmbolo na artéria oftálmica/central da retina).",
       "en": "The carotid bifurcation (C3–C4 level / superior border of the thyroid cartilage) is a common site of atherosclerotic plaques causing ischemic stroke and amaurosis fugax (embolism to the ophthalmic/central retinal artery)."
     }
   },
@@ -988,7 +988,7 @@
       "en": "Largest terminal branch of the internal carotid artery; the M1 segment gives off the perforating lenticulostriate arteries (supplying the internal capsule and basal ganglia) before supplying most of the lateral cerebral hemisphere"
     },
     "clinical": {
-      "pt": "Artéria mais frequentemente acometida no AVC isquémico (hemiparesia e hipoestesia contralateral predominando em face e membro superior + afasia de Broca/Wernicke se no hemisfério dominante); rotura das lenticuloestriadas é causa clássica de hemorragia hipertensiva nos núcleos da base.",
+      "pt": "Artéria mais frequentemente acometida no AVC isquêmico (hemiparesia e hipoestesia contralateral predominando em face e membro superior + afasia de Broca/Wernicke se no hemisfério dominante); ruptura das lenticuloestriadas é causa clássica de hemorragia hipertensiva nos núcleos da base.",
       "en": "Most frequently occluded artery in ischemic stroke (contralateral hemiparesis and sensory loss predominantly affecting the face and upper limb, plus Broca/Wernicke aphasia if in the dominant hemisphere); rupture of the lenticulostriate arteries is the classic cause of hypertensive basal ganglia hemorrhage."
     }
   },
@@ -1005,7 +1005,7 @@
       "en": "Short anastomotic vessel connecting the two anterior cerebral arteries just superior to the optic chiasm"
     },
     "clinical": {
-      "pt": "Sítio anatómico mais comum de aneurismas saculares cerebrais ('em baga'); sua rotura provoca hemorragia subaracnoideia aguda ('a pior cefaleia da vida') e pode comprimir o quiasma óptico causando defeitos visuais.",
+      "pt": "Sítio anatômico mais comum de aneurismas saculares cerebrais ('em baga'); sua ruptura provoca hemorragia subaracnoideia aguda ('a pior cefaleia da vida') e pode comprimir o quiasma óptico causando defeitos visuais.",
       "en": "Most common anatomical site of saccular ('berry') cerebral aneurysms; rupture causes acute subarachnoid hemorrhage ('worst headache of life') and may compress the optic chiasm, producing visual field defects."
     }
   },
@@ -1022,7 +1022,7 @@
       "en": "Trabeculated venous sinus flanking each side of the sella turcica; traversed internally by the internal carotid artery and abducens nerve (CN VI), with CN III, IV, V1, and V2 embedded in its lateral wall"
     },
     "clinical": {
-      "pt": "Infecções no 'triângulo perigoso da face' podem disseminar-se retrogradamente pelas veias oftálmicas sem válvulas provocando trombose séptica do seio cavernoso (oftalmoplegia dolorosa, proptose e quemose); rotura da carótida interna no seu interior cria fístula carótido-cavernosa (exoftalmia pulsátil).",
+      "pt": "Infecções no 'triângulo perigoso da face' podem disseminar-se retrogradamente pelas veias oftálmicas sem válvulas provocando trombose séptica do seio cavernoso (oftalmoplegia dolorosa, proptose e quemose); ruptura da carótida interna no seu interior cria fístula carótido-cavernosa (exoftalmia pulsátil).",
       "en": "Infections in the 'danger triangle of the face' can spread retrogradely through valveless ophthalmic veins to cause septic cavernous sinus thrombosis (painful ophthalmoplegia, proptosis, and chemosis); rupture of the internal carotid artery within the sinus produces a carotid-cavernous fistula (pulsatile exophthalmos)."
     }
   },
@@ -1039,7 +1039,7 @@
       "en": "Continuation of the sigmoid sinus at the jugular foramen; descends within the carotid sheath lateral to the common/internal carotid artery and vagus nerve, joining the subclavian vein posterior to the sternoclavicular joint to form the brachiocephalic vein"
     },
     "clinical": {
-      "pt": "Via preferencial de acesso venoso central (entre as cabeças esternal e clavicular do esternocleidomastóideo, guiado por ecografia); a avaliação da altura do pulso venoso jugular estima diretamente a pressão venosa central (átrio direito).",
+      "pt": "Via preferencial de acesso venoso central (entre as cabeças esternal e clavicular do esternocleidomastóideo, guiado por ultrassonografia); a avaliação da altura do pulso venoso jugular estima diretamente a pressão venosa central (átrio direito).",
       "en": "Preferred route for central venous catheterization (between the sternal and clavicular heads of sternocleidomastoid under ultrasound guidance); jugular venous pressure (JVP) height directly reflects right atrial / central venous pressure."
     }
   },
@@ -1052,7 +1052,7 @@
       "en": "Visceral branches of the abdominal aorta"
     },
     "relations": {
-      "pt": "Primeiro grande ramo anterior da aorta abdominal (nível de T12, logo abaixo do ligamento arqueado mediano do diafragma); trifurca-se em artérias gástrica esquerda, esplénica e hepática comum (irrigação do intestino anterior)",
+      "pt": "Primeiro grande ramo anterior da aorta abdominal (nível de T12, logo abaixo do ligamento arqueado mediano do diafragma); trifurca-se em artérias gástrica esquerda, esplênica e hepática comum (irrigação do intestino anterior)",
       "en": "First major anterior branch of the abdominal aorta (at T12, just below the median arcuate ligament of the diaphragm); trifurcates into the left gastric, splenic, and common hepatic arteries (supplying foregut derivatives)"
     },
     "clinical": {
@@ -1073,7 +1073,7 @@
       "en": "Arises from the aorta at L1, descends anterior to the left renal vein, uncinate process of the pancreas, and 3rd part of the duodenum (forming the aortomesenteric angle) to supply the midgut (distal duodenum through the proximal two-thirds of the transverse colon)"
     },
     "clinical": {
-      "pt": "Embolia aguda da AMS (ex.: fibrilhação auricular) causa isquemia mesentérica aguda ('dor abdominal desproporcional ao exame físico'); estreitamento do ângulo aortomesentérico comprime a veia renal esquerda (síndrome do quebra-nozes) ou o duodeno.",
+      "pt": "Embolia aguda da AMS (ex.: fibrilação atrial) causa isquemia mesentérica aguda ('dor abdominal desproporcional ao exame físico'); estreitamento do ângulo aortomesentérico comprime a veia renal esquerda (síndrome do quebra-nozes) ou o duodeno.",
       "en": "Acute SMA embolism (e.g., from atrial fibrillation) causes acute mesenteric ischemia ('pain out of proportion to physical exam'); narrowing of the aortomesenteric angle compresses the left renal vein (nutcracker syndrome) or the 3rd part of the duodenum (SMA syndrome)."
     }
   },
@@ -1086,7 +1086,7 @@
       "en": "Hepatic portal venous system"
     },
     "relations": {
-      "pt": "Formada atrás do colo do pâncreas pela confluência da veia mesentérica superior com a veia esplénica (que recebe a mesentérica inferior); ascende na borda livre do ligamento hepatoduodenal posteriormente ao colédoco e à artéria hepática própria",
+      "pt": "Formada atrás do colo do pâncreas pela confluência da veia mesentérica superior com a veia esplênica (que recebe a mesentérica inferior); ascende na borda livre do ligamento hepatoduodenal posteriormente ao colédoco e à artéria hepática própria",
       "en": "Formed posterior to the pancreatic neck by the confluence of the superior mesenteric vein and splenic vein (which receives the inferior mesenteric vein); ascends in the free margin of the hepatoduodenal ligament posterior to the common bile duct and proper hepatic artery"
     },
     "clinical": {
@@ -1107,7 +1107,7 @@
       "en": "Continuation of the axillary artery at the inferior border of teres major; descends medial to biceps brachii accompanied by the median nerve and enters the cubital fossa medial to the biceps tendon (where it bifurcates into the radial and ulnar arteries)"
     },
     "clinical": {
-      "pt": "Artéria padrão para aferição da pressão arterial com esfigmomanómetro/estetoscópio na fossa cubital; vulnerável a lesão ou espasmo em fraturas supracondilares do úmero em crianças.",
+      "pt": "Artéria padrão para aferição da pressão arterial com esfigmomanômetro/estetoscópio na fossa cubital; vulnerável a lesão ou espasmo em fraturas supracondilares do úmero em crianças.",
       "en": "Standard artery for auscultatory blood pressure measurement in the cubital fossa; vulnerable to laceration or vasospasm in pediatric supracondylar humeral fractures."
     }
   },
@@ -1137,11 +1137,11 @@
       "en": "Lower limb vasculature"
     },
     "relations": {
-      "pt": "Estrutura mais PROFUNDA da fossa poplítea, encostada diretamente à cápsula posterior do joelho e ao fémur distal (profunda à veia poplítea e ao nervo tibial)",
+      "pt": "Estrutura mais PROFUNDA da fossa poplítea, encostada diretamente à cápsula posterior do joelho e ao fêmur distal (profunda à veia poplítea e ao nervo tibial)",
       "en": "DEEPEST neurovascular structure in the popliteal fossa, lying directly against the posterior knee joint capsule and distal femur (deep to the popliteal vein and tibial nerve)"
     },
     "clinical": {
-      "pt": "Alto risco de laceração ou trombose nas luxações do joelho e fraturas supracondilares do fémur (obrigatório checar pulsos distais — tibial posterior e dorsal do pé); é o local mais comum de aneurisma arterial periférico (frequentemente bilateral).",
+      "pt": "Alto risco de laceração ou trombose nas luxações do joelho e fraturas supracondilares do fêmur (obrigatório checar pulsos distais — tibial posterior e dorsal do pé); é o local mais comum de aneurisma arterial periférico (frequentemente bilateral).",
       "en": "High risk of laceration or thrombosis in knee dislocations and supracondylar femoral fractures (mandatory to check distal posterior tibial and dorsalis pedis pulses); most common site of peripheral arterial aneurysm (frequently bilateral)."
     }
   },

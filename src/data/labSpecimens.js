@@ -954,7 +954,7 @@ export const LAB_SPECIMENS = [
       author: 'ModoVIs',
       source: 'Sketchfab',
       license: 'Free Standard',
-      url: 'https://sketchfab.com/3d-models/realistic-human-heart-diagram-945e078629c4f7d87995950fdc0a581',
+      url: 'https://sketchfab.com/3d-models/realistic-human-heart-diagram-945e0786629c4f7d87995950fdc0a581',
     },
     pins: [
       {
