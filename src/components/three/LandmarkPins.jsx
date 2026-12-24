@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import * as THREE from 'three';
 import { getAnatomyName } from '../../i18n/localeHelpers';
+import { isPointClipped } from '../../utils/cutPlane';
 import { useExplodeFollow } from './useExplodeFollow';
 
 const PIN_GEOMETRY = new THREE.SphereGeometry(0.006, 12, 12);
@@ -18,18 +19,21 @@ const PIN_ACTIVE_MATERIAL = new THREE.MeshBasicMaterial({
 
 // Abaixo deste cosseno entre a face do acidente e a câmera, ele está do outro lado do osso.
 const BACK_FACING_LIMIT = -0.25;
+const pinPoint = new THREE.Vector3();
 const toCamera = new THREE.Vector3();
 
-function LandmarkPin({ landmark, isActive, anatomyLanguage, onSelectLandmark }) {
+function LandmarkPin({ landmark, isActive, anatomyLanguage, onSelectLandmark, clipPlane }) {
   const meshRef = useRef(null);
   const buttonRef = useRef(null);
 
   useFrame(({ camera }) => {
-    if (!landmark.dir) return;
-    meshRef.current.getWorldPosition(toCamera).subVectors(camera.position, toCamera).normalize();
-    const [x, y, z] = landmark.dir;
-    const visible =
+    meshRef.current.getWorldPosition(pinPoint);
+    toCamera.subVectors(camera.position, pinPoint).normalize();
+    const [x, y, z] = landmark.dir ?? [0, 0, 0];
+    const facing =
       isActive || toCamera.x * x + toCamera.y * y + toCamera.z * z > BACK_FACING_LIMIT;
+    // Na parte que o corte removeu não há osso para o pin marcar
+    const visible = facing && !isPointClipped(pinPoint, clipPlane);
     meshRef.current.visible = visible;
     if (buttonRef.current) buttonRef.current.style.visibility = visible ? 'visible' : 'hidden';
   });
@@ -76,6 +80,7 @@ export function LandmarkPins({
   anatomyLanguage = 'pt',
   onSelectLandmark,
   partId,
+  clipPlane = null,
 }) {
   const groupRef = useExplodeFollow(partId);
 
@@ -90,6 +95,7 @@ export function LandmarkPins({
           isActive={activeLandmarkId === lm.id}
           anatomyLanguage={anatomyLanguage}
           onSelectLandmark={onSelectLandmark}
+          clipPlane={clipPlane}
         />
       ))}
     </group>

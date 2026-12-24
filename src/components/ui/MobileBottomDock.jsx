@@ -51,17 +51,19 @@ export function MobileBottomDock({
   onToggleMultiSelect,
   onReturnAllDetached,
   onToggleCutPanel,
+  canRestart = true,
   onPreset,
+  onRestart,
+  onIsolateSystem,
   onToggleTutor,
   onToggleQuiz,
 }) {
   const t = translations[uiLanguage] ?? translations.pt;
   const [activePopover, setActivePopover] = useState(null); // 'layers' | 'tools' | null
-  const [activeView, setActiveView] = useState('front');
   const containerRef = useRef(null);
 
   const anyGlbLoaded = Object.values(availableGlbs).some(Boolean);
-  const isExploded = explodeMode === 'all' || explodeMode === 'layers';
+  const isExploded = explodeMode === 'all';
   const hasToolsActive = isExploded || multiSelectMode || cutActive || detachedCount > 0;
   const intensityPercent = Math.round(explodeIntensity * 100);
 
@@ -105,7 +107,7 @@ export function MobileBottomDock({
                 onClick={onResetLayers}
                 className="rounded-lg px-2 py-1 text-[11px] font-medium text-zinc-400 transition hover:bg-white/8 hover:text-zinc-100"
               >
-                {t.resetLabel}
+                {t.restoreLayersLabel}
               </button>
               <button
                 type="button"
@@ -132,7 +134,8 @@ export function MobileBottomDock({
                 >
                   <button
                     type="button"
-                    disabled={isMissing || isLastVisible}
+                    disabled={isMissing}
+                    aria-disabled={isLastVisible}
                     onClick={() => onToggleSystem?.(requiredGlb)}
                     aria-pressed={isVisible}
                     aria-label={
@@ -140,7 +143,7 @@ export function MobileBottomDock({
                         ? t.hideSystemAria(t.viewSections[id])
                         : t.showSystemAria(t.viewSections[id])
                     }
-                    className={`flex min-h-[30px] w-[112px] shrink-0 items-center gap-1.5 rounded-xl border px-2 py-1 text-left text-xs font-medium transition ${
+                    className={`flex min-h-[30px] w-[106px] shrink-0 items-center gap-1.5 rounded-xl border px-2 py-1 text-left text-xs font-medium transition ${
                       isVisible
                         ? 'border-white/20 bg-white/12 text-white'
                         : 'border-white/8 bg-white/[0.03] text-zinc-400'
@@ -181,6 +184,16 @@ export function MobileBottomDock({
                   >
                     {Math.round(state.opacity * 100)}%
                   </span>
+                  <button
+                    type="button"
+                    disabled={isMissing || isLastVisible}
+                    onClick={() => onIsolateSystem?.(requiredGlb)}
+                    aria-label={t.onlyLayerAria(t.viewSections[id])}
+                    title={t.onlyLayerAria(t.viewSections[id])}
+                    className="min-h-6 shrink-0 whitespace-nowrap rounded-md px-1.5 text-[11px] font-medium text-zinc-300 transition hover:bg-white/10 hover:text-white disabled:text-zinc-600 disabled:hover:bg-transparent"
+                  >
+                    {t.onlyLayerShort}
+                  </button>
                 </div>
               );
             })}
@@ -274,7 +287,7 @@ export function MobileBottomDock({
             </button>
           </div>
 
-          {/* Ações principais: Separar, Multi, Cortar */}
+          {/* Ações principais: Explodir, Multi, Cortar */}
           <div className="grid grid-cols-3 gap-1.5">
             {(currentSystem || isExploded) && (
               <button
@@ -342,7 +355,7 @@ export function MobileBottomDock({
           {isExploded && onChangeExplodeIntensity && (
             <div className="mt-2.5 flex items-center gap-2.5 rounded-xl border border-white/10 bg-zinc-950/70 px-3 py-2">
               <span className="text-[11px] font-medium text-zinc-400">
-                {explodeMode === 'layers' ? t.layersCombineLabel : t.separationLabel}
+                {t.separationLabel}
               </span>
               <input
                 type="range"
@@ -375,43 +388,32 @@ export function MobileBottomDock({
             </button>
           )}
 
-          {/* Vista + Reset */}
+          {/* Vista + Recomeçar */}
           <div className="mt-3 border-t border-white/10 pt-2.5">
             <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
               {t.cameraViewButton}
             </p>
             <div className="flex items-center gap-1">
               <div className="grid flex-1 grid-cols-4 gap-1">
-                {VIEW_PRESETS.map((preset) => {
-                  const isSelected = activeView === preset;
-                  return (
-                    <button
-                      key={preset}
-                      type="button"
-                      onClick={() => {
-                        setActiveView(preset);
-                        onPreset?.(preset);
-                      }}
-                      className={`min-h-[34px] rounded-xl border px-1.5 text-xs font-medium transition ${
-                        isSelected
-                          ? 'border-white/25 bg-white/15 text-white'
-                          : 'border-white/8 bg-white/[0.03] text-zinc-300 hover:bg-white/8 hover:text-white'
-                      }`}
-                    >
-                      {t.cameraPresets[preset]}
-                    </button>
-                  );
-                })}
+                {VIEW_PRESETS.map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => onPreset?.(preset)}
+                    className="min-h-[34px] rounded-xl border border-white/8 bg-white/[0.03] px-1.5 text-xs font-medium text-zinc-300 transition hover:bg-white/8 hover:text-white"
+                  >
+                    {t.cameraPresets[preset]}
+                  </button>
+                ))}
               </div>
               <button
                 type="button"
                 onClick={() => {
-                  setActiveView('front');
-                  onPreset?.('reset');
+                  onRestart?.();
                   setActivePopover(null);
                 }}
-                aria-label={t.resetCameraTooltip}
-                title={t.resetCameraTooltip}
+                aria-label={canRestart ? t.restartLabel : t.centerCameraLabel}
+                title={canRestart ? t.restartTooltip : t.centerCameraLabel}
                 className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-200 transition hover:bg-white/12 hover:text-white"
               >
                 <RotateCcw className="h-3.5 w-3.5" />

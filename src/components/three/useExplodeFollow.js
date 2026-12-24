@@ -8,7 +8,7 @@ export const explodeWrapperName = (partId) => `explode:${partId}`;
 export const EXPLODE_FRAME_PRIORITY = -2;
 const FOLLOW_FRAME_PRIORITY = -1;
 
-/** Mantém um grupo deslocado junto com o osso enquanto ele ou sua camada está separada. */
+/** Mantém um grupo deslocado junto com o osso enquanto ele está separado. */
 export function useExplodeFollow(partId) {
   const ref = useRef(null);
   const wrapperRef = useRef(null);
@@ -37,10 +37,6 @@ export function useExplodeFollow(partId) {
 
     if (wrapper) {
       ref.current.position.copy(wrapper.position);
-      const layerOffsetX = wrapper.userData.layerOffsetXRef?.current ?? 0;
-      if (layerOffsetX !== 0) {
-        ref.current.position.x += layerOffsetX;
-      }
     } else {
       ref.current.position.set(0, 0, 0);
     }

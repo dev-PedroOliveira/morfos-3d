@@ -648,7 +648,7 @@ export function AiTutorPanel({
               <button
                 type="button"
                 onClick={() => setHistoryOpen(false)}
-                aria-label="Voltar"
+                aria-label={t.aiTutorBackToChat}
                 className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-zinc-400 transition hover:bg-white/10 hover:text-white"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />

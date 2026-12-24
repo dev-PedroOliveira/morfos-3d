@@ -22,6 +22,12 @@ function getBodyCutRange(axis, explodeIntensity) {
   return closed.map((value, i) => value + (open[i] - value) * explodeIntensity);
 }
 
+/** Caixa do corpo inteiro como ele está agora, para desenhar a guia do corte. */
+export function getBodyCutBounds(explodeIntensity = 0) {
+  const ranges = ['x', 'y', 'z'].map((axis) => getBodyCutRange(axis, explodeIntensity));
+  return { min: ranges.map(([min]) => min), max: ranges.map(([, max]) => max) };
+}
+
 export const INITIAL_CUT_STATE = {
   enabled: false,
   axis: 'x',
@@ -29,6 +35,8 @@ export const INITIAL_CUT_STATE = {
   inverted: false,
   showGuide: false,
   presetId: null,
+  // Peça selecionada quando o corte foi ligado: escolher outra não move o plano
+  targetId: null,
 };
 
 export const CUT_PRESETS = [
@@ -138,11 +146,7 @@ export function getCutPresetById(presetId) {
   return CUT_PRESETS.find((preset) => preset.id === presetId) ?? null;
 }
 
-export function computeShiftedCutBounds(
-  structures,
-  detachedOffsetsById = null,
-  layerExplodeOffsets = null,
-) {
+export function computeShiftedCutBounds(structures, detachedOffsetsById = null) {
   const list = (Array.isArray(structures) ? structures : structures ? [structures] : []).filter(
     Boolean,
   );
@@ -161,8 +165,7 @@ export function computeShiftedCutBounds(
     if (!Array.isArray(bMin) || !Array.isArray(bMax)) continue;
 
     const detached = entry.id ? detachedOffsetsById?.[entry.id] : null;
-    const ox = (Array.isArray(detached) ? (detached[0] || 0) : 0) +
-      (entry.system && layerExplodeOffsets ? (layerExplodeOffsets[entry.system] || 0) : 0);
+    const ox = Array.isArray(detached) ? (detached[0] || 0) : 0;
     const oy = Array.isArray(detached) ? (detached[1] || 0) : 0;
     const oz = Array.isArray(detached) ? (detached[2] || 0) : 0;
 
@@ -190,7 +193,6 @@ export function getCutRange(
   selectedStructure,
   presetId,
   detachedOffsetsById = null,
-  layerExplodeOffsets = null,
   explodeIntensity = 0,
 ) {
   const preset = getCutPresetById(presetId);
@@ -198,11 +200,7 @@ export function getCutRange(
     return preset.range;
   }
 
-  const shifted = computeShiftedCutBounds(
-    selectedStructure,
-    detachedOffsetsById,
-    layerExplodeOffsets,
-  );
+  const shifted = computeShiftedCutBounds(selectedStructure, detachedOffsetsById);
   if (shifted?.bounds?.min && shifted?.bounds?.max) {
     const idx = axis === 'x' ? 0 : axis === 'y' ? 1 : 2;
     const pad = 0.025;
@@ -220,14 +218,9 @@ export function getDefaultCutPosition(
   axis,
   selectedStructure,
   detachedOffsetsById = null,
-  layerExplodeOffsets = null,
   explodeIntensity = 0,
 ) {
-  const shifted = computeShiftedCutBounds(
-    selectedStructure,
-    detachedOffsetsById,
-    layerExplodeOffsets,
-  );
+  const shifted = computeShiftedCutBounds(selectedStructure, detachedOffsetsById);
   if (shifted?.focusTarget) {
     const idx = axis === 'x' ? 0 : axis === 'y' ? 1 : 2;
     const value = shifted.focusTarget[idx];
@@ -236,6 +229,28 @@ export function getDefaultCutPosition(
   // Altura do tórax: 1,25 m com o corpo fechado
   if (axis === 'y') return (1.25 / DEFAULT_CUT_BOUNDS.y[1]) * getBodyCutRange('y', explodeIntensity)[1];
   return 0;
+}
+
+/** O mesmo corte com a posição dentro da faixa: fora dela o plano não encosta no corpo. */
+export function clampCutState(cutState, [min, max]) {
+  const position = Math.min(Math.max(cutState.position, min), max);
+  return position === cutState.position ? cutState : { ...cutState, position };
+}
+
+const DEPTH_SIDES = { x: ['left', 'right'], z: ['front', 'back'] };
+
+/**
+ * Onde o corte está, com uma referência que dá para imaginar. x > 0 é a esquerda do corpo.
+ * Com peças fora do lugar os centímetros não são reais: devolve a porcentagem da faixa.
+ */
+export function describeCutDepth({ axis, position, range: [min, max], displaced = false }) {
+  if (displaced) {
+    return { from: 'range', value: Math.round(((position - min) / (max - min)) * 100) };
+  }
+  const cm = Math.round(position * 100);
+  if (axis === 'y') return { from: 'floor', value: cm };
+  if (cm === 0) return { from: 'center', value: 0 };
+  return { from: DEPTH_SIDES[axis][cm > 0 ? 0 : 1], value: Math.abs(cm) };
 }
 
 export function updateThreeClipPlane(plane, cutState) {

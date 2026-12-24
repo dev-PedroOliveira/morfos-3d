@@ -1,6 +1,7 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { prefersReducedMotion } from '../../utils/reducedMotion';
 import { getInsetView, normalizeInsets } from '../../utils/viewportInsets';
 
 const DAMP_LAMBDA = 9;
@@ -20,7 +21,7 @@ export function ViewportInsets({ insets }) {
   useEffect(() => {
     goalRef.current = { top, right, bottom, left };
     // Na abertura já nasce no lugar; depois desliza
-    currentRef.current ??= { ...goalRef.current };
+    if (!currentRef.current || prefersReducedMotion()) currentRef.current = { ...goalRef.current };
     movingRef.current = true;
     invalidate();
   }, [bottom, camera, height, invalidate, left, right, top, width]);

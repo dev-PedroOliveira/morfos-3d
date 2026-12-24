@@ -1,7 +1,7 @@
 import { Eye, EyeOff, FlipHorizontal2, Scissors, X } from 'lucide-react';
 import { getAnatomyName } from '../../i18n/localeHelpers';
 import { translations } from '../../i18n/translations';
-import { CUT_AXES, CUT_PRESETS, getCutPresetById, getCutRange } from '../../utils/cutPlane';
+import { CUT_AXES, CUT_PRESETS, describeCutDepth, getCutPresetById } from '../../utils/cutPlane';
 
 export function CutPlanePanel({
   open = true,
@@ -10,11 +10,9 @@ export function CutPlanePanel({
   anatomyLanguage = 'pt',
   catalogById,
   selectedId,
-  selectedStructure,
   cutTargetStructures = null,
-  detachedOffsetsById = null,
-  layerExplodeOffsets = null,
-  explodeIntensity = 0,
+  range,
+  displaced = false,
   studyDockOpen,
   onChangeAxis,
   onChangePosition,
@@ -26,20 +24,9 @@ export function CutPlanePanel({
   onClose,
 }) {
   const t = translations[uiLanguage] ?? translations.pt;
-  const effectiveCutTarget =
-    Array.isArray(cutTargetStructures) && cutTargetStructures.length > 0
-      ? cutTargetStructures
-      : selectedStructure;
-  const [min, max] = getCutRange(
-    cutState.axis,
-    effectiveCutTarget,
-    cutState.presetId,
-    detachedOffsetsById,
-    layerExplodeOffsets,
-    explodeIntensity,
-  );
-  const clampedPos = Math.min(Math.max(cutState.position, min), max);
-  const cmLabel = `${(clampedPos * 100).toFixed(1)} cm`;
+  const [min, max] = range;
+  const depth = describeCutDepth({ ...cutState, range, displaced });
+  const depthLabel = t.cutDepthFrom[depth.from](depth.value);
   const activePreset = getCutPresetById(cutState.presetId);
   const internalStructures = (activePreset?.featuredIds ?? [])
     .map((id) => catalogById[id])
@@ -59,7 +46,7 @@ export function CutPlanePanel({
           : 'flex md:bottom-[calc(8.25rem+env(safe-area-inset-bottom))] md:left-3 md:max-h-[calc(100dvh-14.25rem-env(safe-area-inset-bottom))] lg:bottom-[4.5rem] lg:left-4 lg:max-h-[calc(100dvh-10.5rem)]'
       }`}
     >
-      {/* Topo: cabeçalho + Desativar discreto + fechar */}
+      {/* Topo: cabeçalho + desligar + recolher */}
       <div className="mb-2.5 flex shrink-0 items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <Scissors className="h-3.5 w-3.5 text-zinc-400" />
@@ -72,10 +59,9 @@ export function CutPlanePanel({
             <button
               type="button"
               onClick={onDisableCut}
-              title={t.cutDisableLabel}
               className="rounded-lg px-2 py-0.5 text-[11px] font-medium text-zinc-400 transition hover:bg-white/8 hover:text-zinc-100"
             >
-              {t.cutDisableShort}
+              {t.cutDisableLabel}
             </button>
           )}
           <button
@@ -120,16 +106,17 @@ export function CutPlanePanel({
       <div className="mb-2.5">
         <div className="mb-1 flex items-center justify-between text-[11px]">
           <span className="font-medium text-zinc-400">{t.cutDepthShort}</span>
-          <span className="font-mono text-zinc-200">{cmLabel}</span>
+          <span className="tabular-nums text-zinc-200">{depthLabel}</span>
         </div>
         <input
           type="range"
           min={min}
           max={max}
           step={0.002}
-          value={clampedPos}
+          value={cutState.position}
           onChange={(e) => onChangePosition(Number(e.target.value))}
           aria-label={t.cutDepthLabel}
+          aria-valuetext={depthLabel}
           className="h-1 w-full cursor-pointer appearance-none rounded-full bg-zinc-700 accent-white"
         />
         {!cutState.presetId &&
@@ -137,10 +124,10 @@ export function CutPlanePanel({
             <p className="mt-1 truncate text-[10px] text-zinc-500">
               {t.cutFocusedMultipleHint(cutTargetStructures.length)}
             </p>
-          ) : (cutTargetStructures?.[0] ?? selectedStructure) ? (
+          ) : cutTargetStructures?.[0] ? (
             <p className="mt-1 truncate text-[10px] text-zinc-500">
               {t.cutFocusedHint(
-                getAnatomyName(cutTargetStructures?.[0] ?? selectedStructure, anatomyLanguage),
+                getAnatomyName(cutTargetStructures[0], anatomyLanguage),
               )}
             </p>
           ) : null)}

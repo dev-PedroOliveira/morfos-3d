@@ -16,16 +16,27 @@ export function normalizeAnatomyLanguage(value) {
   return 'pt';
 }
 
-export function readStoredUiLanguage(storage = globalThis.localStorage) {
+/** Primeiro idioma do navegador que o app conhece. A lista vem de fora: o Node também tem `navigator`. */
+export function detectUiLanguage(languages) {
+  for (const tag of languages ?? []) {
+    const code = String(tag).toLowerCase().split('-')[0];
+    if (UI_LANGUAGES.includes(code)) return code;
+  }
+  return 'pt';
+}
+
+/** Idioma escolhido pela pessoa ou, sem escolha salva, o do navegador. */
+export function readStoredUiLanguage(storage = globalThis.localStorage, languages = []) {
   try {
     const raw = storage?.getItem?.(STORAGE_KEYS.uiLanguage);
     if (raw === 'pt' || raw === 'en') return raw;
   } catch {
     // ignore storage errors
   }
-  return 'pt';
+  return detectUiLanguage(languages);
 }
 
+/** `null` enquanto a pessoa não escolher: os nomes seguem o idioma do aplicativo. */
 export function readStoredAnatomyLanguage(storage = globalThis.localStorage) {
   try {
     const raw = storage?.getItem?.(STORAGE_KEYS.anatomyLanguage);
@@ -33,7 +44,7 @@ export function readStoredAnatomyLanguage(storage = globalThis.localStorage) {
   } catch {
     // ignore storage errors
   }
-  return 'pt';
+  return null;
 }
 
 export function readStoredShowLatinSubtitle(storage = globalThis.localStorage) {

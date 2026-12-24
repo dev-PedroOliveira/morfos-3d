@@ -170,3 +170,11 @@ test('classificação de regiões, grupos cardíacos e concordância de gênero/
   const postMitral = resolveVessel('Posterior leaflet of left atrioventricular valve');
   assert.match(postMitral.names.pt, /^Cúspide Posterior/);
 });
+
+test('nome que já diz o lado não o repete', () => {
+  assert.deepEqual(resolveDynamicAnatomyEntry('Right testicular artery.r', 'vascular').names, {
+    pt: 'Artéria Testicular Direita',
+    en: 'Right testicular artery',
+    la: 'Arteria testicularis dextra',
+  });
+});

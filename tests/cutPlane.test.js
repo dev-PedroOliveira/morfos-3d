@@ -6,9 +6,11 @@ import {
   sectionStructureToCatalogEntry,
 } from '../src/data/sectionPieces.js';
 import {
+  clampCutState,
   computeShiftedCutBounds,
   createClipPlane,
   CUT_PRESETS,
+  describeCutDepth,
   getCutPresetById,
   getCutRange,
   getDefaultCutPosition,
@@ -51,10 +53,10 @@ test('faixa do corte acompanha a vista explodida', () => {
   assert.deepEqual(getCutRange('y', null, null), [0, 1.78]);
   assert.equal(getDefaultCutPosition('y', null), 1.25);
   // Medido nos modelos: aberto em 100%, o corpo vai até 2,54 m de altura e 0,80 m para cada lado
-  assert.ok(getCutRange('y', null, null, null, null, 1)[1] > 2.54);
-  assert.ok(getCutRange('y', null, null, null, null, 0.5)[1] > 2.12);
-  assert.ok(getCutRange('x', null, null, null, null, 1)[1] > 0.8);
-  assert.ok(getDefaultCutPosition('y', null, null, null, 1) > 1.25);
+  assert.ok(getCutRange('y', null, null, null, 1)[1] > 2.54);
+  assert.ok(getCutRange('y', null, null, null, 0.5)[1] > 2.12);
+  assert.ok(getCutRange('x', null, null, null, 1)[1] > 0.8);
+  assert.ok(getDefaultCutPosition('y', null, null, 1) > 1.25);
 });
 
 test('every cut preset references only valid anatomical system keys', () => {
@@ -119,3 +121,23 @@ test('computeShiftedCutBounds, getCutRange e getDefaultCutPosition somam detache
   assert.ok(Math.abs(rangeX[1] - (0.56 + 0.025)) < 1e-6);
 });
 
+test('a posição do corte fica sempre dentro da faixa do corpo', () => {
+  // Corte alto com o corpo explodido; ao reunir, a faixa encolhe
+  const high = { axis: 'y', position: 2.4, inverted: false };
+  assert.equal(clampCutState(high, getCutRange('y', null, null, null, 1)), high);
+  assert.equal(clampCutState(high, getCutRange('y', null, null, null, 0)).position, 1.78);
+  assert.equal(clampCutState({ ...high, position: -1 }, [0, 1.78]).position, 0);
+});
+
+test('describeCutDepth diz onde o corte está em relação ao corpo', () => {
+  const at = (axis, position, more) =>
+    describeCutDepth({ axis, position, range: getCutRange(axis, null, null), ...more });
+  assert.deepEqual(at('y', 1.25), { from: 'floor', value: 125 });
+  assert.deepEqual(at('x', 0.03), { from: 'left', value: 3 });
+  assert.deepEqual(at('x', -0.05), { from: 'right', value: 5 });
+  assert.deepEqual(at('z', 0.02), { from: 'front', value: 2 });
+  assert.deepEqual(at('z', -0.1), { from: 'back', value: 10 });
+  assert.equal(at('x', 0.002).from, 'center');
+  assert.equal(at('z', -0.004).from, 'center');
+  assert.deepEqual(at('y', 1.3, { range: [0, 2.6], displaced: true }), { from: 'range', value: 50 });
+});

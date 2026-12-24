@@ -118,7 +118,7 @@ export class AppErrorBoundary extends Component {
 
   render() {
     if (!this.state.failed) return this.props.children;
-    const uiLanguage = readStoredUiLanguage();
+    const uiLanguage = readStoredUiLanguage(globalThis.localStorage, navigator.languages);
     const t = translations[uiLanguage];
     return (
       <FullScreen>
@@ -134,7 +134,7 @@ export class AppErrorBoundary extends Component {
 }
 
 export function WebglUnavailable() {
-  const uiLanguage = readStoredUiLanguage();
+  const uiLanguage = readStoredUiLanguage(globalThis.localStorage, navigator.languages);
   const t = translations[uiLanguage];
   return (
     <FullScreen>

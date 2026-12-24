@@ -1,7 +1,7 @@
-import { LAYER_SPACING_X, getExplodedHeightScale } from './explode.js';
+import { getExplodedHeightScale } from './explode.js';
 
-export const DEFAULT_CAMERA_POS = [0, 1.08, 2.88];
-export const DEFAULT_CAMERA_TARGET = [0, 0.96, 0];
+export const DEFAULT_CAMERA_POS = [0, 0.99, 2.5];
+export const DEFAULT_CAMERA_TARGET = [0, 0.87, 0];
 
 export const ORGANS_CAMERA_POS = [0, 1.2, 1.62];
 export const ORGANS_CAMERA_TARGET = [0, 1.15, 0];
@@ -30,28 +30,77 @@ export function isOrgansOnlyView(visibleSystems) {
   return Array.isArray(visibleSystems) && visibleSystems.length === 1 && visibleSystems[0] === 'organs';
 }
 
-/**
- * Recua e reposiciona uma câmera para caber a vista explodida.
- * `showsFeet`: no corpo inteiro, mira um pouco abaixo para os pés não ficarem atrás da barra.
- * Nas vistas só de órgãos isso esconderia o topo atrás dos filtros.
- */
-export function scaleCameraForExplode({ position, target }, intensity, { showsFeet = true } = {}) {
-  if (!(intensity > 0)) return { position: [...position], target: [...target] };
-  const scale = getExplodedHeightScale(intensity);
-  const distance = scale * 1.1;
-  const y = (value) => (value - (showsFeet ? 0.07 : 0)) * scale;
+/** Acima desta distância a pessoa está vendo o corpo inteiro, não uma peça. */
+const WHOLE_BODY_DISTANCE = 1.6;
+
+const subtract = (a, b) => a.map((value, i) => value - b[i]);
+const moveFrom = (target, offset, scale = 1) =>
+  target.map((value, i) => value + offset[i] * scale);
+
+/** Quanto a câmera recua para caber a vista explodida; contínuo a partir de 1. */
+export function getExplodeZoom(intensity) {
+  return getExplodedHeightScale(intensity) * (1 + 0.1 * intensity);
+}
+
+/** Recua e reposiciona uma câmera para caber a vista explodida, sem girar. */
+export function scaleCameraForExplode({ position, target }, intensity) {
+  const nextTarget = [target[0], target[1] * getExplodedHeightScale(intensity), target[2]];
   return {
-    position: [position[0] * distance, y(position[1]), position[2] * distance],
-    target: [target[0], y(target[1]), target[2]],
+    position: moveFrom(nextTarget, subtract(position, target), getExplodeZoom(intensity)),
+    target: nextTarget,
   };
+}
+
+/**
+ * Destino da câmera a partir de onde ela está (`current`).
+ * - `rescale: { zoom, height }`: só aproxima ou recua, sem girar (controle de Separação).
+ * - `around`: gira em volta deste ponto mantendo a distância, se já estiver perto de uma peça.
+ * - `keepDirection`: usa o alvo e a distância do comando, sem mudar o lado de onde se olha.
+ */
+export function resolveCameraGoal(command, current) {
+  const view = subtract(current.position, current.target);
+  const distance = Math.hypot(...view);
+  if (command.rescale) {
+    const { zoom, height } = command.rescale;
+    const target = [current.target[0], current.target[1] * height, current.target[2]];
+    return { position: moveFrom(target, view, zoom), target };
+  }
+  const goal = subtract(command.position, command.target);
+  const goalDistance = Math.hypot(...goal);
+  if (command.around && distance < WHOLE_BODY_DISTANCE) {
+    return {
+      position: moveFrom(command.around, goal, distance / goalDistance),
+      target: [...command.around],
+    };
+  }
+  if (command.keepDirection && distance > 0) {
+    return {
+      position: moveFrom(command.target, view, goalDistance / distance),
+      target: [...command.target],
+    };
+  }
+  return { position: command.position, target: command.target };
+}
+
+// Lado de onde a face cortada fica à vista, com um leve ângulo para dar volume
+const CUT_VIEWS = { x: [1, 0.12, 0.3], y: [0, 1, 0.55], z: [0.25, 0.1, 1] };
+const AXIS_INDEX = { x: 0, y: 1, z: 2 };
+
+/** Câmera de frente para a face cortada, na distância e no alvo de `base`. */
+export function getCutViewCamera({ axis, inverted, position }, base) {
+  const index = AXIS_INDEX[axis];
+  const direction = CUT_VIEWS[axis].map((value, i) => (i === index && inverted ? -value : value));
+  const scale = Math.hypot(...subtract(base.position, base.target)) / Math.hypot(...direction);
+  const target = base.target.map((value, i) => (i === index ? position : value));
+  return { position: moveFrom(target, direction, scale), target };
 }
 
 export function getPresetCamera(preset, { organsOnly = false } = {}) {
   const basePos = organsOnly ? ORGANS_CAMERA_POS : DEFAULT_CAMERA_POS;
   const baseTarget = organsOnly ? ORGANS_CAMERA_TARGET : DEFAULT_CAMERA_TARGET;
   const distZ = basePos[2];
-  const sideDist = organsOnly ? 1.56 : 2.78;
-  const sideY = organsOnly ? 1.18 : 1.05;
+  const sideDist = organsOnly ? 1.56 : 2.5;
+  const sideY = organsOnly ? 1.18 : 0.96;
 
   switch (preset) {
     case 'front':
@@ -66,44 +115,6 @@ export function getPresetCamera(preset, { organsOnly = false } = {}) {
     default:
       return { position: [...basePos], target: [...baseTarget] };
   }
-}
-
-export function getExplodeFramingCamera({
-  visibleSystems = [],
-  explodeMode = 'none',
-  intensity = 0.5,
-  viewportAspect = 16 / 9,
-} = {}) {
-  const organsOnly = isOrgansOnlyView(visibleSystems);
-
-  if (explodeMode === 'none') {
-    return getPresetCamera('reset', { organsOnly });
-  }
-
-  const clampedIntensity = Math.min(1, Math.max(0, intensity));
-
-  if (explodeMode === 'layers' && visibleSystems.length > 1) {
-    const count = visibleSystems.length;
-    const totalWidth = (count - 1) * LAYER_SPACING_X * clampedIntensity + 0.68;
-    const fovRad = (42 * Math.PI) / 180;
-    const aspect = Math.max(viewportAspect || 1, 0.55);
-    const halfVFovTan = Math.tan(fovRad * 0.5);
-    const halfHFovTan = halfVFovTan * aspect;
-
-    // Distância para caber confortavelmente na largura e altura com folga para TopBar e Dock
-    const distForWidth = (totalWidth * 0.58) / halfHFovTan;
-    const distForHeight = 3.05;
-    const dist = Math.min(Math.max(distForWidth, distForHeight), 6.2);
-
-    return {
-      position: [0, 1.06, dist],
-      target: [0, 0.94, 0],
-    };
-  }
-
-  return scaleCameraForExplode(getPresetCamera('front', { organsOnly }), clampedIntensity, {
-    showsFeet: !organsOnly,
-  });
 }
 
 const MIN_STRUCTURE_FOCUS_DIST = 0.28;
@@ -148,36 +159,12 @@ export function getStructureCamera(structure) {
   };
 }
 
-export function getExplodedStructureCamera(
-  structure,
-  mode = 'all',
-  intensity = 1,
-  layerOffsetX = 0,
-  customOffset = null,
-) {
-  const [tx, ty, tz] = structure.focusTarget;
-  let ox = 0;
-  let oy = 0;
-  let oz = 0;
-
-  if (Array.isArray(customOffset)) {
-    [ox, oy, oz] = customOffset;
-  } else if (mode === 'layers') {
-    ox = layerOffsetX;
-  } else if (mode === 'selected') {
-    [ox, oy, oz] = structure.explodeSelectedOffset ?? structure.explodeOffset ?? [0, 0, 0];
-  } else if (mode === 'all') {
-    const [sx, sy, sz] = structure.explodeOffset ?? [0, 0, 0];
-    ox = sx * intensity;
-    oy = sy * intensity;
-    oz = sz * intensity;
-  }
-
-  const explodedStructure = {
+/** Câmera de uma peça que está fora do lugar, deslocada por `offset`. */
+export function getExplodedStructureCamera(structure, offset = [0, 0, 0]) {
+  return getStructureCamera({
     ...structure,
-    focusTarget: [tx + ox, ty + oy, tz + oz],
-  };
-  return getStructureCamera(explodedStructure);
+    focusTarget: structure.focusTarget.map((value, i) => value + offset[i]),
+  });
 }
 
 /**
@@ -194,7 +181,8 @@ export function getDetachedSelectionCamera(selectionBox, worldOffset = [0, 0, 0]
   const sizeY = selectionBox.max[1] - selectionBox.min[1];
   const sizeZ = selectionBox.max[2] - selectionBox.min[2];
   const maxDim = Math.max(sizeX, sizeY, sizeZ, 0.14);
-  const dist = Math.min(Math.max(maxDim * 2.4, 0.48), 1.65);
+  // De perto há folga; em seleções altas, recua o bastante para caberem inteiras
+  const dist = Math.max(Math.min(Math.max(maxDim * 2.4, 0.48), 1.65), maxDim * 1.6);
   const sideSign = ox < -0.01 ? -1 : 1;
 
   return {

@@ -237,8 +237,11 @@ export function buildSearchIndex(
   };
 
   const entries = [];
+  const organIds = new Set(catalog.filter((item) => item.system === 'organs').map((item) => item.id));
   for (const item of catalog) {
     if (item.id.startsWith('?')) continue; // peças sem nome legível no modelo
+    // A cartilagem corniculada existe nas duas camadas: na busca, fica a de órgãos
+    if (item.system === 'skeletal' && organIds.has(item.id)) continue;
     const names = [item.names?.pt, item.names?.en, item.names?.la].filter(Boolean);
     const nameTokens = names.map(tokenize);
     const sides = nameTokens.flat().filter(isSide);

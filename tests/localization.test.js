@@ -71,7 +71,7 @@ test('persistência em storage lê preferências independentes com fallback segu
 
   const invalidStorage = { getItem: () => 'fr' };
   assert.equal(readStoredUiLanguage(invalidStorage), 'pt');
-  assert.equal(readStoredAnatomyLanguage(invalidStorage), 'pt');
+  assert.equal(readStoredAnatomyLanguage(invalidStorage), null);
   assert.equal(readStoredShowLatinSubtitle(invalidStorage), true);
 });
 
@@ -223,4 +223,43 @@ test('todos os JSONs de public/data/atlas e public/data/lab possuem campos educa
       }
     }
   }
+});
+
+test('sem escolha salva, o idioma vem do navegador', () => {
+  const empty = { getItem: () => null };
+  assert.equal(readStoredUiLanguage(empty, ['en-US', 'pt-BR']), 'en');
+  assert.equal(readStoredUiLanguage(empty, ['pt-PT', 'en']), 'pt');
+  assert.equal(readStoredUiLanguage(empty, ['de-DE', 'en-GB', 'pt']), 'en');
+  assert.equal(readStoredUiLanguage(empty, ['de-DE', 'fr']), 'pt');
+  assert.equal(readStoredUiLanguage(empty, undefined), 'pt');
+  assert.equal(readStoredUiLanguage({ getItem: () => 'pt' }, ['en-US']), 'pt');
+});
+
+test('os nomes anatômicos só têm idioma próprio depois da escolha', () => {
+  assert.equal(readStoredAnatomyLanguage({ getItem: () => null }), null);
+  assert.equal(readStoredAnatomyLanguage({ getItem: () => 'xx' }), null);
+  assert.equal(readStoredAnatomyLanguage({ getItem: () => 'pt' }), 'pt');
+});
+
+test('textos em português do conteúdo usam a grafia do Brasil', () => {
+  const european =
+    /f[ée]mur(?<!fêmur)|per[óo]nio|peroneal|trigémeo|esófago|enfarte|fibrilhaç|\brotura|contacto|crónic|\bcancro|ecografia(?<!ultrassonografia)|anatómic|neurónio|isquémic|iatrogénic/i;
+  const found = [];
+  const walk = (value, isPt, where) => {
+    if (typeof value === 'string') {
+      if (isPt && european.test(value)) found.push(`${where}: ${value.match(european)[0]}`);
+    } else if (value && typeof value === 'object') {
+      for (const [key, child] of Object.entries(value)) {
+        const inPt = Array.isArray(value) || !['en', 'la'].includes(key) ? isPt || key === 'pt' : false;
+        walk(child, inPt, where);
+      }
+    }
+  };
+  for (const folder of ['atlas', 'lab']) {
+    const dir = path.join(process.cwd(), 'public/data', folder);
+    for (const file of fs.readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+      walk(JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')), false, file);
+    }
+  }
+  assert.deepEqual(found, []);
 });

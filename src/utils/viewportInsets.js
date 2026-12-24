@@ -33,3 +33,13 @@ export function getInsetView({ width, height, insets = NO_INSETS }) {
     height,
   };
 }
+
+/** Canto superior esquerdo de um rótulo de `width` × `height`, sem sair da área livre do palco. */
+export function clampLabelPosition({ x, y, width, height, stage, insets = NO_INSETS, gap = 8 }) {
+  const maxX = stage.width - insets.right - width - gap;
+  const maxY = stage.height - insets.bottom - height - gap;
+  return [
+    Math.max(insets.left + gap, Math.min(x, maxX)),
+    Math.max(insets.top + gap, Math.min(y, maxY)),
+  ];
+}

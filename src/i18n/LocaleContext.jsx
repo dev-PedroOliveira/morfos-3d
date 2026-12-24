@@ -11,8 +11,13 @@ import { translations } from './translations';
 import { LocaleContext } from './useLocale';
 
 export function LocaleProvider({ children }) {
-  const [uiLanguage, setUiLanguageState] = useState(() => readStoredUiLanguage());
-  const [anatomyLanguage, setAnatomyLanguageState] = useState(() => readStoredAnatomyLanguage());
+  const [uiLanguage, setUiLanguageState] = useState(() =>
+    readStoredUiLanguage(window.localStorage, navigator.languages),
+  );
+  const [chosenAnatomyLanguage, setAnatomyLanguageState] = useState(() =>
+    readStoredAnatomyLanguage(),
+  );
+  const anatomyLanguage = chosenAnatomyLanguage ?? uiLanguage;
   const [showLatinSubtitle, setShowLatinSubtitleState] = useState(() =>
     readStoredShowLatinSubtitle(),
   );

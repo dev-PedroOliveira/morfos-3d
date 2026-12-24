@@ -9,9 +9,12 @@ import { modelLoads, useModelLoad } from './gltfCache';
 const SHOW_DELAY_MS = 350;
 // Tempo mínimo de resposta do botão, para a nova tentativa ser percebida mesmo sem rede
 const RETRY_FEEDBACK_MS = 600;
-// Onde o corpo começa e termina na altura da silhueta
+// Onde o corpo começa e termina na altura da imagem
 const BODY_TOP = 0.16;
 const BODY_BOTTOM = 0.945;
+// A imagem foi feita com a câmera mais longe: ampliada assim, coincide com o esqueleto real.
+// O mesmo ajuste está em #stage-boot, no index.html
+const IMAGE_BOX = { top: '-12.3%', height: '115.2%', aspectRatio: '286 / 800' };
 const SECTION_LABELS = {
   skeletal: 'bones',
   muscular: 'muscles',
@@ -46,7 +49,7 @@ function BodySilhouette({ visible, progress }) {
         visible ? 'opacity-100' : 'opacity-0'
       }`}
     >
-      <div className="relative h-full" style={{ aspectRatio: '286 / 800' }}>
+      <div className="relative" style={IMAGE_BOX}>
         <img src="/stage-skeleton.webp" alt="" className="absolute inset-0 h-full w-full opacity-10" />
         <img
           src="/stage-skeleton.webp"
@@ -184,7 +187,7 @@ export function StageLoading({ layers, activatedSystems, insets, uiLanguage, t }
   return (
     <div className="pointer-events-none absolute z-10" style={{ top, right, bottom, left }}>
       <BodySilhouette visible={showSilhouette} progress={modelProgress(loads.skeletal)} />
-      <div className="absolute inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] flex flex-col items-center gap-2 md:bottom-[calc(8.5rem+env(safe-area-inset-bottom))] lg:bottom-20">
+      <div className="absolute inset-x-3 bottom-[calc(1rem+env(safe-area-inset-bottom))] flex flex-col items-center gap-2">
         <LoadingPill
           visible={showPill}
           text={t.stageLoading.replace('{layers}', last.names)}

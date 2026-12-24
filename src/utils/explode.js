@@ -1,6 +1,5 @@
 const FLOOR_CLEARANCE = 0.025;
 const MAX_HEAD_EXTRA_Y = 0.08;
-export const LAYER_SPACING_X = 0.72;
 export const DEFAULT_EXPLODE_INTENSITY = 0.5;
 
 export const DEFAULT_BODY_BOUNDS = {
@@ -217,30 +216,9 @@ function computeRadialOffset(entry) {
 }
 
 /**
- * Calcula o deslocamento horizontal (eixo X) de cada sistema quando múltiplos
- * sistemas estão visíveis simultaneamente (modo Camadas).
- */
-export function computeMultiSystemOffsets(visibleSystems, intensity = 1) {
-  const list = Array.isArray(visibleSystems) ? visibleSystems : [];
-  const result = {};
-  const count = list.length;
-  if (count <= 1) {
-    for (const sys of list) result[sys] = 0;
-    return result;
-  }
-
-  const clampedIntensity = clamp(intensity, 0, 1);
-  const centerIdx = (count - 1) * 0.5;
-  for (let i = 0; i < count; i++) {
-    result[list[i]] = (i - centerIdx) * LAYER_SPACING_X * clampedIntensity;
-  }
-  return result;
-}
-
-/**
  * Calcula os deslocamentos de cada estrutura de uma camada anatômica.
  *
- * - `systemOffset` ("Separar peças"): vista explodida. Depende só da posição e da região da peça,
+ * - `systemOffset` ("Vista explodida"): depende só da posição e da região da peça,
  *   então é igual em qualquer sistema e mantém a ordem e a simetria do corpo.
  * - `selectedOffset` ("Separar peça"): afasta uma peça sozinha, sem passar do chão nem do topo.
  */

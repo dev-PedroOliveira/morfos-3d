@@ -11,6 +11,7 @@ import {
 import { isPosteriorStructure } from '../../utils/camera';
 import { isPointClipped } from '../../utils/cutPlane';
 import { computeSystemExplodeOffsets } from '../../utils/explode';
+import { prefersReducedMotion } from '../../utils/reducedMotion';
 import { isOrganPartInSubsystem } from '../../utils/organSubsystems';
 import { isFasciaOrBursa, resolveDynamicAnatomyEntry } from '../../utils/zAnatomyCatalog';
 import { pickAnatomyTarget } from '../../utils/pickTarget';
@@ -113,7 +114,6 @@ function GlbScene({
   hiddenIds,
   explodeMode,
   explodeIntensity = 0.5,
-  layerOffsetX = 0,
   detachedOffsetsById = null,
   clipPlane,
   clipSelectedOnly = false,
@@ -130,8 +130,6 @@ function GlbScene({
 
   const systemGroupRef = useRef(null);
   const explodeActiveRef = useRef(false);
-  const layerOffsetXRef = useRef(0);
-  const targetLayerOffsetXRef = useRef(0);
   const prevSelectedMeshesRef = useRef([]);
 
   // Estado de crossfade (0 = oculto, 1 = totalmente visível)
@@ -229,7 +227,6 @@ function GlbScene({
       wrapper.name = explodeWrapperName(partId);
       wrapper.matrixAutoUpdate = true;
       wrapper.userData.partId = partId;
-      wrapper.userData.layerOffsetXRef = layerOffsetXRef;
       clone.add(wrapper);
       for (const mesh of meshes) {
         wrapper.attach(mesh);
@@ -337,7 +334,7 @@ function GlbScene({
     }
   }, [invalidate, layer.visible]);
 
-  // Atualiza alvos de separação (extração em world space, sistema e camadas lado a lado)
+  // Atualiza alvos de separação (extração em world space e vista explodida)
   useEffect(() => {
     const clampedIntensity = THREE.MathUtils.clamp(explodeIntensity, 0, 1);
     const parentInvMatrix = new THREE.Matrix4();
@@ -380,7 +377,6 @@ function GlbScene({
       }
     }
 
-    targetLayerOffsetXRef.current = explodeMode === 'layers' ? layerOffsetX : 0;
     explodeActiveRef.current = true;
     invalidate();
   }, [
@@ -389,7 +385,6 @@ function GlbScene({
     explodeIntensity,
     explodeMode,
     invalidate,
-    layerOffsetX,
     partExplodeData,
     partWrappersMap,
   ]);
@@ -462,28 +457,12 @@ function GlbScene({
     // 2. Separação anatômica com damp suave (inércia)
     if (explodeActiveRef.current) {
       let stillMoving = false;
-
-      // Deslocamento horizontal da camada inteira (modo Camadas)
-      const nextLayerX = THREE.MathUtils.damp(
-        layerOffsetXRef.current,
-        targetLayerOffsetXRef.current,
-        EXPLODE_DAMP_LAMBDA,
-        dt,
-      );
-      if (Math.abs(nextLayerX - targetLayerOffsetXRef.current) > 0.0005) {
-        layerOffsetXRef.current = nextLayerX;
-        stillMoving = true;
-      } else {
-        layerOffsetXRef.current = targetLayerOffsetXRef.current;
-      }
-      if (group) {
-        group.position.x = layerOffsetXRef.current;
-      }
+      const jump = prefersReducedMotion();
 
       // Deslocamento controlado das peças individuais (interpolação suave entre baseLocalPosition e target)
       for (const wrapper of partWrappersMap.values()) {
         const target = wrapper.userData.explodeTarget ?? wrapper.userData.baseLocalPosition ?? ZERO_VEC;
-        if (wrapper.position.distanceToSquared(target) > 0.000004) {
+        if (!jump && wrapper.position.distanceToSquared(target) > 0.000004) {
           wrapper.position.x = THREE.MathUtils.damp(
             wrapper.position.x,
             target.x,

@@ -6,9 +6,11 @@ import { SYSTEM_GLB_PATHS } from '../../hooks/useAvailableGlbSystems';
 import { useTrackpadOrbitControls } from '../../hooks/useTrackpadOrbitControls';
 import { getAnatomyName } from '../../i18n/localeHelpers';
 import { translations } from '../../i18n/translations';
-import { DEFAULT_CAMERA_POS, DEFAULT_CAMERA_TARGET } from '../../utils/camera';
+import { DEFAULT_CAMERA_POS, DEFAULT_CAMERA_TARGET, resolveCameraGoal } from '../../utils/camera';
 import { describeCanvas } from '../../utils/canvasDescription';
 import { createClipPlane, updateThreeClipPlane } from '../../utils/cutPlane';
+import { prefersReducedMotion } from '../../utils/reducedMotion';
+import { clampLabelPosition, normalizeInsets } from '../../utils/viewportInsets';
 import { GlbLayerLoader } from './GlbLayerLoader';
 import { findClearCameraPosition, pickTouchedPart } from './idBuffer';
 import { LandmarkClearance } from './LandmarkClearance';
@@ -20,7 +22,8 @@ import { StageLoading } from './StageLoading';
 import { useExplodeFollow } from './useExplodeFollow';
 import { ViewportInsets } from './ViewportInsets';
 
-const CAMERA_DAMP_LAMBDA = 5.4;
+const CAMERA_TRAVEL_S = 0.9;
+const easeInOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const MIN_DISTANCE = 0.05;
 const MAX_DISTANCE = 6.5;
 // Deslize que ainda conta como toque, em px
@@ -78,9 +81,15 @@ function CameraRig({ command, focusPartId = null }) {
   const { camera, gl, invalidate } = useThree();
   const animRef = useRef({
     active: false,
+    elapsed: 0,
     goalPos: new THREE.Vector3(...DEFAULT_CAMERA_POS),
     goalTarget: new THREE.Vector3(...DEFAULT_CAMERA_TARGET),
+    fromTarget: new THREE.Vector3(),
+    from: new THREE.Spherical(),
+    to: new THREE.Spherical(),
   });
+  const heldRef = useRef(null);
+  const lastCommandIdRef = useRef(null);
 
   const focusPartIdRef = useRef(focusPartId);
   useEffect(() => {
@@ -88,26 +97,56 @@ function CameraRig({ command, focusPartId = null }) {
   }, [focusPartId]);
 
   useEffect(() => {
-    if (!command || !controlsRef.current) return;
+    const controls = controlsRef.current;
+    if (!command || !controls) return;
+    // O StrictMode roda o efeito duas vezes, e um comando relativo não pode valer em dobro
+    if (lastCommandIdRef.current === command.id) return;
+    lastCommandIdRef.current = command.id;
     const anim = animRef.current;
+    const current = anim.active
+      ? { position: anim.goalPos.toArray(), target: anim.goalTarget.toArray() }
+      : { position: camera.position.toArray(), target: controls.target.toArray() };
+    const goal = resolveCameraGoal(command, current);
     // Ao focar um acidente, procura um ângulo em que nada fique na frente dele
     const position =
       command.focus && focusPartIdRef.current
         ? findClearCameraPosition(gl, {
             point: command.focus.point,
             partId: focusPartIdRef.current,
-            position: command.position,
+            position: goal.position,
           })
-        : command.position;
+        : goal.position;
     anim.goalPos.set(...position);
-    anim.goalTarget.set(...command.target);
+    anim.goalTarget.set(...goal.target);
+    anim.fromTarget.copy(controls.target);
+    anim.from.setFromVector3(camera.position.clone().sub(controls.target));
+    anim.to.setFromVector3(anim.goalPos.clone().sub(anim.goalTarget));
+    // Pelo caminho mais curto em volta do corpo, nunca por dentro
+    const turn = anim.to.theta - anim.from.theta;
+    anim.to.theta = anim.from.theta + Math.atan2(Math.sin(turn), Math.cos(turn));
+    // O controle de Separação acompanha o dedo, sem percurso
+    anim.elapsed = command.rescale || prefersReducedMotion() ? CAMERA_TRAVEL_S : 0;
     anim.active = true;
+    heldRef.current = null;
     invalidate();
-  }, [command, gl, invalidate]);
+  }, [camera, command, gl, invalidate]);
 
   const cancelCameraAnimation = useCallback(() => {
     animRef.current.active = false;
   }, []);
+
+  // Um clique no meio do percurso só pausa; arrastar passa o controle para a pessoa
+  const handleControlsStart = useCallback(() => {
+    heldRef.current = animRef.current.active ? camera.position.clone() : null;
+    animRef.current.active = false;
+  }, [camera]);
+  const handleControlsEnd = useCallback(() => {
+    const held = heldRef.current;
+    heldRef.current = null;
+    if (!held || held.distanceToSquared(camera.position) > 1e-8) return;
+    animRef.current.active = true;
+    invalidate();
+  }, [camera, invalidate]);
 
   useTrackpadOrbitControls({
     controlsRef,
@@ -124,33 +163,27 @@ function CameraRig({ command, focusPartId = null }) {
     const anim = animRef.current;
     if (!anim.active || !controlsRef.current) return;
 
-    const dt = Math.min(delta, 0.05);
     const controls = controlsRef.current;
     const cam = state.camera;
-
-    cam.position.set(
-      THREE.MathUtils.damp(cam.position.x, anim.goalPos.x, CAMERA_DAMP_LAMBDA, dt),
-      THREE.MathUtils.damp(cam.position.y, anim.goalPos.y, CAMERA_DAMP_LAMBDA, dt),
-      THREE.MathUtils.damp(cam.position.z, anim.goalPos.z, CAMERA_DAMP_LAMBDA, dt),
-    );
-
-    controls.target.set(
-      THREE.MathUtils.damp(controls.target.x, anim.goalTarget.x, CAMERA_DAMP_LAMBDA, dt),
-      THREE.MathUtils.damp(controls.target.y, anim.goalTarget.y, CAMERA_DAMP_LAMBDA, dt),
-      THREE.MathUtils.damp(controls.target.z, anim.goalTarget.z, CAMERA_DAMP_LAMBDA, dt),
-    );
-
-    const posDone = cam.position.distanceToSquared(anim.goalPos) < 1e-6;
-    const targetDone = controls.target.distanceToSquared(anim.goalTarget) < 1e-6;
-
-    if (posDone && targetDone) {
+    anim.elapsed += Math.min(delta, 0.05);
+    const t = Math.min(anim.elapsed / CAMERA_TRAVEL_S, 1);
+    if (t < 1) {
+      const k = easeInOut(t);
+      controls.target.lerpVectors(anim.fromTarget, anim.goalTarget, k);
+      cam.position
+        .setFromSphericalCoords(
+          THREE.MathUtils.lerp(anim.from.radius, anim.to.radius, k),
+          THREE.MathUtils.lerp(anim.from.phi, anim.to.phi, k),
+          THREE.MathUtils.lerp(anim.from.theta, anim.to.theta, k),
+        )
+        .add(controls.target);
+      controls.update();
+      invalidate();
+    } else {
       cam.position.copy(anim.goalPos);
       controls.target.copy(anim.goalTarget);
       controls.update();
       anim.active = false;
-    } else {
-      controls.update();
-      invalidate();
     }
   });
 
@@ -179,13 +212,34 @@ function CameraRig({ command, focusPartId = null }) {
         ONE: THREE.TOUCH.ROTATE,
         TWO: THREE.TOUCH.DOLLY_PAN,
       }}
-      onStart={cancelCameraAnimation}
+      onStart={handleControlsStart}
+      onEnd={handleControlsEnd}
     />
   );
 }
 
-function FloatingLabel({ structure, activeLandmark, anatomyLanguage, showLatinSubtitle }) {
+const LABEL_LIFT_PX = 10;
+const labelPoint = new THREE.Vector3();
+
+function FloatingLabel({ structure, activeLandmark, anatomyLanguage, showLatinSubtitle, insets }) {
   const groupRef = useExplodeFollow(structure.id);
+  const boxRef = useRef(null);
+  const { top, right, bottom, left } = normalizeInsets(insets);
+  // O nome nunca passa por baixo das barras nem sai da tela
+  const placeLabel = useCallback(
+    (anchor, camera, size) => {
+      anchor.getWorldPosition(labelPoint).project(camera);
+      return clampLabelPosition({
+        x: ((labelPoint.x + 1) / 2) * size.width,
+        y: ((1 - labelPoint.y) / 2) * size.height - LABEL_LIFT_PX,
+        width: boxRef.current?.offsetWidth ?? 0,
+        height: boxRef.current?.offsetHeight ?? 0,
+        stage: size,
+        insets: { top, right, bottom, left },
+      });
+    },
+    [bottom, left, right, top],
+  );
   const [x, y, z] = activeLandmark ? activeLandmark.position : structure.focusTarget;
   const primaryName = activeLandmark
     ? getAnatomyName(activeLandmark, anatomyLanguage)
@@ -201,11 +255,14 @@ function FloatingLabel({ structure, activeLandmark, anatomyLanguage, showLatinSu
     <group ref={groupRef}>
       <Html
         position={[x, y + (activeLandmark ? 0.045 : 0.05), z]}
-        center
         zIndexRange={[10, 0]}
-        style={{ pointerEvents: 'none', transform: 'translate3d(0, -10px, 0)' }}
+        style={{ pointerEvents: 'none' }}
+        calculatePosition={placeLabel}
       >
-        <div className="whitespace-nowrap rounded-lg border border-white/15 bg-zinc-950/95 px-2.5 py-1.5 text-center shadow-xl">
+        <div
+          ref={boxRef}
+          className="whitespace-nowrap rounded-lg border border-white/15 bg-zinc-950/95 px-2.5 py-1.5 text-center shadow-xl"
+        >
           <p className="text-xs font-medium text-zinc-100">{primaryName}</p>
           {showLatin && <p className="text-[10px] italic text-zinc-400">{latinName}</p>}
         </div>
@@ -216,7 +273,20 @@ function FloatingLabel({ structure, activeLandmark, anatomyLanguage, showLatinSu
 
 const NOOP_RAYCAST = () => {};
 
-function CutPlaneSync({ clipPlane, cutState, focusBounds = null }) {
+const GUIDE_GEOMETRY = new THREE.BufferGeometry().setFromPoints(
+  [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].map(([x, y]) => new THREE.Vector3(x, y, 0)),
+);
+const GUIDE_MARGIN = 0.08;
+const GUIDE_MIN_SIZE = 0.18;
+// Rotação do contorno e os eixos do corpo que dão a sua largura e altura
+const GUIDE_PLANES = {
+  x: { rotation: [0, Math.PI / 2, 0], sides: [2, 1] },
+  y: { rotation: [-Math.PI / 2, 0, 0], sides: [0, 2] },
+  z: { rotation: [0, 0, 0], sides: [0, 1] },
+};
+const AXIS_ORDER = ['x', 'y', 'z'];
+
+function CutPlaneSync({ clipPlane, cutState, guideBounds }) {
   const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
@@ -236,57 +306,26 @@ function CutPlaneSync({ clipPlane, cutState, focusBounds = null }) {
 
   if (!cutState?.enabled || !cutState.showGuide) return null;
 
-  const pos = cutState.position ?? 0;
-  let position = [0, 0.9, 0];
-  let rotation = [0, 0, 0];
-  let args = [0.65, 1.85];
+  const { min, max } = guideBounds;
+  const { rotation, sides } = GUIDE_PLANES[cutState.axis];
+  const position = AXIS_ORDER.map((axis, i) =>
+    axis === cutState.axis ? cutState.position : (min[i] + max[i]) / 2,
+  );
+  const [width, height] = sides.map((i) =>
+    Math.max(max[i] - min[i] + GUIDE_MARGIN, GUIDE_MIN_SIZE),
+  );
 
-  if (focusBounds?.min && focusBounds?.max) {
-    const cx = (focusBounds.min[0] + focusBounds.max[0]) * 0.5;
-    const cy = (focusBounds.min[1] + focusBounds.max[1]) * 0.5;
-    const cz = (focusBounds.min[2] + focusBounds.max[2]) * 0.5;
-    const spanX = Math.max(focusBounds.max[0] - focusBounds.min[0] + 0.08, 0.18);
-    const spanY = Math.max(focusBounds.max[1] - focusBounds.min[1] + 0.08, 0.18);
-    const spanZ = Math.max(focusBounds.max[2] - focusBounds.min[2] + 0.08, 0.18);
-
-    if (cutState.axis === 'x') {
-      position = [pos, cy, cz];
-      rotation = [0, Math.PI / 2, 0];
-      args = [spanZ, spanY];
-    } else if (cutState.axis === 'y') {
-      position = [cx, pos, cz];
-      rotation = [-Math.PI / 2, 0, 0];
-      args = [spanX, spanZ];
-    } else {
-      position = [cx, cy, pos];
-      rotation = [0, 0, 0];
-      args = [spanX, spanY];
-    }
-  } else if (cutState.axis === 'x') {
-    position = [pos, 0.9, 0];
-    rotation = [0, Math.PI / 2, 0];
-    args = [0.55, 1.85];
-  } else if (cutState.axis === 'y') {
-    position = [0, pos, 0];
-    rotation = [-Math.PI / 2, 0, 0];
-    args = [0.75, 0.45];
-  } else {
-    position = [0, 0.9, pos];
-    rotation = [0, 0, 0];
-    args = [0.75, 1.85];
-  }
-
+  // Só o contorno: uma placa preenchida mancha a tela quando a câmera chega perto
   return (
-    <mesh position={position} rotation={rotation} raycast={NOOP_RAYCAST}>
-      <planeGeometry args={args} />
-      <meshBasicMaterial
-        color="#f59e0b"
-        transparent
-        opacity={0.07}
-        side={THREE.DoubleSide}
-        depthWrite={false}
-      />
-    </mesh>
+    <lineLoop
+      geometry={GUIDE_GEOMETRY}
+      position={position}
+      rotation={rotation}
+      scale={[width, height, 1]}
+      raycast={NOOP_RAYCAST}
+    >
+      <lineBasicMaterial color="#f59e0b" transparent opacity={0.85} depthWrite={false} />
+    </lineLoop>
   );
 }
 
@@ -392,12 +431,11 @@ export function AnatomyCanvas({
   hiddenIds,
   explodeMode,
   explodeIntensity = 0.5,
-  layerExplodeOffsets,
   detachedOffsetsById = null,
   cutState,
   clipSelectedOnly = false,
   clipTargetIds = null,
-  cutFocusBounds = null,
+  cutGuideBounds,
   activeSectionPiece,
   sectionGuideItems = null,
   sectionActiveGroupId = null,
@@ -624,7 +662,6 @@ export function AnatomyCanvas({
                   hiddenIds={hiddenIds}
                   explodeMode={explodeMode}
                   explodeIntensity={explodeIntensity}
-                  layerOffsetX={layerExplodeOffsets?.[system] ?? 0}
                   detachedOffsetsById={detachedOffsetsById}
                   clipPlane={cutState?.enabled ? clipPlane : null}
                   clipSelectedOnly={clipSelectedOnly}
@@ -649,6 +686,11 @@ export function AnatomyCanvas({
                 anatomyLanguage={anatomyLanguage}
                 onSelectLandmark={onSelectLandmark}
                 partId={selectedId}
+                clipPlane={
+                  cutState?.enabled && (!clipSelectedOnly || clipTargetIds?.includes(selectedId))
+                    ? clipPlane
+                    : null
+                }
               />
             )}
 
@@ -658,6 +700,7 @@ export function AnatomyCanvas({
                 activeLandmark={activeLandmark}
                 anatomyLanguage={anatomyLanguage}
                 showLatinSubtitle={showLatinSubtitle}
+                insets={viewportInsets}
               />
             )}
 
@@ -682,7 +725,7 @@ export function AnatomyCanvas({
 
             <SelectionOutline />
 
-            <CutPlaneSync clipPlane={clipPlane} cutState={cutState} focusBounds={cutFocusBounds} />
+            <CutPlaneSync clipPlane={clipPlane} cutState={cutState} guideBounds={cutGuideBounds} />
           </>
         )}
 

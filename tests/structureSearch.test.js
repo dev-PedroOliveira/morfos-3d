@@ -212,3 +212,9 @@ test('responde rápido com o catálogo inteiro', () => {
   const average = (performance.now() - start) / Object.keys(CASES).length;
   assert.ok(average < 50, `${average.toFixed(1)} ms por consulta`);
 });
+
+test('a cartilagem corniculada aparece uma vez por lado, a da camada de órgãos', () => {
+  const found = search('corniculada').results.map(({ item }) => item);
+  assert.deepEqual(found.map((item) => item.system), ['organs', 'organs']);
+  assert.equal(new Set(found.map((item) => item.id)).size, 2);
+});

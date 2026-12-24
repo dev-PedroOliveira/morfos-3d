@@ -1,6 +1,7 @@
-import { Check, Layers, ListChecks, RotateCcw, Scissors } from 'lucide-react';
+import { Layers, ListChecks, RotateCcw, Scissors } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { translations } from '../../i18n/translations';
+import { MultiSelectBanner } from './MultiSelectBanner';
 
 const VIEW_PRESETS = ['front', 'back', 'right', 'left'];
 
@@ -16,7 +17,9 @@ export function CameraBar({
   selectedCount = 0,
   detachedCount = 0,
   inline = false,
+  canRestart = true,
   onPreset,
+  onRestart,
   onExplodeSystem,
   onRestoreExploded,
   onChangeExplodeIntensity,
@@ -26,7 +29,6 @@ export function CameraBar({
 }) {
   const t = translations[uiLanguage] ?? translations.pt;
   const [viewMenuOpen, setViewMenuOpen] = useState(false);
-  const [activeView, setActiveView] = useState('front');
   const viewMenuRef = useRef(null);
 
   useEffect(() => {
@@ -47,7 +49,7 @@ export function CameraBar({
     };
   }, [viewMenuOpen]);
 
-  const isExploded = explodeMode === 'all' || explodeMode === 'layers';
+  const isExploded = explodeMode === 'all';
   const hasTools = Boolean(
     currentSystem || isExploded || onToggleCutPanel || onToggleMultiSelect || detachedCount > 0,
   );
@@ -64,7 +66,7 @@ export function CameraBar({
     >
       <div className="flex items-center gap-2.5 rounded-full border border-white/12 bg-zinc-900/95 px-3 py-1.5 shadow-xl">
         <span className="text-[11px] font-medium text-zinc-400 select-none">
-          {explodeMode === 'layers' ? t.layersCombineLabel : t.separationLabel}
+          {t.separationLabel}
         </span>
         <input
           type="range"
@@ -81,6 +83,13 @@ export function CameraBar({
           {intensityPercent}%
         </span>
       </div>
+    </div>
+  ) : null;
+
+  // No tablet o painel de corte ocupa esse espaço
+  const multiBanner = multiSelectMode ? (
+    <div className={cutPanelOpen ? 'max-lg:hidden' : undefined}>
+      <MultiSelectBanner onExit={onToggleMultiSelect} t={t} />
     </div>
   ) : null;
 
@@ -152,6 +161,8 @@ export function CameraBar({
           type="button"
           onClick={onToggleCutPanel}
           title={t.cutPanelTitle}
+          aria-pressed={cutActive}
+          aria-expanded={cutPanelOpen}
           className={`flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-medium transition sm:px-3 ${
             cutActive || cutPanelOpen
               ? 'border-white/15 bg-white/12 text-white'
@@ -195,44 +206,33 @@ export function CameraBar({
               : 'pointer-events-none translate-y-1.5 scale-95 opacity-0'
           }`}
         >
-          {VIEW_PRESETS.map((preset) => {
-            const isSelected = activeView === preset;
-            return (
-              <button
-                key={preset}
-                type="button"
-                role="menuitemradio"
-                aria-checked={isSelected}
-                tabIndex={viewMenuOpen ? 0 : -1}
-                onClick={() => {
-                  setActiveView(preset);
-                  onPreset(preset);
-                  setViewMenuOpen(false);
-                }}
-                className={`flex min-h-[34px] w-full items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left text-xs font-medium transition ${
-                  isSelected
-                    ? 'border-white/15 bg-white/12 text-white'
-                    : 'border-transparent text-zinc-300 hover:bg-white/6 hover:text-white'
-                }`}
-              >
-                <span>{t.cameraPresets[preset]}</span>
-                {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-zinc-200" />}
-              </button>
-            );
-          })}
+          {VIEW_PRESETS.map((preset) => (
+            <button
+              key={preset}
+              type="button"
+              role="menuitem"
+              tabIndex={viewMenuOpen ? 0 : -1}
+              onClick={() => {
+                onPreset(preset);
+                setViewMenuOpen(false);
+              }}
+              className="flex min-h-[34px] w-full items-center rounded-xl px-2.5 py-1.5 text-left text-xs font-medium text-zinc-300 transition hover:bg-white/6 hover:text-white"
+            >
+              {t.cameraPresets[preset]}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Resetar câmera (apenas ícone com tooltip) */}
+      {/* Recomeçar, ou só centralizar a câmera durante o quiz */}
       <button
         type="button"
         onClick={() => {
-          setActiveView('front');
           setViewMenuOpen(false);
-          onPreset('reset');
+          onRestart();
         }}
-        aria-label={t.resetCameraTooltip}
-        title={t.resetCameraTooltip}
+        aria-label={canRestart ? t.restartLabel : t.centerCameraLabel}
+        title={canRestart ? t.restartTooltip : t.centerCameraLabel}
         className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full text-zinc-300 transition hover:bg-white/10 hover:text-white"
       >
         <RotateCcw className="h-3.5 w-3.5 shrink-0" />
@@ -243,6 +243,7 @@ export function CameraBar({
   if (inline) {
     return (
       <div className="pointer-events-none mb-2 flex flex-col items-center px-3 xl:hidden">
+        {multiBanner}
         {explodeSlider}
         {pillBar}
       </div>
@@ -257,6 +258,7 @@ export function CameraBar({
           : 'hidden md:bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:flex lg:bottom-4'
       }`}
     >
+      {multiBanner}
       {explodeSlider}
       {pillBar}
     </div>

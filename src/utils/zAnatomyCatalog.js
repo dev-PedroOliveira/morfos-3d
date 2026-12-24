@@ -1105,6 +1105,8 @@ export function resolveDynamicAnatomyEntry(meshName, system = 'skeletal') {
     side = 'r';
     baseName = meshName.slice(0, -2);
   }
+  // "Right testicular artery.r": o nome já diz o lado
+  if (/^(Left|Right) /.test(baseName)) side = null;
 
   const exact = system === 'skeletal' ? EXACT_BONE_TRANSLATIONS[baseName] : null;
   const pattern =

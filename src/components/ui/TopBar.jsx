@@ -357,7 +357,8 @@ export function TopBar({
   return (
     <header
       data-search-open={showSearch && mobileSearchOpen}
-      className="peer/topbar pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-col gap-1.5 px-3 pb-1 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-4 sm:pt-2.5"
+      // Com um menu aberto, a barra passa à frente dos painéis laterais
+      className={`peer/topbar pointer-events-none fixed inset-x-0 top-0 ${langMenuOpen || opacityMenuOpen ? 'z-40' : 'z-30'} flex flex-col gap-1.5 px-3 pb-1 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-4 sm:pt-2.5`}
     >
       {/* Linha 1: Alternância Corpo Inteiro / Laboratório + Busca (desktop) + Idioma + Info */}
       <div className="flex flex-nowrap items-center justify-between gap-1.5 md:grid md:grid-cols-[max-content_minmax(0,26rem)_max-content] md:items-center md:justify-between md:gap-2 lg:grid-cols-[1fr_minmax(0,26rem)_1fr]">
@@ -561,7 +562,10 @@ export function TopBar({
                         ? `${t.viewSections[id]} (${t.systemNotLoadedSuffix})`
                         : t.systemToggleTooltip
                     }
-                    onClick={() => onToggleSystem?.(requiredGlb)}
+                    onClick={(e) => {
+                      // O segundo clique de um duplo clique não liga e desliga a camada de novo
+                      if (e.detail < 2) onToggleSystem?.(requiredGlb);
+                    }}
                     onDoubleClick={() => onIsolateSystem?.(requiredGlb)}
                     className={`flex min-h-[30px] shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition sm:px-3 ${
                       isActive
@@ -603,16 +607,16 @@ export function TopBar({
               )}
             </div>
 
-            {/* Popover compacto de Opacidade posicionado na esquerda para manter o modelo 3D livre */}
+            {/* Popover de Opacidade abaixo do botão; onde cabe, abre para fora do modelo 3D */}
             {onToggleOpacityMenu && (
               <div
                 role="dialog"
                 aria-label={t.opacityAndLayersTitle}
                 aria-hidden={!opacityMenuOpen}
-                className={`fixed left-3 top-36 z-40 w-[276px] max-w-[calc(100vw-1.5rem)] origin-top-left rounded-2xl border border-white/12 bg-zinc-900/98 p-3 shadow-2xl transition-all duration-150 ease-out sm:left-4 md:top-14 ${
+                className={`absolute right-0 top-full z-40 mt-2 w-[324px] origin-top rounded-2xl border border-white/12 bg-zinc-900/98 p-3 shadow-2xl transition-all duration-150 ease-out lg:right-auto lg:left-[calc(100%-6.75rem)] ${
                   opacityMenuOpen
-                    ? 'pointer-events-auto translate-x-0 scale-100 opacity-100'
-                    : 'pointer-events-none -translate-x-2 scale-[0.98] opacity-0'
+                    ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
+                    : 'pointer-events-none -translate-y-1.5 scale-[0.98] opacity-0'
                 }`}
               >
                 <div className="mb-2.5 flex items-center justify-between">
@@ -625,7 +629,7 @@ export function TopBar({
                     onClick={onResetLayers}
                     className="rounded-lg px-2 py-0.5 text-[11px] font-medium text-zinc-400 transition hover:bg-white/8 hover:text-zinc-100"
                   >
-                    {t.resetLabel}
+                    {t.restoreLayersLabel}
                   </button>
                 </div>
 
@@ -655,7 +659,8 @@ export function TopBar({
                         </span>
                         <button
                           type="button"
-                          disabled={isMissing || isLastVisible}
+                          disabled={isMissing}
+                          aria-disabled={isLastVisible}
                           tabIndex={opacityMenuOpen ? 0 : -1}
                           onClick={() => onToggleSystem?.(requiredGlb)}
                           aria-label={
@@ -707,6 +712,17 @@ export function TopBar({
                         >
                           {Math.round(state.opacity * 100)}%
                         </span>
+                        <button
+                          type="button"
+                          disabled={isMissing || isLastVisible}
+                          tabIndex={opacityMenuOpen ? 0 : -1}
+                          onClick={() => onIsolateSystem?.(requiredGlb)}
+                          aria-label={t.onlyLayerAria(t.viewSections[id])}
+                          title={t.onlyLayerAria(t.viewSections[id])}
+                          className="min-h-6 shrink-0 whitespace-nowrap rounded-md px-1.5 text-[11px] font-medium text-zinc-300 transition hover:bg-white/10 hover:text-white disabled:text-zinc-600 disabled:hover:bg-transparent"
+                        >
+                          {t.onlyLayerShort}
+                        </button>
                       </div>
                     );
                   })}

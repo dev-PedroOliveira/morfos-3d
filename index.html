@@ -44,13 +44,28 @@
       #stage-boot {
         display: flex;
         justify-content: center;
-        height: 100dvh;
+        /* As mesmas margens de src/utils/stageInsets.js, para o corpo não saltar quando o 3D entra */
+        height: calc(100dvh - 126px);
+        margin-top: 56px;
         animation: stage-boot 0.3s 0.35s ease-out both;
       }
       #stage-boot img {
-        height: 100%;
+        position: relative;
+        top: -12.3%;
+        height: 115.2%;
         aspect-ratio: 286 / 800;
         opacity: 0.1;
+      }
+      @media (min-width: 768px) {
+        #stage-boot {
+          height: calc(100dvh - 216px);
+          margin-top: 92px;
+        }
+      }
+      @media (min-width: 1024px) {
+        #stage-boot {
+          height: calc(100dvh - 160px);
+        }
       }
       @keyframes stage-boot {
         from {
